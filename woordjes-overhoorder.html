@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Woordjes Overhoorder</title>
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--ink:#1d2433;--mut:#6b7488;--line:#e2e5ef;--pri:#4f46e5;--pri-ink:#fff;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c2e;--ink:#e8eaf3;--mut:#9099b3;--line:#2a2f47;--pri:#818cf8;--pri-ink:#0f1220;--ok:#4ade80;--bad:#f87171;--okbg:#14532d66;--badbg:#7f1d1d66;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1220;--card:#181c2e;--ink:#e8eaf3;--mut:#9099b3;--line:#2a2f47;--pri:#818cf8;--pri-ink:#0f1220;--ok:#4ade80;--bad:#f87171;--okbg:#14532d66;--badbg:#7f1d1d66;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:940px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+header h1{font-size:20px;margin:0;flex:1;cursor:pointer}
+h2{font-size:22px;margin:0}h3{margin:0 0 10px;font-size:16px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer}
+button:hover{border-color:var(--pri)}
+button.p{background:var(--pri);color:var(--pri-ink);border-color:var(--pri);font-weight:600}
+button.d{color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.big{width:100%;padding:14px;margin-top:10px;font-size:17px}
+button.x{padding:2px 8px;color:var(--mut);border:0;background:none}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.sp{flex:1}
+.m{color:var(--mut)}small{display:block;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card .bar{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{padding:22px 16px;text-align:left;font-size:18px;border-radius:14px}.tile.add{border-style:dashed;color:var(--mut)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:-1px}
+input[type=checkbox],input[type=radio]{width:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.ed th,.ed td{padding:3px}.ed .ch{display:flex;align-items:center}.ed input{min-width:130px}.ed th input{font-weight:600}.n{color:var(--mut);width:30px}
+.rt th,.rt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.rt td.ok{color:var(--ok);background:var(--okbg)}.rt td.bad{color:var(--bad);background:var(--badbg)}.rt td.q{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;background:var(--bg)}
+.chip input{display:none}.chip.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.opt{display:flex;gap:10px;padding:8px 0;cursor:pointer;align-items:flex-start}.opt.dis{opacity:.5}
+.sub{margin:0 0 10px 28px}
+.qc{text-align:center;padding:28px 16px}.qt{font-size:34px;font-weight:700;margin:6px 0}
+.fld{margin:12px 0}.fld label{font-size:13px;color:var(--mut)}.fld input{font-size:18px;padding:12px}
+.fld input.ok{border-color:var(--ok);background:var(--okbg)}.fld input.bad{border-color:var(--bad);background:var(--badbg)}
+.fbk{color:var(--ok);margin-top:4px}
+.prog{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:80px}.prog i{display:block;height:100%;background:var(--pri)}
+.hero{display:flex;gap:18px;align-items:center}.grade{font-size:58px;font-weight:800;color:var(--pri);line-height:1}
+.pc{display:grid;grid-template-columns:minmax(80px,140px) 1fr 52px;gap:10px;align-items:center;margin:10px 0}.pc small{grid-column:2/4;margin-top:-6px}
+.ovl{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.md{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:540px;max-height:90vh;overflow:auto}
+.md label{display:block;margin:10px 0;font-size:14px}.md .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.md textarea{min-height:170px;font-family:ui-monospace,monospace;font-size:12px}.hint{color:var(--bad);margin:6px 0 0;font-size:14px}
+.bh td{padding:16px 3px 4px}.bh .ch{gap:10px}.bh .ch input{font-weight:700;color:var(--pri);max-width:340px}.bh small{white-space:nowrap}.cut{color:var(--mut);font-size:13px;white-space:nowrap}.cut:hover{color:var(--pri)}.bl{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
+/* ---- make-over ---- */
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1e293b;--mut:#64748b;--line:#e6eaf1;--pri:#3b5bdb;--okbg:#e3f6e9;--badbg:#fdeaea;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06);--r:14px}
+body{background:radial-gradient(900px 380px at 50% -160px,rgba(59,91,219,.10),transparent),var(--bg)}
+.w{max-width:1400px;padding:20px 16px 48px}
+header{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;box-shadow:var(--sh)}
+header h1{font-size:18px;letter-spacing:-.01em}
+h2{font-size:24px;letter-spacing:-.02em}
+button{font-weight:500;box-shadow:0 1px 2px rgba(15,23,42,.06);transition:transform .08s,box-shadow .15s,border-color .15s,filter .15s}
+button:hover{box-shadow:0 3px 10px rgba(15,23,42,.12)}button:active{transform:translateY(1px)}
+button:focus-visible,.chip:focus-within{outline:2px solid var(--pri);outline-offset:2px}
+button.p{box-shadow:0 2px 8px rgba(59,91,219,.3)}button.p:hover{filter:brightness(1.08)}
+button.x{box-shadow:none;font-weight:400}
+.card{border-radius:var(--r);box-shadow:var(--sh)}
+.tile{box-shadow:var(--sh);min-height:96px;transition:transform .12s,border-color .15s}.tile:hover{transform:translateY(-2px)}
+input,select,textarea{background:var(--card);border-radius:10px}
+.chip{background:var(--card);transition:border-color .15s}.chip:hover{border-color:var(--pri)}
+.qc{background:linear-gradient(180deg,var(--card),var(--bg))}
+.rt th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+/* rooster: horizontaal scrollbaar, # links en verwijderknop rechts blijven vast staan */
+.card.scroll{padding:0;overflow:auto;max-height:72vh}
+.card.scroll::-webkit-scrollbar{height:12px;width:12px}.card.scroll::-webkit-scrollbar-thumb{background:var(--mut);border-radius:8px;border:3px solid var(--card)}.card.scroll::-webkit-scrollbar-track{background:var(--card)}.card.scroll>p{padding:14px 16px;margin:0}
+.ed{width:100%;border-collapse:separate;border-spacing:0}
+.ed th,.ed td{padding:5px 6px}
+.ed thead th{font-size:13px;background:var(--card);position:sticky;top:0;z-index:3}
+.ed input{min-width:84px}
+.ed tr:not(.bh) td:first-child,.ed thead th:first-child{position:sticky;left:0;background:var(--card);z-index:2}
+.ed tr:not(.bh) td:last-child,.ed thead th:last-child{position:sticky;right:0;background:var(--card);z-index:2;white-space:nowrap;box-shadow:-8px 0 10px -8px rgba(15,23,42,.28)}
+.ed td:last-child [data-a=delRow]{color:var(--bad);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.ed td:last-child [data-a=delRow]:hover{background:var(--badbg);border-color:var(--bad)}
+.bh td{background:var(--bg)}.bh .ch{position:sticky;left:12px;width:fit-content}
+.ed thead th:first-child,.ed thead th:last-child{z-index:4}
+.md:has(#sk){max-width:780px}
+@media(max-width:560px){h2{font-size:20px}.hero{flex-direction:column;align-items:flex-start}.qt{font-size:26px}}
+.fld input.warn{border-color:var(--warn);background:rgba(245,158,11,.14)}.fnote{color:var(--warn);margin-top:4px;font-size:14px}
+:root{--warn:#b45309}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--warn:#fbbf24}}:root[data-theme=dark]{--warn:#fbbf24}
+.star{font-size:18px;color:var(--mut)}.star.on{color:#f59e0b}
+.hr{cursor:pointer}.hr:hover td{background:var(--bg)}
+.eb{padding:10px 0;border-bottom:1px solid var(--line)}.ec{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:4px}.ec>span{min-width:130px;font-size:13px}.bad-t{color:var(--bad)}.ok-t{color:var(--ok)}
+.rl p{margin:8px 0}
+header{flex-wrap:wrap}header>button{padding:6px 12px}
+input[type=range]{padding:0;accent-color:var(--pri)}
+.ic{font-size:30px;line-height:1;display:block;margin-bottom:8px}.fs{margin-bottom:14px}.fs>.bar{margin:6px 0}
+.trow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px}.tc{position:relative;flex:0 0 250px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}.tc.next{flex-basis:320px;border-color:var(--pri);box-shadow:0 0 0 2px var(--pri),var(--sh)}.tc.old{opacity:.55}.tcb{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:14px 30px 14px 14px;cursor:pointer;width:100%}.tcb:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.tc>.x{position:absolute;top:4px;right:4px}.go{color:var(--pri);font-weight:600;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:12px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px}.kpi b{display:block;font-size:28px;color:var(--pri);line-height:1.1}.chart{width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1 data-a="home">📚 Woordjes</h1><span id="st" class="m"></span><span id="cl" class="m" style="font-size:13px"></span><button data-a="home">Vakken</button><button data-a="stats">Statistieken</button><button data-a="hist">Geschiedenis</button><button data-a="rules">Taalregels</button><button data-a="exp">Export</button><button data-a="imp">Import</button><button id="lg" data-a="login">Inloggen</button><button data-a="theme" title="Licht of donker" aria-label="Licht of donker">◐</button></header>
+<main id="app"></main>
+</div>
+<input type="file" id="pdf" accept="application/pdf,.pdf,.docx,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt" hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+<script>
+const KEY='woordjes.v1',WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=q=>document.querySelector(q),uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=g=>g==null?'–':g.toFixed(1).replace('.',',');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const splitLine=t=>t.split(/\t| {2,}|\s[-–—|]\s|;|\|/).map(x=>x.trim()).filter(Boolean);
+
+/* ---------- opslag ---------- */
+function seed(){return{subjects:[
+ {id:uid(),name:'Grieks',lists:[{id:uid(),name:'Voorbeeld: werkwoorden',cols:['Praesens','Aoristus','Futurum','Betekenis'],rows:[['λύω','ἔλυσα','λύσω','losmaken'],['παύω','ἔπαυσα','παύσω','doen ophouden'],['γράφω','ἔγραψα','γράψω','schrijven']],results:[]}]},
+ {id:uid(),name:'Chinees',lists:[]}]}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.subjects))S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudDirty()}
+
+/* ---------- state ---------- */
+const V={scr:'home',s:null,l:null,cfg:null,qz:null,res:null};
+const subj=()=>S.subjects.find(x=>x.id===V.s),LST=()=>subj()?.lists.find(x=>x.id===V.l);
+function go(scr,o={}){Object.assign(V,o,{scr});render();window.scrollTo(0,0)}
+/* ---------- blokken: elk blok begint bij rij-index s ---------- */
+function blk(L){if(!L.blocks||!L.blocks.length)L.blocks=[{id:uid(),name:'Blok 1',s:0}];L.blocks.sort((a,b)=>a.s-b.s);L.blocks[0].s=0;return L.blocks}
+const bOf=(L,ri)=>{let r;blk(L).forEach(b=>{if(b.s<=ri)r=b});return r};
+const bCount=(L,j)=>((blk(L)[j+1]?.s)??L.rows.length)-blk(L)[j].s;
+function bHead(L,i){const j=blk(L).findIndex(b=>b.s===i);if(j<0)return'';const b=L.blocks[j];return`<tr class="bh"><td colspan="${L.cols.length+2}"><div class="ch"><input data-bn data-id="${b.id}" value="${esc(b.name)}" aria-label="Bloknaam"><small class="m">${bCount(L,j)} items</small>${j?`<button class="x cut" data-a="delB" data-id="${b.id}" title="Dit blok samenvoegen met het vorige">⤒ samenvoegen</button>`:''}</div></td></tr>`}
+const cutBtn=(L,i)=>i<L.rows.length-1&&!blk(L).some(b=>b.s===i+1)?`<button class="x cut" data-a="cut" data-r="${i}" title="Eindig het blok na deze rij">✂ eindig hier</button>`:'';
+
+/* ---------- modals (geen alert/confirm/prompt) ---------- */
+function modal(html,onOk,okText='OK'){
+ const m=document.createElement('div');m.className='ovl';
+ m.innerHTML=`<div class="md">${html}<div class="row"><button data-x>Annuleren</button><button class="p" data-ok>${okText}</button></div></div>`;
+ document.body.appendChild(m);
+ m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove();else if(e.target.closest('[data-ok]')&&onOk(m)!==false)m.remove()};
+ const f=m.querySelector('input:not([type=file]),textarea');f&&f.focus();return m}
+const ask=(t,l,d,cb)=>modal(`<h3>${t}</h3><label>${l}<input id="m1" value="${esc(d)}"></label><p class="hint"></p>`,m=>{const v=m.querySelector('#m1').value.trim();if(!v){m.querySelector('.hint').textContent='Vul iets in.';return false}cb(v)},'Opslaan');
+const sure=(msg,cb)=>modal(`<p>${esc(msg)}</p>`,()=>{cb()},'Verwijderen');
+const note=msg=>modal(`<p>${esc(msg)}</p>`,()=>{});
+
+/* ---------- schermen ---------- */
+const home=()=>`${resumeCard()}${toetsRow()}<div class='card bar'><b>🔥 ${streakNow()} dag${streakNow()==1?'':'en'} op rij</b><small class='m' style='display:inline'>record ${(S.streak||{}).best||0}</small></div><h2 style="margin-bottom:14px">Kies een vak</h2><div class="grid">${S.subjects.map(s=>`<button class="tile" data-a="openS" data-id="${s.id}"><span class='ic'>${esc(s.icon||'📘')}</span><b>${esc(s.name)}</b><small class="m">${s.lists.length} lijst${s.lists.length==1?'':'en'}</small></button>`).join('')}<button class="tile add" data-a="addS">+ Nieuw vak</button></div>`;
+
+function subjV(){const s=subj();return`<div class="bar"><button data-a="home">← Vakken</button><h2>${s.icon?esc(s.icon)+' ':''}${esc(s.name)}</h2><span class="sp"></span><button data-a="icoS">Icoon</button><button data-a="renS">Hernoem</button><button class="d" data-a="delS">Verwijder</button></div>
+${folderView(s)}
+<button class="p" data-a="addL">+ Nieuwe lijst</button> <button data-a="addF">+ Map</button>`}
+
+function listV(L){return`<div class="bar"><button data-a="back">← ${esc(subj().name)}</button><h2>${esc(L.name)}</h2><span class="sp"></span><button data-a="renL">Hernoem</button><button class="d" data-a="delL">Verwijder</button></div>
+<div class="bar"><button class="p" data-a="pdf">Bestand importeren (PDF, Word, Excel, CSV, TXT)</button><button data-a="paste">Tekst plakken</button><button data-a="addCol">+ Kolom</button><button data-a="addRow">+ Rij</button><span class="sp"></span><button class="p" data-a="prac" data-id="${L.id}">Leren →</button></div><p class="m" style="margin:0 0 10px">Tip: klik bij een rij op “✂ eindig hier” om daar een blok te laten eindigen. Je geeft het volgende blok meteen een naam; namen kun je altijd boven het blok aanpassen.</p>
+<div class="card scroll"><table class="ed"><thead><tr><th></th>${L.cols.map((c,i)=>`<th><div class="ch"><input data-col data-c="${i}" value="${esc(c)}"><button class="x" data-a="delCol" data-c="${i}" title="Kolom verwijderen">×</button></div></th>`).join('')}<th></th></tr></thead>
+<tbody>${L.rows.map((r,i)=>`${bHead(L,i)}<tr><td class="n">${i+1}</td>${L.cols.map((_,c)=>`<td><input data-cell data-r="${i}" data-c="${c}" value="${esc(r[c])}"></td>`).join('')}<td style="white-space:nowrap">${starBtn(L,i)}<button class="x" data-a="sayrow" data-r="${i}" title="Uitspraak" aria-label="Uitspraak">🔊</button>${cutBtn(L,i)}<button class="x" data-a="delRow" data-r="${i}" title="Rij verwijderen" aria-label="Rij verwijderen">🗑</button></td></tr>`).join('')}</tbody></table>
+${L.rows.length?'':'<p class="m">Nog geen items: upload een PDF, plak tekst of voeg een rij toe.</p>'}</div>`}
+
+function buildCards(L,c){const cards=[];
+ L.rows.forEach((row,ri)=>{if(!c.blk.includes(bOf(L,ri).id)||(c.star&&!(L.stars||[]).includes(ri)))return;const filled=c.sel.filter(i=>/[^-\u2013\u2014\s]/.test(row[i]||''));
+  const qs=c.m==='A'?(filled.includes(c.q)?[c.q]:[]):filled.filter(i=>!c.ex.includes(i));
+  if(!qs.length||filled.length<2)return;
+  const q=qs[Math.floor(Math.random()*qs.length)];
+  cards.push({ri,q,a:filled.filter(i=>i!==q),first:null,tries:0,done:false})});
+ return shuffle(cards)}
+
+function setupV(L){const c=V.cfg,n=buildCards(L,c).length,ok=c.sel.length>=2&&n>0&&(c.m==='A'||c.sel.some(i=>!c.ex.includes(i)));
+ const chip=(k,i,on)=>`<label class="chip ${on?'on':''}"><input type="checkbox" data-cfg="${k}" data-c="${i}" ${on?'checked':''}>${esc(L.cols[i])}</label>`;
+ return`<div class="bar"><button data-a="back">← Terug</button><h2>Oefenen: ${esc(L.name)}</h2></div>
+<div class="card"><h3>1. Kies de blokken die meedoen</h3>${blk(L).map((b,j)=>`<label class="bl"><input type="checkbox" data-cfg="blk" data-id="${b.id}" ${c.blk.includes(b.id)?'checked':''}><span>${esc(b.name)} <small class="m" style="display:inline">· ${bCount(L,j)} items</small></span></label>`).join('')}</div>
+<div class="card"><h3>2. Kies minstens 2 kolommen</h3><div class="chips">${L.cols.map((_,i)=>chip('sel',i,c.sel.includes(i))).join('')}</div></div>
+<div class="card"><h3>3. Kies een leermethode</h3>
+<label class="opt"><input type="radio" name="m" data-cfg="m" value="A" ${c.m==='A'?'checked':''}><span><b>A · Vaste set</b><small class="m">Eén kolom is altijd de vraag; je vult de andere gekozen kolommen in.</small></span></label>
+${c.m==='A'?`<div class="sub">Vraagkolom: <select data-cfg="q">${c.sel.map(i=>`<option value="${i}" ${i===c.q?'selected':''}>${esc(L.cols[i])}</option>`).join('')}</select></div>`:''}
+<label class="opt ${c.sel.length<3?'dis':''}"><input type="radio" name="m" data-cfg="m" value="B" ${c.m==='B'?'checked':''} ${c.sel.length<3?'disabled':''}><span><b>B · Random</b><small class="m">Een willekeurige cel is de vraag, de rest vul je in. Vereist minstens 3 kolommen.</small></span></label>
+${c.m==='B'?`<div class="sub">Nooit als vraag (wel als antwoord):<div class="chips" style="margin-top:6px">${c.sel.map(i=>chip('ex',i,c.ex.includes(i))).join('')}</div></div>`:''}</div>
+<div class='card'><h3>4. Nakijk-strengheid</h3><input type='range' min='0' max='2' step='1' value='${c.s}' data-cfg='s' aria-label='Nakijk-strengheid'><div class='bar' style='justify-content:space-between;margin:6px 0'>${['Soepel','Gemiddeld','Streng'].map((n,i)=>i==c.s?`<b>${n}</b>`:`<span class='m'>${n}</span>`).join('')}</div><small class='m'>${['Soepel: korte klinkers (e voor é, o voor oo), z, c, kh en iets grotere tikfouten worden goedgerekend, mét melding.','Gemiddeld: een vergeten lange klinker (e voor é, o voor oo) en een klein tikfoutje (1 letter fout, vergeten of extra) bij langere woorden worden goedgerekend, mét melding.','Streng: exacte spelling volgens de transliteratie (é, oo, dz, ch, ps, ks…).'][c.s]} Dezelfde soort fout voor de 2e keer in een sessie telt altijd fout.</small></div>
+<label class='opt'><input type='checkbox' data-cfg='star' ${c.star?'checked':''}><span>Alleen woorden met een ster ★ oefenen</span></label>
+<label class="opt"><input type="checkbox" data-cfg="len" ${c.len?'checked':''}><span>Accenten negeren bij het nakijken<small class="m">Hoofdletters tellen nooit mee. Meerdere goede antwoorden in één cel scheid je met / of ;</small></span></label>
+<p class="m">${n} kaartjes</p><button class="p big" data-a="start" ${ok?'':'disabled'}>Leren</button><button class='big' data-a='mkT' ${ok?'':'disabled'}>📝 Opslaan als toets…</button>`}
+
+function quizV(L){const z=V.qz,k=z.q[0],done=z.cards.filter(c=>c.done).length;
+ const inp=k.a.map((i,j)=>{const f=z.fb&&z.fb[i];return`<div class="fld"><label>${esc(L.cols[i])}</label><input id="in${i}" autocomplete="off" autocapitalize="off" spellcheck="false" class="${f?(f.ok?(f.note?'warn':'ok'):'bad'):''}" value="${f?esc(f.given):''}" ${z.fb?'readonly':''} ${!z.fb&&j===0?'data-focus':''}>${f&&f.note?`<div class='fnote'>${esc(f.note)}</div>`:''}${f&&!f.ok?`<div class="fbk">Goed: <b>${esc(L.rows[k.ri][i])}</b></div>`:''}</div>`}).join('');
+ return`<div class="bar"><button data-a="back">Stoppen</button><div class="prog"><i style="width:${done/z.cards.length*100}%"></i></div><small class="m" style="display:inline">${done}/${z.cards.length}</small></div>
+<div class="card qc"><small class="m">${esc(L.cols[k.q])}</small><div class="qt">${esc(L.rows[k.ri][k.q])}</div><div><button class='x' data-a='sayq' title='Uitspraak' aria-label='Uitspraak'>🔊</button>${starBtn(L,k.ri)}</div>${k.tries?'<small class="m">Terugkerend kaartje</small>':''}</div>${inp}
+${z.fb?'<button class="p big" data-a="next" data-focus>Volgende</button>':'<button class="p big" data-a="check">Nakijken</button>'}`}
+
+function stats(cards){const per={};let c=0,w=0;
+ cards.forEach(k=>{for(const i in k.first){const p=per[i]??={c:0,w:0};if(k.first[i].ok){c++;p.c++}else{w++;p.w++}}});
+ const g=(c,w)=>c+w?Math.round((1+9*c/(c+w))*10)/10:null;
+ return{c,w,grade:g(c,w),per:Object.entries(per).map(([i,p])=>({i:+i,...p,grade:g(p.c,p.w)}))}}
+
+function finish(L){const st=stats(V.qz.cards);
+ V.res={...st,cfg:JSON.parse(JSON.stringify(V.cfg)),cards:V.qz.cards.slice().sort((a,b)=>a.ri-b.ri)};
+ L.results.push({t:Date.now(),c:st.c,w:st.w,grade:st.grade,cols:V.cfg.sel.map(i=>L.cols[i])});L.results=L.results.slice(-30);logSession(L,st);save();go('res')}
+
+function resV(L){const r=V.res,c=r.cfg;
+ return`<div class="bar"><button data-a="back">← ${esc(subj().name)}</button><h2>Resultaat · ${esc(L.name)}</h2></div>
+<div class="card hero"><div class="grade">${fmt(r.grade)}</div><div><b>Totaalcijfer</b><div class="m">${r.c} goed · ${r.w} fout · ${r.c+r.w} antwoorden</div></div></div>
+${errSection(r,L)}<div class="card"><h3>Cijfer per kolom</h3>${r.per.map(p=>`<div class="pc"><span>${esc(L.cols[p.i])}</span><div class="prog"><i style="width:${p.c/(p.c+p.w)*100}%"></i></div><b>${fmt(p.grade)}</b><small class="m">${p.c} goed · ${p.w} fout</small></div>`).join('')}</div>
+<div class="card"><h3>Overzicht</h3><div class="scroll"><table class="rt"><thead><tr><th>Blok</th>${c.sel.map(i=>`<th>${esc(L.cols[i])}</th>`).join('')}</tr></thead><tbody>${r.cards.map(k=>`<tr><td class="q">${esc(bOf(L,k.ri)?.name)}</td>${c.sel.map(i=>{const v=L.rows[k.ri][i]||'';if(i===k.q)return`<td class="q">${esc(v)}<small>vraag</small></td>`;const f=k.first&&k.first[i];if(!f)return`<td>${esc(v)}</td>`;return f.ok?`<td class="ok">✓ ${esc(v)}</td>`:`<td class="bad">✗ <s>${esc(f.given||'leeg')}</s> → ${esc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>
+<div class="bar"><button class="p" data-a="start">Opnieuw oefenen</button>${r.w?'<button class="p" data-a="focus">Alleen fouten oefenen</button>':''}<button data-a="back">Klaar</button></div>`}
+
+function render(){const L=LST();let h='';const sc=$('#app .card.scroll'),pos=sc&&V.last===V.scr?[sc.scrollTop,sc.scrollLeft]:null,wy=window.scrollY;
+ if(V.scr==='home')h=home();else if(V.scr==='subj')h=subjV();else if(V.scr==='list')h=listV(L);else if(V.scr==='setup')h=setupV(L);else if(V.scr==='quiz')h=quizV(L);else if(V.scr==='hist')h=histV();else if(V.scr==='histd')h=histD();else if(V.scr==='rules')h=rulesV();else if(V.scr==='stats')h=statsV();else h=resV(L);
+ $('#app').innerHTML=h;if(pos){const n=$('#app .card.scroll');if(n){n.scrollTop=pos[0];n.scrollLeft=pos[1]}}if(V.last===V.scr)window.scrollTo(0,wy);V.last=V.scr;$('#st').textContent=streakNow()?'🔥 '+streakNow():'';const f=$('#app [data-focus]');f&&f.focus()}
+
+/* ---------- nakijken ---------- */
+const nz=(s,l)=>{s=String(s||'').replace(/\u2026/g,'...').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();return l?s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC'):s};
+const same=(a,b,l)=>{const ps=s=>String(s).split(/[;,]/).map(x=>nz(x,l)).filter(Boolean).sort().join('|'),pa=ps(a);return !!pa&&String(b).split(/\s*\/\s*/).some(e=>ps(e)===pa)};
+
+/* ---------- mappen, toetsen, hervatten, import-assistent, statistieken ---------- */
+const perms=a=>a.length<2?[a]:a.length>4?[a,[...a].reverse()]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const RKEY='woordjes.run',getRun=()=>{try{return JSON.parse(localStorage.getItem(RKEY))}catch(e){return null}},clearRun=()=>{try{localStorage.removeItem(RKEY)}catch(e){}};
+function saveRun(){try{const z=V.qz;if(!z||!z.q.length)return clearRun();localStorage.setItem(RKEY,JSON.stringify({s:V.s,l:V.l,cfg:V.cfg,z:{cards:z.cards,q:z.q.map(k=>z.cards.indexOf(k)),err:z.err,d:Math.round((Date.now()-z.t0)/1000),mode:z.mode,toets:z.toets}}))}catch(e){}}
+function resumeCard(){const r=getRun();if(!r)return'';const s=S.subjects.find(x=>x.id===r.s),l=s&&s.lists.find(x=>x.id===r.l);if(!l)return'';const done=r.z.cards.filter(c=>c.done).length;
+ return`<div class='card bar' style='border-color:var(--pri)'><div><b>▶ Ga verder waar je gebleven bent</b><small class='m'>${esc(s.icon||'')} ${esc(s.name)} · ${esc(l.name)}${r.z.toets?' · toets '+esc(r.z.toets):''} · ${done}/${r.z.cards.length} afgerond</small></div><span class='sp'></span><button class='p' data-a='resume'>Verder</button><button class='d' data-a='dropRun'>Verwijder</button></div>`}
+function toetsRow(){const T=(S.toetsen||[]).slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);if(!T.length)return'';const today=day(),first=T.find(t=>t.date>=today);
+ const dd=t=>{const n=Math.round((new Date(t.date+'T00:00')-new Date(today+'T00:00'))/864e5);return n<0?'verlopen':n===0?'vandaag':n===1?'morgen':'over '+n+' dagen'};
+ const info=t=>{const s=S.subjects.find(x=>x.id===t.s),l=s&&s.lists.find(x=>x.id===t.l);if(!l)return null;const bs=blk(l).filter(b=>t.cfg.blk.includes(b.id)).map(b=>b.name);return`${esc(s.icon||'')} ${esc(s.name)} · ${esc(l.name)} · ${esc(bs.join(', ')||'geen blokken')}`};
+ return`<h3 style='margin:4px 0 8px'>Opkomende toetsen</h3><div class='trow'>${T.map(t=>{const i=info(t);if(!i)return'';return`<div class='tc ${t===first?'next':''} ${t.date<today?'old':''}'><button class='tcb' data-a='toets' data-id='${t.id}'><b>${esc(t.name)}</b><span class='m'>${new Date(t.date+'T00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} · ${dd(t)}</span><small class='m'>${i}</small><span class='go'>▶ Start toets</span></button><button class='x' data-a='delT' data-id='${t.id}' title='Toets verwijderen' aria-label='Toets verwijderen'>×</button></div>`}).join('')}</div>`}
+function listCard(l,s){const r=l.results.at(-1);return`<div class='card'><div class='bar'><div><b>${esc(l.name)}</b><small class='m'>${l.cols.length} kolommen · ${l.rows.length} items${r?` · laatste cijfer ${fmt(r.grade)}`:''}</small></div><span class='sp'></span><button class='p' data-a='prac' data-id='${l.id}'>Leren</button><button data-a='edit' data-id='${l.id}'>Bewerken</button>${(s.folders||[]).length?`<button class='x' data-a='mv' data-id='${l.id}' title='Verplaats naar map' aria-label='Verplaats naar map'>📁</button>`:''}</div></div>`}
+function folderView(s){const F=s.folders||[],ids=F.map(f=>f.id),loose=s.lists.filter(l=>!ids.includes(l.folder));
+ if(!F.length)return s.lists.map(l=>listCard(l,s)).join('')||'<p class="m">Nog geen lijsten in dit vak.</p>';
+ const sec=(f,ls)=>`<div class='fs'><div class='bar'>${f?`<h3 style='margin:0'>📁 ${esc(f.name)}</h3><span class='sp'></span><button class='x' data-a='addL' data-f='${f.id}'>+ lijst</button><button class='x' data-a='renF' data-id='${f.id}'>Hernoem</button><button class='x' data-a='delF' data-id='${f.id}'>Verwijder map</button>`:`<h3 style='margin:0' class='m'>Zonder map</h3>`}</div>${ls.map(l=>listCard(l,s)).join('')||'<p class="m">Geen lijsten in deze map.</p>'}</div>`;
+ return F.map(f=>sec(f,s.lists.filter(l=>l.folder===f.id))).join('')+(loose.length?sec(null,loose):'')}
+/* oplopende lesnummers in een extra kolom → blokken “Les N”; die kolom wordt weggelaten */
+function lesSplit(rows,hd){const h=hd?rows[0]:null,d=hd?rows.slice(1):rows.slice(),w=Math.max(0,...d.map(r=>r.length));
+ for(let j=w-1;j>=0;j--){const ne=d.map((r,i)=>[String(r[j]||'').trim(),i]).filter(a=>a[0]);
+  if(ne.length<2||!ne.every(a=>/^\d{1,3}$/.test(a[0])))continue;
+  const v=ne.map(a=>+a[0]);
+  if(v.some((x,i)=>i&&x<v[i-1])||new Set(v).size<2||new Set(v).size*2>d.length)continue;
+  const marks=[];let prev=null;ne.forEach(a=>{if(a[0]!==prev){marks.push({s:a[1],name:'Les '+(+a[0])});prev=a[0]}});
+  d.forEach(r=>r.splice(j,1));if(h)h.splice(j,1);
+  return{rows:h?[h,...d]:d,marks}}
+ return{rows,marks:[]}}
+/* import-assistent: aantal kolommen of regels wijkt af van de lijst */
+function assistant(ls,o,n,ragged){const L=LST(),body=o.hd?ls.rows.slice(1):ls.rows,head=o.hd?ls.rows[0]:null;
+ const nm=k=>head&&head[k]?head[k]:'Kolom '+(k+1),ex=k=>{const t=(body.find(r=>r[k])||[])[k];return t?' \u2013 bijv. '+esc(String(t).slice(0,18)):''};
+ const sel=j=>`<label>${esc(L.cols[j])}<select data-t='${j}'>${Array.from({length:n},(_,k)=>`<option value='${k}' ${k===j?'selected':''}>${esc(nm(k))}${ex(k)}</option>`).join('')}<option value='-' ${j>=n?'selected':''}>Streepje “-”</option><option value=''>Leeg laten</option></select></label>`;
+ modal(`<h3>Import-assistent</h3><p class='m'>Het bestand heeft <b>${n}</b> kolommen, de lijst heeft <b>${L.cols.length}</b>${ragged?`; ${ragged} regels hebben een ander aantal kolommen`:''}. Kies per kolom van de lijst waar de gegevens vandaan komen; kolommen die je niet kiest worden genegeerd.</p>${L.cols.map((_,j)=>sel(j)).join('')}<label><input type='checkbox' id='am'> Overtollige kolommen samenvoegen met de laatste kolom</label><label>Ontbrekende cellen aanvullen met <select id='af'><option value='-'>een streepje “-”</option><option value=''>niets (leeg)</option></select></label><label><input type='checkbox' id='ax'> In plaats daarvan de lijst uitbreiden met extra kolommen, zoals het bestand</label>`,mm=>{
+  if(mm.querySelector('#ax').checked){importRows(ls.rows,o.hd,ls.marks);return}
+  const sl=[...mm.querySelectorAll('[data-t]')].map(s=>s.value),fill=mm.querySelector('#af').value,mg=mm.querySelector('#am').checked,last=sl.length-1;
+  importRows(body.map(r=>sl.map((v,j)=>{if(v==='-')return'-';if(v==='')return'';let t=r[+v];if(mg&&j===last&&+v<n-1)t=r.slice(+v).filter(Boolean).join(' ');return t&&String(t).trim()?t:fill})),false,ls.marks)},'Importeren')}
+/* StudyGo en andere websites: een gekopieerde tabel wordt rij voor rij met tabs ingevuld */
+function wirePaste(){const t=$('#pt');if(t)t.addEventListener('paste',e=>{const h=e.clipboardData&&e.clipboardData.getData('text/html');if(h&&/<table/i.test(h)){e.preventDefault();const d=new DOMParser().parseFromString(h,'text/html');t.value=[...d.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>c.textContent.replace(/\s+/g,' ').trim()).join('\t')).join('\n')}})}
+/* statistieken */
+function logStats(L){const st=S.stat=S.stat||{days:{},words:{}},d=st.days[day()]=st.days[day()]||{c:0,w:0,n:0,g:0,sec:0};
+ d.c+=V.res.c;d.w+=V.res.w;d.n++;d.g+=V.res.grade||0;d.sec+=Math.round((Date.now()-V.qz.t0)/1000);
+ V.res.cards.forEach(k=>{const t=L.rows[k.ri][0]||'',key=L.id+'|'+t.slice(0,40),w=st.words[key]=st.words[key]||{t,ln:L.name,ok:0,ko:0,run:0},good=k.first&&Object.values(k.first).every(f=>f.ok);if(good){w.ok++;w.run++}else{w.ko++;w.run=0}w.last=day()})}
+function statsV(){const st=S.stat||{days:{},words:{}},W=Object.values(st.words),D=Object.values(st.days);
+ if(!D.length)return`<div class='bar'><h2>Statistieken</h2></div><p class='m'>Nog geen gegevens: rond een overhoring af om je voortgang te zien.</p>`;
+ const sum=k=>D.reduce((a,d)=>a+(d[k]||0),0),learned=W.filter(w=>w.run>=2).length,busy=W.filter(w=>w.run<2&&w.ok+w.ko>0).length,avg=sum('n')?sum('g')/sum('n'):null,pct=sum('c')+sum('w')?Math.round(100*sum('c')/(sum('c')+sum('w'))):0;
+ const days=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return{l:d.getDate(),...(st.days[day(d)]||{c:0,w:0,n:0,g:0})}}),mx=Math.max(10,...days.map(d=>d.c+d.w));
+ const bars=days.map((d,i)=>{const x=i*38+8,hc=d.c/mx*110,hw=d.w/mx*110;return`<rect x='${x}' y='${120-hc-hw}' width='26' height='${hw}' fill='var(--bad)' rx='3'/><rect x='${x}' y='${120-hc}' width='26' height='${hc}' fill='var(--ok)' rx='3'/><text x='${x+13}' y='136' font-size='10' text-anchor='middle' fill='var(--mut)'>${d.l}</text>`}).join('');
+ const pts=days.map((d,i)=>d.n?[i*38+21,10+(10-d.g/d.n)/9*100,d.g/d.n]:null).filter(Boolean),hard=W.filter(w=>w.ko).sort((a,b)=>b.ko-a.ko).slice(0,8);
+ return`<div class='bar'><h2>Statistieken</h2></div>
+<div class='kpis'><div class='kpi'><b>${learned}</b>woorden geleerd<small class='m'>2× foutloos op rij</small></div><div class='kpi'><b>${busy}</b>woorden in oefening</div><div class='kpi'><b>${fmt(avg)}</b>gemiddeld cijfer</div><div class='kpi'><b>${pct}%</b>antwoorden goed</div><div class='kpi'><b>${sum('n')}</b>overhoringen<small class='m'>${Math.round(sum('sec')/60)} min geoefend</small></div><div class='kpi'><b>🔥 ${streakNow()}</b>dagen op rij<small class='m'>record ${(S.streak||{}).best||0}</small></div></div>
+<div class='card'><h3>Antwoorden per dag (laatste 14 dagen)</h3><svg viewBox='0 0 540 142' class='chart' role='img' aria-label='Goede en foute antwoorden per dag'>${bars}</svg><small class='m'><span class='ok-t'>■</span> goed  <span class='bad-t'>■</span> fout</small></div>
+<div class='card'><h3>Gemiddeld cijfer per dag</h3><svg viewBox='0 0 540 125' class='chart' role='img' aria-label='Gemiddeld cijfer per dag'><line x1='0' x2='540' y1='60' y2='60' stroke='var(--line)' stroke-dasharray='4'/><polyline points='${pts.map(p=>p[0]+','+p[1]).join(' ')}' fill='none' stroke='var(--pri)' stroke-width='2'/>${pts.map(p=>`<circle cx='${p[0]}' cy='${p[1]}' r='4' fill='var(--pri)'><title>${fmt(p[2])}</title></circle>`).join('')}</svg><small class='m'>Stippellijn = 5,5 (voldoende)</small></div>
+${hard.length?`<div class='card'><h3>Moeilijkste woorden</h3>${hard.map(w=>`<div class='ec'><b>${esc(w.t)}</b><span class='m'>${esc(w.ln)}</span><span class='bad-t'>${w.ko}× fout</span><span class='ok-t'>${w.ok}× goed</span></div>`).join('')}</div>`:''}`}
+/* ---------- transliteratie, nakijken, strengheid ---------- */
+const TR={'α':'a','β':'b','γ':'g','δ':'d','ε':'e','ζ':'dz','η':'é','θ':'th','ι':'i','κ':'k','λ':'l','μ':'m','ν':'n','ξ':'ks','ο':'o','π':'p','ρ':'r','σ':'s','ς':'s','τ':'t','υ':'u','φ':'f','χ':'ch','ψ':'ps','ω':'oo'};
+const ERRN={eta:'eta (é)',omega:'omega (oo)',dz:'zèta (dz)',ch:'chi (ch)',ks:'ksi (ks)',spelling:'spelling'};
+/* Grieks (met of zonder accenten) of Latijns getypt → vaste Latijnse spelling; accenten, spiritus en iota-subscriptum vallen weg */
+const tl=s=>[...String(s).replace(/\u2026/g,'...').normalize('NFC')].map(ch=>{if(!GR.test(ch))return ch.toLowerCase();const b=ch.normalize('NFD')[0].toLowerCase();return TR[b]??''}).join('').replace(/\s+/g,' ').trim();
+const cm=s=>(s.match(/[éêèëē]|oo/g)||[]).length;
+const k1=s=>s.replace(/[éêèëē]/g,'e').replace(/oo|[óòôō]/g,'o');
+const k2=s=>k1(s).replace(/ee/g,'e').replace(/dz/g,'z').replace(/kh/g,'ch').replace(/ph/g,'f').replace(/c(?!h)/g,'k').replace(/x/g,'ks');
+const devs=(ty,ex)=>{const k=[];if(ex.includes('é')&&!ty.includes('é'))k.push('eta');if(ex.includes('oo')&&!ty.includes('oo'))k.push('omega');if(ex.includes('dz')&&!ty.includes('dz'))k.push('dz');if(ex.includes('ch')&&!ty.includes('ch'))k.push('ch');if(ex.includes('ks')&&!ty.includes('ks'))k.push('ks');return k.length?k:['spelling']};
+function judgeG(v,exp,lvl,z){
+ const gs=exp.replace(/\([^)]*\)/g,'').split(/\s*\/\s*/).map(g=>g.split(/\s*[;,]\s*/).map(tl).filter(Boolean)).filter(g=>g.length),cands=gs.length>1?[...gs,gs.flat()]:gs,alts=cands.flatMap(P=>perms(P).map(p=>p.join(' / '))),ty=tl(v).split(/\s*[\/;,]\s*/).filter(Boolean).join(' / ');
+ if(!ty||!alts.length)return{ok:false};
+ if(alts.includes(ty))return{ok:true};
+ let best=null;
+ alts.forEach(ex=>{const lv=k1(ty)===k1(ex)&&cm(ty)<=cm(ex)?1:k2(ty)===k2(ex)?2:0;if(lv&&(!best||lv<best.lv))best={ex,lv}});
+ if(!best){if(lvl>=1){const tp=ty.split(' / ');let hit=null;alts.forEach(ex=>{const ep=ex.split(' / ');if(hit||ep.length!==tp.length)return;if(tp.every((x,i)=>lev(x,ep[i])<=tol(ep[i].length,lvl)))hit=ex});if(hit)return{ok:true,kinds:[],note:`Goed gerekend, maar let op: er zat een klein spellingsverschil in. Exact: “${hit}”.`}}return{ok:false}}
+ const kinds=devs(ty,best.ex);
+ kinds.forEach(k=>z.err[k]=(z.err[k]||0)+1);
+ const rep=kinds.find(k=>z.err[k]>=2),what=kinds.length===1&&kinds[0]==='spelling'?`de exacte spelling is “${best.ex}”`:'het is met '+kinds.map(k=>'een '+ERRN[k]).join(' en ');
+ if(rep)return{ok:false,kinds,note:`Dit is de ${z.err[rep]}e keer dezelfde fout (${ERRN[rep]}) in deze sessie, daarom fout gerekend. Let op: ${what}.`};
+ if(best.lv>lvl)return{ok:false,kinds,note:`Bijna goed, maar let op: ${what}.`};
+ return{ok:true,kinds,note:`Goed gerekend, maar let op: ${what}.`}}
+/* kleine typfouten: Damerau-Levenshtein per onderdeel; de toegestane afstand hangt af van de woordlengte en de strengheid */
+const lev=(a,b)=>{const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
+const tol=(n,lvl)=>lvl>=2?(n>=12?3:n>=6?2:n>=3?1:0):lvl===1?(n>=10?2:n>=4?1:0):0;
+function near(a,b,l,lvl){const ps=s=>String(s).split(/[;,]/).map(x=>nz(x,l)).filter(Boolean),pa=ps(a);if(!pa.length)return null;
+ for(const e of String(b).split(/\s*\/\s*/)){const pb=ps(e);if(pb.length!==pa.length)continue;const used=new Set();let ok=true;
+  for(const x of pa){let bi=-1,bd=99;pb.forEach((y,i)=>{if(used.has(i))return;const d=lev(x,y);if(d<bd){bd=d;bi=i}});if(bi<0||bd>tol(pb[bi].length,lvl)){ok=false;break}used.add(bi)}
+  if(ok)return{e}}
+ return null}
+const judge=(v,exp,cfg,z)=>{const lv=2-cfg.s;if(GR.test(exp))return judgeG(v,exp,lv,z);if(same(v,exp,cfg.len))return{ok:true};const f=lv>=1?near(v,exp,cfg.len,lv):null;return f?{ok:true,note:`Goed gerekend, maar let op: er zat een klein spellingsverschil in. Exact: “${f.e}”.`}:{ok:false}};
+/* ---------- uitspraak, ster, streak, geschiedenis ---------- */
+function say(t){try{const u=new SpeechSynthesisUtterance(String(t||'').replace(/\([^)]*\)/g,''));u.lang=GR.test(t)?'el-GR':/[\u4e00-\u9fff]/.test(t)?'zh-CN':'nl-NL';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const starBtn=(L,i)=>{const on=(L.stars||[]).includes(i);return`<button class='x star ${on?'on':''}' data-a='star' data-r='${i}' title='Markeer als moeilijk' aria-label='Ster'>${on?'★':'☆'}</button>`};
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const yest=()=>{const y=new Date();y.setDate(y.getDate()-1);return day(y)};
+const streakNow=()=>{const s=S.streak;return s&&(s.last===day()||s.last===yest())?s.n:0};
+function bump(){const s=S.streak||(S.streak={n:0,last:'',best:0});if(s.last!==day()){s.n=s.last===yest()?s.n+1:1;s.last=day();s.best=Math.max(s.best||0,s.n)}}
+const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function logSession(L,st){const c=V.cfg,z=V.qz;bump();clearRun();logStats(L);
+ const h={id:uid(),t:Date.now(),dur:Math.round((Date.now()-z.t0)/1000),sn:subj().name,ln:L.name,mode:z.mode,s:c.s,grade:st.grade,c:st.c,w:st.w,errs:z.err,per:st.per.map(p=>({n:L.cols[p.i],c:p.c,w:p.w,g:p.grade})),cols:c.sel.map(i=>L.cols[i]),
+  cards:V.res.cards.map(k=>({b:bOf(L,k.ri).name,cells:c.sel.map(i=>{const f=k.first&&k.first[i];return{t:L.rows[k.ri][i]||'',q:i===k.q,g:f?f.given:null,ok:f?f.ok:null,n:f&&f.note||''}})}))};
+ S.hist=[h,...(S.hist||[])].slice(0,40)}
+const errSection=(r,L)=>{const w=r.cards.filter(k=>Object.values(k.first||{}).some(f=>!f.ok));if(!w.length)return'';
+ return`<div class='card'><h3>Foute woorden (${w.length})</h3>${w.map(k=>`<div class='eb'><b>${esc(L.rows[k.ri][k.q])}</b> <small class='m' style='display:inline'>${esc(L.cols[k.q])}</small>${k.a.filter(i=>k.first[i]&&!k.first[i].ok).map(i=>`<div class='ec'><span class='m'>${esc(L.cols[i])}</span><s class='bad-t'>${esc(k.first[i].given||'leeg')}</s> → <b class='ok-t'>${esc(L.rows[k.ri][i])}</b></div>`).join('')}</div>`).join('')}</div>`};
+function histV(){const H=S.hist||[];
+ return`<div class='bar'><h2>Geschiedenis &amp; cijfers</h2></div>`+(H.length?`<div class='card scroll'><table class='rt'><thead><tr><th>Datum</th><th>Vak · lijst</th><th>Duur</th><th>Cijfer</th><th>Goed / fout</th><th></th></tr></thead><tbody>${H.map(h=>`<tr class='hr' data-a='histd' data-id='${h.id}'><td>${new Date(h.t).toLocaleString('nl-NL',{dateStyle:'short',timeStyle:'short'})}</td><td>${esc(h.sn)} · ${esc(h.ln)}${h.mode&&h.mode!=='normaal'?` <small class='m'>${esc(h.mode)}</small>`:''}</td><td>${fmtT(h.dur)}</td><td><b>${fmt(h.grade)}</b></td><td>${h.c} / ${h.w}</td><td>›</td></tr>`).join('')}</tbody></table></div>`:'<p class="m">Nog geen afgeronde sessies.</p>')}
+function histD(){const h=(S.hist||[]).find(x=>x.id===V.h);if(!h)return histV();const er=Object.entries(h.errs||{});
+ return`<div class='bar'><button data-a='hist'>← Geschiedenis</button><h2>${new Date(h.t).toLocaleString('nl-NL',{dateStyle:'medium',timeStyle:'short'})}</h2></div>
+<div class='card hero'><div class='grade'>${fmt(h.grade)}</div><div><b>${esc(h.sn)} · ${esc(h.ln)}</b><div class='m'>${h.c} goed · ${h.w} fout · duur ${fmtT(h.dur)} · nakijken: ${['soepel','gemiddeld','streng'][h.s]||'–'}${h.mode==='fout-focus'?' · fout-focus':''}</div>${er.length?`<div class='m'>Foutsoorten: ${er.map(([k,n])=>`${ERRN[k]||k} ×${n}`).join(', ')}</div>`:''}</div></div>
+<div class='card'><h3>Cijfer per kolom</h3>${h.per.map(p=>`<div class='pc'><span>${esc(p.n)}</span><div class='prog'><i style='width:${p.c/(p.c+p.w)*100}%'></i></div><b>${fmt(p.g)}</b><small class='m'>${p.c} goed · ${p.w} fout</small></div>`).join('')}</div>
+<div class='card'><h3>Overzicht</h3><div class='scroll'><table class='rt'><thead><tr><th>Blok</th>${h.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${h.cards.map(k=>`<tr><td class='q'>${esc(k.b)}</td>${k.cells.map(c=>c.q?`<td class='q'>${esc(c.t)}<small>vraag</small></td>`:c.ok==null?`<td>${esc(c.t)}</td>`:c.ok?`<td class='ok'>✓ ${esc(c.t)}${c.n?`<small>${esc(c.n)}</small>`:''}</td>`:`<td class='bad'>✗ <s>${esc(c.g||'leeg')}</s> → ${esc(c.t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+function rulesV(){return`<div class='bar'><h2>Taalregels &amp; uitleg</h2></div>
+<div class='card rl'><h3>Typen met een gewoon toetsenbord</h3><p class='m'>Accenten, spiritus en iota-subscriptum negeer je; hoofdletters maken niet uit. Je mag ook Griekse letters typen.</p><div class='chips'>${Object.entries(TR).map(([g,l])=>`<span class='chip'><b>${g}</b>&nbsp;=&nbsp;${l}</span>`).join('')}</div><p>Let op: η = <b>é</b> (lange e) en ω = <b>oo</b> (lange o). Die lange klinkers vergeet je makkelijk: de app meldt het, en rekent het fout als je dezelfde fout in een sessie herhaalt.</p></div>
+<div class='card rl'><h3>Augment (verleden tijd)</h3><p><b>Syllabisch:</b> begint de stam met een medeklinker, dan komt er <b>ἐ-</b> voor: λύω → <b>ἔ</b>λυσα.</p><p><b>Temporeel:</b> begint de stam met een klinker, dan wordt die lang: α → η, ε → η, ο → ω, ι → ῑ, υ → ῡ, αι → ῃ, οι → ῳ, αυ → ηυ, ευ → ηυ. Bijvoorbeeld ἄρχω → ἦρξα.</p><p><b>Samenstellingen:</b> het augment staat tussen voorzetsel en stam: ἀπο-λύω → ἀπ-έ-λυσα.</p><p class='m'>Geheugensteun: augment = extra klinker vooraan, alleen in de verleden tijd van de aanwijzende wijs.</p></div>
+<div class='card rl'><h3>Stamverlenging &amp; stamuitgang</h3><p>Bij contractwerkwoorden (-έω, -άω, -όω) wordt de stamklinker lang vóór σ en θ: ε → η, α → η (maar α blijft na ε, ι, ρ), ο → ω. Voorbeeld: φιλέω → φιλήσω, ἐφίλησα, ἐφιλήθην.</p><p><b>Medeklinkerstammen + σ:</b> κ, γ, χ + σ = ξ (ἄρχω → ἄρξω); π, β, φ + σ = ψ (γράφω → γράψω); τ, δ, θ, ζ vallen weg voor σ (πείθω → πείσω).</p></div>
+<div class='card rl'><h3>Tijdstammen &amp; uitgangen</h3><p><b>Futurum:</b> stam + σ + ω (λύσω).</p><p><b>Aoristus actief:</b> augment + stam + σα: -σα, -σας, -σε(ν), -σαμεν, -σατε, -σαν.</p><p><b>Aoristus passief:</b> augment + stam + θη: -θην, -θης, -θη, -θημεν, -θητε, -θησαν. Geheugensteun: θη is het passieve kenmerk.</p><p class='m'>Staat er in de lijst maar één aoristus, dan is de passieve kolom een “-”.</p></div>
+<div class='card rl'><h3>Chinees</h3><p>Leer altijd toon en woord samen (pinyin met toonteken). Radicalen (部首) helpen als geheugensteun voor tekens met dezelfde betekenisgroep.</p></div>`}
+/* ---------- import van rijen (PDF / plakken) ---------- */
+/* ---------- bestandsimport: Word, Excel, CSV, TXT ---------- */
+/* Tabellen (Excel, CSV, Word-tabellen): lege cellen blijven bewaard zodat kolommen op hun plek blijven */
+function tabRows(rows){rows=rows.filter(r=>r.some(c=>c));const w=Math.max(0,...rows.map(r=>{let i=r.length;while(i&&!r[i-1])i--;return i}));rows=rows.map(r=>Array.from({length:w},(_,i)=>r[i]||''));rows.tab=true;return rows}
+async function sheetRows(f,text){
+ if(!window.XLSX)throw new Error('De Excel-lezer kon niet laden (internetverbinding nodig). Sla het bestand op als CSV of gebruik Tekst plakken.');
+ const wb=XLSX.read(text?(await f.text()).replace(/^\uFEFF/,''):await f.arrayBuffer(),text?{type:'string',raw:true}:{type:'array'}),
+  get=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''}),
+  name=wb.SheetNames.find(n=>get(n).length)||wb.SheetNames[0];
+ return tabRows(get(name).map(r=>r.map(c=>String(c).replace(/\u00a0/g,' ').trim())))}
+async function docxRows(f){
+ if(!window.mammoth)throw new Error('De Word-lezer kon niet laden (internetverbinding nodig). Gebruik Tekst plakken.');
+ const html=(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()})).value,doc=new DOMParser().parseFromString(html,'text/html'),out=[],tx=s=>String(s).replace(/\u00a0/g,' ').trim();let tab=false;
+ doc.body.childNodes.forEach(n=>{
+  if(n.nodeName==='TABLE'){tab=true;n.querySelectorAll('tr').forEach(tr=>out.push([...tr.children].map(c=>tx(c.textContent))))}
+  else if(n.nodeType===1){const c=n.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));c.querySelectorAll('li').forEach(li=>li.append('\n'));
+   c.textContent.split(/\r?\n/).forEach(l=>{const r=splitLine(tx(l));if(r.length)out.push(r)})}});
+ return tab?tabRows(out):out.filter(r=>r.length)}
+async function fileRows(f){const ext=((f.name.match(/\.([^.]+)$/)||[])[1]||'').toLowerCase();
+ if(ext==='docx')return docxRows(f);
+ if(ext==='doc')throw new Error('Oude Word-bestanden (.doc) worden niet ondersteund. Sla het bestand op als .docx en probeer opnieuw.');
+ if(['xlsx','xlsm','xls','ods'].includes(ext))return sheetRows(f,false);
+ if(ext==='csv'||ext==='tsv'){if(window.XLSX)return sheetRows(f,true);return tabRows((await f.text()).replace(/^\uFEFF/,'').split(/\r?\n/).map(l=>l.split(/[;,\t]/).map(x=>x.trim())))}
+ return(await f.text()).split(/\r?\n/).map(splitLine).filter(r=>r.length)}
+async function pdfRows(buf){const pdf=await pdfjsLib.getDocument({data:buf}).promise,out=[];
+ for(let p=1;p<=pdf.numPages;p++){const tc=await(await pdf.getPage(p)).getTextContent(),ls=[];
+  tc.items.forEach(it=>{if(!it.str)return;const y=it.transform[5];let l=ls.find(l=>Math.abs(l.y-y)<3);if(!l)ls.push(l={y,t:[]});l.t.push({x:it.transform[4],w:it.width,s:it.str})});
+  ls.sort((a,b)=>b.y-a.y).forEach(l=>{l.t.sort((a,b)=>a.x-b.x);const c=[],cx=[];let end=0;
+   l.t.forEach(t=>{const gap=t.x-end;if(c.length&&gap<8){const last=c[c.length-1];c[c.length-1]+=(gap>1&&!/\s$/.test(last)&&!/^\s/.test(t.s)?' ':'')+t.s}else{c.push(t.s);cx.push(t.x)}end=t.x+t.w});
+   let r=c.map(s=>s.trim()),xs=cx.filter((x,i)=>r[i]);r=r.filter(Boolean);if(r.length===1){const sp=splitLine(r[0]);xs=[xs[0],...sp.slice(1).map(()=>null)];r=sp}if(r.length){r.xs=xs;r.pg=p;out.push(r)}})}
+ return out}
+const optOf=m=>{const g=q=>m.querySelector(q);return{sk:+g('#sk').value||0,pr:g('#pr').value,gk:g('#gk').checked,ls:g('#ls').checked,mg:g('#mg').checked,mc:Math.max(1,+g('#mc').value||3),ds:g('#ds').checked,tr:g('#tr').checked,sc:Math.max(0,isNaN(+g('#sc').value)?1:+g('#sc').value),hd:g('#hd').checked}};
+/* importfilters: startregel, haakjes, sub-regels samenvoegen, streepje, vertalingen inkorten */
+function proc(rows,o){
+ let d=rows.slice(Math.max(0,Math.min(rows.length-1,o.sk))).map(r=>Object.assign(r.map((t,i)=>({t,x:r.xs?r.xs[i]:null})),{pg:r.pg}));
+ const h0=o.hd?d.shift():null,head=h0?h0.map(c=>c.t):null;
+ const strip=s=>s.replace(/[(（][^)）]*[)）]/g,'').replace(/\s{2,}/g,' ').trim(),lead=r=>r[0].t.startsWith('(');
+ const modeOf=a=>{const c={};a.forEach(r=>c[r.length]=(c[r.length]||0)+1);return +Object.keys(c).sort((x,y)=>c[y]-c[x]||y-x)[0]||1};
+ /* 1. Vervolgregels herkennen: begint met een haakje, of staat verder naar rechts dan de hoofdwoorden (positie in de PDF) */
+ const geo=d.length>0&&d.every(r=>r[0].x!=null),cn={},base={};
+ if(geo)d.forEach(r=>{if(!lead(r)){const k=r.pg+'|'+Math.round(r[0].x/3);cn[k]=(cn[k]||0)+1}});
+ Object.keys(cn).forEach(k=>{const[p,u]=k.split('|');if(base[p]==null||cn[k]>cn[p+'|'+base[p]])base[p]=u});
+ d.forEach(r=>{r.cont=lead(r)||(geo&&base[r.pg]!=null&&Math.round(r[0].x/3)>+base[r.pg]+2)});
+ const lens={};d.forEach(r=>lens[r.length]=(lens[r.length]||0)+1);
+ const big=Math.max(...Object.keys(lens).filter(k=>lens[k]>=d.length*.2).map(Number));
+ const mode=geo?modeOf(d.filter(r=>!r.cont)):(isFinite(big)?big:modeOf(d));
+ if(!geo)d.forEach(r=>{r.cont=r.cont||(r.length<mode&&r.length<=mode/2)});
+ /* kolomposities van de hoofdwoorden: bepaalt onder welke kolom een vervolgcel staat */
+ const colX=[],mains=d.filter(r=>!r.cont&&r.length===mode);
+ if(geo&&mains.length){for(let j=0;j<mode;j++){const xs=mains.map(r=>r[j].x).filter(x=>x!=null).sort((a,b)=>a-b);colX.push(xs[xs.length>>1])}if(colX.some(x=>x==null))colX.length=0}
+ const colOf=(r,i)=>colX.length&&r[i].x!=null?colX.reduce((b,x,j)=>Math.abs(x-r[i].x)<Math.abs(colX[b]-r[i].x)?j:b,0):i;
+ /* 2. Haakjes negeren (altijd of alleen kolom 2); lege cellen en regels verdwijnen */
+ if(o.pr!=='0'){d.forEach(r=>{r.forEach((c,i)=>{if(o.pr==='1'||colOf(r,i)===1){const t=strip(c.t);c.rm=!!c.t&&!t;c.t=t}});const k=r.filter(c=>!c.rm);r.length=0;r.push(...k)});d=d.filter(r=>r.length)}
+ /* 3. Vervolgregels in de rij van het hoofdwoord plakken: nooit een nieuwe rij */
+ if(o.gk)d=greek(d,o,head,r=>!lead(r)&&kind(r[0].t)==='v'&&!(geo&&r.cont));else if(o.mg){
+  const p=o.mc-1,bl=[];
+  d.forEach(r=>{if(r.cont&&bl.length)bl[bl.length-1].s.push(r);else bl.push({r,s:[]})});
+  d=bl.map(({r,s})=>{const row=r.map(c=>({...c})),pass=[];
+   s.forEach(sl=>sl.forEach((c,i)=>{const br=c.t.startsWith('('),j=colOf(sl,i),last=pass[pass.length-1];
+    if(br){if(last&&(c.x==null||last.x==null||Math.abs(c.x-last.x)<12))last.t+=' '+c.t;else row[Math.min(c.x==null?1:j,row.length-1)].t+=' '+c.t}
+    else if(c.x!=null&&colX.length&&j!==p-1)row[Math.min(j,row.length-1)].t+=(j>=mode-1?' ':' / ')+c.t;
+    else pass.push({...c})}));
+   const at=Math.min(p,row.length);
+   if(pass.length)row.splice(at,0,...pass);else if(o.ds)row.splice(at,0,{t:'-',x:null});
+   return row.map(c=>c.t)});
+  if(head&&head.length<Math.max(0,...d.map(r=>r.length)))head.splice(Math.min(p,head.length),0,'')
+ }else d=d.map(r=>r.map(c=>c.t));
+ if(o.tr)d=d.map(r=>{const t=r.length-1,c=r[t]||'';if((c.match(/;/g)||[]).length<o.sc)return r;r[t]=c.split(';').map(g=>g.split(',')[0].trim()).filter(Boolean).join(' ; ');return r});
+ return head?[head,...d]:d}
+const GR=/[\u0370-\u03ff\u1f00-\u1fff]/,pl=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),bare=s=>s.replace(/[(\uff08][^)\uff09]*[)\uff09]/g,' ').trim();
+/* woordtype aan de uitgang: v = praesens/futurum, a = aoristus actief/medium, p = aoristus passief */
+function kind(t){const w=pl(bare(t)).split(/[\s,\/;]+/)[0]||'';if(!GR.test(w))return'';
+ if(/(αμην|ομην|υμην|εμην)$/.test(w)||/(α|ον)$/.test(w))return'a';
+ if(/ην$/.test(w))return'p';
+ if(/(ω|ομαι|ουμαι|αμαι|μι)$/.test(w))return'v';
+ return'?'}
+/* Grieks schema: elk woord wordt per woordvorm in een vaste kolom gezet, onafhankelijk van de PDF-lay-out */
+function greek(d,o,head,isNew){
+ const NM=['Praesens','Aoristus actief','Aoristus passief','Futurum','Vertaling'],bl=[],LT=/\p{L}/u,sb=s=>s.replace(/[(\uff08][^)\uff09]*[)\uff09]/g,'').replace(/\s{2,}/g,' ').trim();
+ d.forEach(r=>{if(isNew(r))bl.push([r]);else if(bl.length)bl[bl.length-1].push(r)});
+ if(head)head.splice(0,head.length,...NM);
+ return bl.map(lines=>{
+  const c=['','','','',''];let last=-1,seen=false;
+  const put=(i,t)=>{c[i]=!c[i]||c[i]==='-'?t:/\/$/.test(c[i])?c[i]+' '+t:c[i]+(i===4?' ':' / ')+t;last=i};
+  lines.forEach(r=>r.forEach(cell=>(cell.t.match(/\([^)]*\)|[^\s()]+/g)||[]).forEach(tok=>{
+   if(tok[0]==='('){if(o.pr!=='1'&&last>=0)c[last]+=' '+tok;return}
+   if(!LT.test(tok)){
+    if(/^[-\u2013\u2014]$/.test(tok)&&last>=0&&last<=1){const s=last+1;if(!c[s])c[s]='-';last=s}
+    else if(last>=0)c[last]+=' '+tok;
+    return}
+   if(!GR.test(tok)){put(4,tok);return}
+   if(last>=0&&/\/$/.test(c[last])){put(last,tok);return}
+   const k=kind(tok);
+   if(k==='p')put(2,tok);else if(k==='a')put(1,tok);
+   else if(k==='v'||!seen){put(seen?3:0,tok);seen=true}
+   else c[last]+=' '+tok})));
+  if(o.pr==='2')c[1]=sb(c[1]);
+  if(o.ds){if(!c[1])c[1]='-';if(!c[2])c[2]='-'}
+  return c})}
+function preview(rows){if(!rows.length)return note('Geen tekst gevonden. Is dit een gescande PDF? Daarvoor is OCR nodig; gebruik dan “Tekst plakken”.');
+ const pm=modal(`<h3>${rows.length} regels gevonden</h3><label>Sla de eerste <input type="number" id="sk" min="0" max="${rows.length-1}" value="0" style="width:84px;display:inline-block"> regels over<small class="m">Bijvoorbeeld een titel of kopregels bovenaan de PDF.</small></label>
+<label>Haakjes<select id="pr"><option value="0">niet negeren</option><option value="1">altijd negeren (alle kolommen)</option><option value="2">alleen negeren in kolom 2</option></select></label>
+<label><input type="checkbox" id="gk" ${!rows.tab&&/griek/i.test(subj()?.name||'')?'checked':''}> Grieks werkwoordschema: herken de kolommen aan de woordvorm <small class="m">Praesens · Aoristus actief · Aoristus passief · Futurum · Vertaling. Elke vorm komt altijd in zijn eigen kolom, ook als de PDF-opmaak afwijkt; een ontbrekende aoristus wordt “-”. Een regel hoort bij het werkwoord erboven tenzij hij met een nieuw Grieks werkwoord begint; regels vóór het eerste werkwoord worden genegeerd.</small></label>
+<label><input type="checkbox" id="mg" ${rows.tab?'':'checked'}> Zonder Grieks schema: sub-regels samenvoegen, extra regels komen in kolom nr. <input type="number" id="mc" min="1" value="3" style="width:70px;display:inline-block"></label>
+<label><input type="checkbox" id="ds" ${rows.tab?'':'checked'}> Ontbreekt zo’n extra vorm, zet dan “-” in die kolom <small class="m">Werkt samen met “Sub-regels samenvoegen”.</small></label>
+<label><input type='checkbox' id='ls' checked> Lesnummers (oplopende getallen in een extra kolom) automatisch in blokken “Les N” knippen</label>
+<label><input type="checkbox" id="tr"> Vertalingen inkorten (laatste kolom) vanaf <input type="number" id="sc" min="0" value="1" style="width:70px;display:inline-block"> puntkomma’s <small class="m">Van elke groep (gescheiden door ;) blijft alleen de eerste optie vóór de komma staan: “horen, luisteren ; begrijpen, vernemen” wordt “horen ; begrijpen”.</small></label><p class="m" id="pv"></p><div class="scroll"><table class="rt" id="pt2"></table></div><label><input type="checkbox" id="hd"> De eerste regel hierna bevat kolomnamen</label>`,m=>{const o=optOf(m),r0=proc(rows,o);if(!r0.length)return false;const ls=o.ls?lesSplit(r0,o.hd):{rows:r0,marks:[]},body=o.hd?ls.rows.slice(1):ls.rows;if(!body.length)return false;const n=Math.max(0,...body.map(r=>r.length)),ragged=body.filter(r=>r.length!==n).length;if(n!==LST().cols.length||ragged){assistant(ls,o,n,ragged);return}importRows(ls.rows,o.hd,ls.marks)},'Toevoegen');
+ const upd=()=>{const r=proc(rows,optOf(pm)),cn=Math.max(0,...r.map(x=>x.length));const o2=optOf(pm),ls2=o2.ls?lesSplit(r,o2.hd):{marks:[]};pm.querySelector('#pv').textContent=`${r.length} regels worden toegevoegd · ${cn} kolommen${ls2.marks.length?` · ${ls2.marks.length} blokken gevonden (${ls2.marks.slice(0,4).map(m=>m.name).join(', ')}…)`:''} · voorbeeld:`;pm.querySelector('#pt2').innerHTML=r.slice(0,6).map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')};
+ pm.addEventListener('input',upd);upd()}
+function importRows(rows,hd,marks=[]){const L=LST(),n=Math.max(...rows.map(r=>r.length));
+ if(hd){const h=rows.shift();for(let i=0;i<n;i++)if(i>=L.cols.length||/^Kolom \d+$/.test(L.cols[i]))L.cols[i]=(h[i]||'Kolom '+(i+1)).replace(/\u2026/g,'...')}
+ while(L.cols.length<n)L.cols.push('Kolom '+(L.cols.length+1));
+ L.rows.forEach(r=>{while(r.length<L.cols.length)r.push('')});
+ const off=L.rows.length;rows.forEach(r=>L.rows.push(L.cols.map((_,i)=>(r[i]||'').replace(/\u2026/g,'...'))));marks.forEach(m=>{const s=off+m.s,ex=blk(L).find(b=>b.s===s);if(ex)ex.name=m.name;else L.blocks.push({id:uid(),name:m.name,s})});save();render()}
+
+/* ---------- export / import ---------- */
+function exportBox(){const json=JSON.stringify(S,null,1);
+ const m=modal(`<h3>Back-up</h3><p class="m">Kopieer deze tekst of download het bestand en bewaar het als .json. Lukt downloaden hier niet, gebruik dan Kopieer.</p><textarea readonly>${esc(json)}</textarea><button id="cp" style="margin-top:8px">Kopieer</button>`,()=>{
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='woordjes-backup.json';a.click()}catch(e){}return false},'Download .json');
+ m.querySelector('#cp').onclick=async e=>{const ta=m.querySelector('textarea');try{await navigator.clipboard.writeText(json)}catch(x){ta.select();document.execCommand('copy')}e.target.textContent='Gekopieerd ✓'}}
+function importBox(){const m=modal(`<h3>Back-up importeren</h3><p class="m">Vakken en lijsten worden samengevoegd; een lijst met dezelfde naam wordt vervangen.</p><label>Kies een .json-bestand<input type="file" id="jf" accept=".json,application/json"></label><label>…of plak de inhoud<textarea id="jt"></textarea></label><p class="hint"></p>`,m=>{
+  try{const d=JSON.parse(m.querySelector('#jt').value);if(!Array.isArray(d.subjects))throw 0;
+   d.subjects.forEach(ns=>{let s=S.subjects.find(x=>x.name===ns.name);if(!s)S.subjects.push(s={id:uid(),name:String(ns.name),lists:[]});
+    (ns.lists||[]).forEach(nl=>{const l={id:uid(),name:String(nl.name),cols:nl.cols,rows:nl.rows||[],results:nl.results||[],blocks:nl.blocks,stars:nl.stars},i=s.lists.findIndex(x=>x.name===l.name);i<0?s.lists.push(l):s.lists[i]=l})});
+   save();render()}catch(e){m.querySelector('.hint').textContent='Dit is geen geldig back-upbestand.';return false}},'Importeren');
+ m.querySelector('#jf').onchange=async e=>{const f=e.target.files[0];if(f)m.querySelector('#jt').value=await f.text()}}
+
+function newList(fid){modal(`<h3>Nieuwe lijst</h3><label>Naam<input id="m1" placeholder="Bijv. Onregelmatige werkwoorden"></label><label>Kolommen (gescheiden door komma’s)<input id="m2" value="Praesens, Aoristus actief, Aoristus passief, Futurum, Vertaling"></label><p class="hint"></p>`,m=>{
+ const n=m.querySelector('#m1').value.trim(),c=m.querySelector('#m2').value.split(',').map(x=>x.trim()).filter(Boolean);
+ if(!n||c.length<2){m.querySelector('.hint').textContent='Geef een naam en minstens 2 kolommen op.';return false}
+ const l={id:uid(),name:n,cols:c,rows:[],results:[],folder:fid};subj().lists.push(l);save();go('list',{l:l.id})},'Maken')}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,id=b.dataset.id,s=subj(),L=LST();
+ switch(a){
+ case'home':go('home');break;
+ case'openS':go('subj',{s:id});break;
+ case'addS':modal(`<h3>Nieuw vak</h3><label>Naam<input id='m1'></label><label>Icoon (emoji, optioneel)<input id='m2' placeholder='bijv. 🏛️ of 🀄'></label><p class='hint'></p>`,m=>{const n=m.querySelector('#m1').value.trim();if(!n){m.querySelector('.hint').textContent='Vul een naam in.';return false}S.subjects.push({id:uid(),name:n,icon:Array.from(m.querySelector('#m2').value.trim()).slice(0,8).join(''),lists:[]});save();render()},'Toevoegen');break;
+ case'renS':ask('Vak hernoemen','Naam',s.name,v=>{s.name=v;save();render()});break;
+ case'delS':sure(`Vak “${s.name}” met alle lijsten verwijderen?`,()=>{S.subjects=S.subjects.filter(x=>x!==s);save();go('home')});break;
+ case'back':go('subj');break;
+ case'addL':newList(b.dataset.f);break;
+ case'edit':go('list',{l:id});break;
+ case'renL':ask('Lijst hernoemen','Naam',L.name,v=>{L.name=v;save();render()});break;
+ case'delL':sure(`Lijst “${L.name}” verwijderen?`,()=>{s.lists=s.lists.filter(x=>x!==L);save();go('subj')});break;
+ case'addCol':L.cols.push('Kolom '+(L.cols.length+1));L.rows.forEach(r=>r.push(''));save();render();break;
+ case'delCol':if(L.cols.length<=2)note('Een lijst heeft minstens 2 kolommen nodig.');else sure(`Kolom “${L.cols[+b.dataset.c]}” verwijderen?`,()=>{const c=+b.dataset.c;L.cols.splice(c,1);L.rows.forEach(r=>r.splice(c,1));save();render()});break;
+ case'addRow':L.rows.push(L.cols.map(()=>''));save();render();break;
+ case'delRow':{const r=+b.dataset.r;L.rows.splice(r,1);L.stars=(L.stars||[]).filter(x=>x!==r).map(x=>x>r?x-1:x);const bs=blk(L);bs.forEach(x=>{if(x.s>r)x.s--});L.blocks=bs.filter((x,j)=>j===0&&bs.length===1||(j<bs.length-1?bs[j+1].s>x.s:x.s<L.rows.length));save();render();break}
+ case'cut':{const r=+b.dataset.r;ask('Nieuw blok benoemen','Naam van het blok dat na deze rij begint','Blok '+(blk(L).length+1),v=>{blk(L).push({id:uid(),name:v,s:r+1});save();render()});break}
+ case'delB':L.blocks=blk(L).filter(x=>x.id!==id);save();render();break;
+ case'pdf':$('#pdf').click();break;
+ case'paste':modal('<h3>Tekst plakken</h3><p class="m">Eén item per regel; kolommen gescheiden door een tab, meerdere spaties, ; of |</p><textarea id="pt"></textarea>',m=>{preview(m.querySelector('#pt').value.split('\n').map(splitLine).filter(r=>r.length))},'Verder');wirePaste();break;
+ case'prac':V.l=id;{const l=LST();V.cfg={sel:[0,1].filter(i=>i<l.cols.length),m:'A',q:0,ex:[],len:false,s:1,star:false,blk:blk(l).map(b=>b.id)}}go('setup');break;
+ case'start':{const cards=buildCards(L,V.cfg);V.qz={cards,q:cards.slice(),fb:null,err:{},t0:Date.now(),mode:'normaal'};saveRun();go('quiz');break}
+ case'check':{const k=V.qz.q[0],fb={};k.a.forEach(i=>{const v=$('#in'+i).value;fb[i]={...judge(v,L.rows[k.ri][i],V.cfg,V.qz),given:v}});
+  if(!k.first)k.first=fb;k.tries++;k.done=Object.values(fb).every(f=>f.ok);V.qz.fb=fb;saveRun();render();break}
+ case'next':{const z=V.qz,k=z.q.shift();z.fb=null;
+  if(!k.done)z.q.splice(Math.min(z.q.length,3+Math.floor(Math.random()*3)),0,k); /* fout: komt later in de sessie terug */
+  z.q.length?(saveRun(),render()):finish(L);break}
+ case'hist':go('hist');break;
+ case'histd':go('histd',{h:id});break;
+ case'rules':go('rules');break;
+ case'theme':{const R=document.documentElement,dk=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;R.dataset.theme=dk?'light':'dark';S.theme=R.dataset.theme;save();break}
+ case'sayq':{const z=V.qz.q[0];say(L.rows[z.ri][z.q]);break}
+ case'sayrow':say(L.rows[+b.dataset.r].find(x=>x&&x.trim()));break;
+ case'star':{const r=+b.dataset.r,st=L.stars=L.stars||[],j=st.indexOf(r);j<0?st.push(r):st.splice(j,1);const on=st.includes(r);b.textContent=on?'★':'☆';b.classList.toggle('on',on);save();break}
+ case'focus':{const cards=shuffle(V.res.cards.filter(k=>Object.values(k.first||{}).some(f=>!f.ok)).map(k=>({ri:k.ri,q:k.q,a:k.a,first:null,tries:0,done:false})));V.qz={cards,q:cards.slice(),fb:null,err:{},t0:Date.now(),mode:'fout-focus'};saveRun();go('quiz');break}
+ case'addF':ask('Nieuwe map','Naam (bijv. Hoofdstuk 1)','',v=>{(s.folders=s.folders||[]).push({id:uid(),name:v});save();render()});break;
+ case'renF':{const f=s.folders.find(x=>x.id===id);ask('Map hernoemen','Naam',f.name,v=>{f.name=v;save();render()});break}
+ case'delF':{const f=s.folders.find(x=>x.id===id);sure(`Map “${f.name}” verwijderen? De lijsten blijven bestaan, zonder map.`,()=>{s.folders=s.folders.filter(x=>x!==f);s.lists.forEach(l=>{if(l.folder===id)delete l.folder});save();render()});break}
+ case'mv':{const l=s.lists.find(x=>x.id===id);modal(`<h3>Verplaats “${esc(l.name)}”</h3><label>Map<select id='mf'><option value=''>— geen map —</option>${(s.folders||[]).map(f=>`<option value='${f.id}' ${l.folder===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select></label>`,m=>{const v=m.querySelector('#mf').value;if(v)l.folder=v;else delete l.folder;save();render()},'Verplaatsen');break}
+ case'icoS':ask('Icoon van dit vak','Emoji of pictogram (bijv. 🏛️)',s.icon||'',v=>{s.icon=Array.from(v).slice(0,8).join('');save();render()});break;
+ case'mkT':{const dt=new Date(Date.now()+7*864e5);modal(`<h3>Toets opslaan</h3><label>Naam<input id='m1' placeholder='bijv. Toets Les 1 t/m 3'></label><label>Datum van de toets<input type='date' id='m2' value='${day(dt)}'></label><p class='m'>De toets bewaart de gekozen blokken, kolommen, methode en strengheid. Je start hem later met één klik op het hoofdscherm.</p><p class='hint'></p>`,m=>{const n=m.querySelector('#m1').value.trim(),d=m.querySelector('#m2').value;if(!n||!d){m.querySelector('.hint').textContent='Geef een naam en een datum op.';return false}(S.toetsen=S.toetsen||[]).push({id:uid(),name:n,date:d,s:V.s,l:V.l,cfg:JSON.parse(JSON.stringify(V.cfg))});save();go('home')},'Opslaan');break}
+ case'delT':S.toetsen=(S.toetsen||[]).filter(x=>x.id!==id);save();render();break;
+ case'toets':{const t=(S.toetsen||[]).find(x=>x.id===id),s0=t&&S.subjects.find(x=>x.id===t.s),l0=s0&&s0.lists.find(x=>x.id===t.l);if(!l0){note('Deze toets hoort bij een lijst die niet meer bestaat.');break}V.s=t.s;V.l=t.l;V.cfg=JSON.parse(JSON.stringify(t.cfg));V.cfg.blk=V.cfg.blk.filter(i=>blk(l0).some(b=>b.id===i));const cards=buildCards(l0,V.cfg);if(!cards.length){note('Deze toets bevat geen kaartjes (blokken leeg of verwijderd).');break}V.qz={cards,q:cards.slice(),fb:null,err:{},t0:Date.now(),mode:'toets',toets:t.name};saveRun();go('quiz');break}
+ case'resume':{const r=getRun(),s0=r&&S.subjects.find(x=>x.id===r.s),l0=s0&&s0.lists.find(x=>x.id===r.l);if(!l0||r.z.cards.some(k=>k.ri>=l0.rows.length)){clearRun();render();note('Deze sessie kan niet meer hervat worden (de lijst is gewijzigd).');break}V.s=r.s;V.l=r.l;V.cfg=r.cfg;const cards=r.z.cards;V.qz={cards,q:r.z.q.map(i=>cards[i]).filter(k=>!k.done),fb:null,err:r.z.err||{},t0:Date.now()-(r.z.d||0)*1000,mode:r.z.mode,toets:r.z.toets};V.qz.q.length?go('quiz'):finish(l0);break}
+ case'dropRun':clearRun();render();break;
+ case'stats':go('stats');break;
+ case'login':loginBox();break;
+ case'logout':C.fb&&C.fb.signOut(C.auth);break;
+ case'exp':exportBox();break;
+ case'imp':importBox();break}});
+
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.cfg;if(!k)return;
+ const c=V.cfg,i=+t.dataset.c,tog=a=>{const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);a.sort((x,y)=>x-y)};
+ if(k==='blk'){const j=c.blk.indexOf(t.dataset.id);j<0?c.blk.push(t.dataset.id):c.blk.splice(j,1)}else if(k==='sel')tog(c.sel);else if(k==='ex')tog(c.ex);else if(k==='m')c.m=t.value;else if(k==='q')c.q=+t.value;else if(k==='len')c.len=t.checked;else if(k==='s')c.s=+t.value;else if(k==='star')c.star=t.checked;
+ c.ex=c.ex.filter(x=>c.sel.includes(x));if(!c.sel.includes(c.q))c.q=c.sel[0];if(c.sel.length<3)c.m='A';render()});
+
+document.addEventListener('input',e=>{const t=e.target,L=LST();
+ if(t.dataset.cell!==undefined){if(t.value.includes('\u2026'))t.value=t.value.replace(/\u2026/g,'...');L.rows[+t.dataset.r][+t.dataset.c]=t.value;save()}
+ else if(t.dataset.col!==undefined){L.cols[+t.dataset.c]=t.value;save()}
+ else if(t.dataset.bn!==undefined){blk(L).find(b=>b.id===t.dataset.id).name=t.value;save()}});
+
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target,ov=t.closest('.ovl');
+ if(ov){if(t.tagName==='INPUT'&&/^(text|email|password)$/.test(t.type)){e.preventDefault();ov.querySelector('[data-ok]').click()}return}
+ if(V.scr==='quiz'&&!V.qz.fb&&t.matches('input[id^=in]')){e.preventDefault();
+  const ins=[...document.querySelectorAll('input[id^=in]')],j=ins.indexOf(t);j<ins.length-1?ins[j+1].focus():$('[data-a=check]').click()}});
+
+$('#pdf').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(!/\.pdf$/i.test(f.name)){try{return preview(await fileRows(f))}catch(err){return note(err.message||'Kon dit bestand niet lezen.')}}
+ if(!window.pdfjsLib)return note('De PDF-lezer kon niet laden (internetverbinding nodig). Gebruik “Tekst plakken”.');
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc=WORKER;preview(await pdfRows(await f.arrayBuffer()))}
+ catch(err){note('Kon deze PDF niet lezen. Probeer “Tekst plakken”.')}});
+
+/* ---------- Firebase: inloggen en cloud-opslag onder users/{uid} ---------- */
+const FBCONF={apiKey:'AIzaSyCOQuBMN_VY29MGnO4SnJT5hRfJtk3bdpI',authDomain:'woordjes-overhoorder.firebaseapp.com',projectId:'woordjes-overhoorder',storageBucket:'woordjes-overhoorder.firebasestorage.app',messagingSenderId:'32347051034',appId:'1:32347051034:web:3f64fc4f8078725946ada3',measurementId:'G-EM5CFD11NR'};
+const MK='woordjes.cloud',C={fb:null,auth:null,db:null,user:null,last:{},timer:null,busy:false,again:false,hold:false,fail:false,st:''};
+const getMarker=()=>{try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return{}}},setMarker=o=>{try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}},saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const AUTHMSG={'auth/invalid-email':'Dit e-mailadres is ongeldig.','auth/missing-email':'Vul je e-mailadres in.','auth/missing-password':'Vul je wachtwoord in.','auth/wrong-password':'Verkeerd wachtwoord.','auth/invalid-credential':'Verkeerd wachtwoord of onbekend e-mailadres.','auth/user-not-found':'Er is geen account met dit e-mailadres.','auth/weak-password':'Kies een wachtwoord van minstens 6 tekens.','auth/email-already-in-use':'Er bestaat al een account met dit e-mailadres.','auth/too-many-requests':'Te veel pogingen. Wacht even en probeer het opnieuw.','auth/network-request-failed':'Geen verbinding met Firebase. Controleer je internet. In de beveiligde claude.ai-weergave werkt cloud-opslag niet.','auth/popup-closed-by-user':'Het Google-venster is gesloten voordat het inloggen klaar was.','auth/popup-blocked':'De browser blokkeerde het Google-venster. Sta pop-ups toe.','auth/unauthorized-domain':'Dit domein is niet toegestaan in Firebase (Authentication › Instellingen › Geautoriseerde domeinen).','auth/operation-not-allowed':'Deze inlogmethode staat uit in de Firebase-console.','auth/user-disabled':'Dit account is uitgeschakeld.'};
+const authMsg=e=>AUTHMSG[e&&e.code]||'Inloggen mislukt'+(e&&e.code?' ('+e.code+')':'')+'.';
+function cloudStatus(t,warn){if(t!==undefined)C.st=t;const e=$('#cl');if(!e)return;e.textContent=C.user?'☁ '+(C.user.email||'ingelogd')+(C.st?' · '+C.st:''):(C.fail?'☁ cloud niet beschikbaar':'');e.style.color=warn?'var(--warn)':''}
+function paintAuth(){const b=$('#lg');if(b){b.textContent=C.user?'Uitloggen':'Inloggen';b.dataset.a=C.user?'logout':'login'}cloudStatus()}
+/* gebruikersdata in delen: users/{uid} (meta) en users/{uid}/parts/{sleutel} (veld j = JSON-tekst; blijft zo ruim onder de 1 MB per document) */
+function cloudParts(){const P={};
+ P.core=JSON.stringify({v:1,theme:S.theme||null,streak:S.streak||null,toetsen:S.toetsen||[],hist:(S.hist||[]).map(h=>h.id),subjects:S.subjects.map(s=>({id:s.id,name:s.name,icon:s.icon||'',folders:s.folders||[],lists:s.lists.map(l=>l.id)}))});
+ P.stat=JSON.stringify(S.stat||null);
+ S.subjects.forEach(s=>s.lists.forEach(l=>P['l_'+l.id]=JSON.stringify(l)));
+ (S.hist||[]).forEach(h=>P['h_'+h.id]=JSON.stringify(h));
+ return P}
+function fromParts(P){if(!P.core)return null;const core=JSON.parse(P.core),L=k=>P[k]?JSON.parse(P[k]):null;
+ return{subjects:core.subjects.map(s=>({id:s.id,name:s.name,icon:s.icon||undefined,folders:s.folders||[],lists:s.lists.map(id=>L('l_'+id)).filter(Boolean)})),theme:core.theme||undefined,streak:core.streak||undefined,toetsen:core.toetsen||[],hist:(core.hist||[]).map(id=>L('h_'+id)).filter(Boolean),stat:L('stat')||undefined}}
+async function cloudPull(){const{db,fb,user}=C,snap=await fb.getDocs(fb.collection(db,'users',user.uid,'parts')),P={};snap.forEach(d=>P[d.id]=d.data().j);const m=await fb.getDoc(fb.doc(db,'users',user.uid));return{P,t:m.exists()?m.data().t||0:0}}
+async function cloudPush(full){const{db,fb,user}=C,P=cloudParts(),ops=[];
+ Object.entries(P).forEach(([k,j])=>{if(full||C.last[k]!==j)ops.push(['s',k,j])});
+ Object.keys(C.last).forEach(k=>{if(!(k in P))ops.push(['d',k])});
+ for(let i=0;i<ops.length;i+=400){const b=fb.writeBatch(db);ops.slice(i,i+400).forEach(([t,k,j])=>{const r=fb.doc(db,'users',user.uid,'parts',k);t==='s'?b.set(r,{j}):b.delete(r)});await b.commit()}
+ const t=Date.now();await fb.setDoc(fb.doc(db,'users',user.uid),{t,v:1,email:user.email||null},{merge:true});C.last=P;setMarker({uid:user.uid,t})}
+function cloudDirty(){const m=getMarker();m.dirty=1;setMarker(m);if(!C.user||C.hold)return;if(C.busy){C.again=true;return}clearTimeout(C.timer);cloudStatus('wacht…');C.timer=setTimeout(cloudFlush,1500)}
+async function cloudFlush(){if(!C.user||C.busy||C.hold)return;C.busy=true;cloudStatus('synchroniseren…');
+ try{await cloudPush(false);cloudStatus('opgeslagen')}catch(e){cloudStatus(e&&e.code==='permission-denied'?'geen toegang: controleer de Firestore-regels':'offline, wordt later opgeslagen',1)}
+ C.busy=false;if(C.again){C.again=false;cloudDirty()}}
+function useCloud(cloud,P,t){S=Object.assign({subjects:[]},cloud);if(S.theme)document.documentElement.dataset.theme=S.theme;C.last=P;saveLocal();setMarker({uid:C.user.uid,t:t||Date.now()});V.s=V.l=null;go('home')}
+function mergeCloud(c){const out=Object.assign({subjects:[],hist:[],toetsen:[]},c);
+ S.subjects.forEach(ls=>{const cs=out.subjects.find(x=>x.id===ls.id)||out.subjects.find(x=>x.name===ls.name);if(!cs){out.subjects.push(ls);return}
+  ls.lists.forEach(ll=>{if(!cs.lists.some(x=>x.id===ll.id||x.name===ll.name))cs.lists.push(ll)});
+  (ls.folders||[]).forEach(f=>{if(!(cs.folders||[]).some(x=>x.id===f.id))(cs.folders=cs.folders||[]).push(f)})});
+ const hid=new Set(out.hist.map(h=>h.id));(S.hist||[]).forEach(h=>{if(!hid.has(h.id))out.hist.push(h)});out.hist=out.hist.sort((a,b)=>b.t-a.t).slice(0,40);
+ const tid=new Set(out.toetsen.map(t=>t.id));(S.toetsen||[]).forEach(t=>{if(!tid.has(t.id))out.toetsen.push(t)});
+ out.stat=out.stat||S.stat;if(!out.streak||(S.streak&&S.streak.last>out.streak.last))out.streak=S.streak;out.theme=out.theme||S.theme;return out}
+const conflict=(cloud,P,t)=>new Promise(res=>{const m=modal(`<h3>Gegevens samenvoegen</h3><p>Er staan al gegevens in je account en er zijn ook gegevens op dit apparaat. Wat wil je doen?</p><label class='opt'><input type='radio' name='cs' value='merge' checked><span><b>Samenvoegen</b><small class='m'>Lijsten van beide bewaren (aanbevolen).</small></span></label><label class='opt'><input type='radio' name='cs' value='cloud'><span><b>Cloud gebruiken</b><small class='m'>De gegevens op dit apparaat worden vervangen.</small></span></label><label class='opt'><input type='radio' name='cs' value='local'><span><b>Dit apparaat uploaden</b><small class='m'>De gegevens in de cloud worden vervangen.</small></span></label>`,async mm=>{
+  const v=mm.querySelector('[name=cs]:checked').value;
+  try{if(v==='cloud')useCloud(cloud,P,t);else if(v==='local'){C.last=P;await cloudPush(false)}else{S=mergeCloud(cloud);C.last=P;saveLocal();await cloudPush(false);go('home')}}catch(e){cloudStatus('synchronisatie mislukt',1)}res()},'Doorgaan');
+ const h=m.onclick;m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))return;h(e)};m.querySelector('[data-x]').remove()});
+async function onUser(u){C.user=u;paintAuth();if(!u){C.last={};return}
+ C.hold=true;cloudStatus('laden…');
+ try{const{P,t}=await cloudPull(),cloud=fromParts(P),m=getMarker(),local=!!localStorage.getItem(KEY);
+  if(!cloud){C.last={};await cloudPush(true);if(local)note('Je lokale lijsten zijn naar je account geüpload.')}
+  else if(!local||(m.uid===u.uid&&!m.dirty))useCloud(cloud,P,t);
+  else if(m.uid===u.uid&&t<=(m.t||0)){C.last=P;await cloudPush(false)}
+  else await conflict(cloud,P,t);
+  cloudStatus('gesynchroniseerd')}catch(e){cloudStatus(e&&e.code==='permission-denied'?'geen toegang: controleer de Firestore-regels':'kon niet laden, lokaal verder',1)}
+ C.hold=false}
+function loginBox(){
+ if(C.fail)return note('Cloud-opslag is hier niet beschikbaar: Firebase kan niet laden of verbinden. Dat gebeurt in de beveiligde claude.ai-weergave. Open dit bestand op je eigen hosting of lokaal via http://localhost. Je gegevens blijven intussen lokaal bewaard.');
+ if(!C.fb)return note('Firebase is nog aan het laden. Probeer het over een paar seconden opnieuw.');
+ const m=modal(`<h3>Inloggen</h3><label>E-mailadres<input id='fe' type='email' autocomplete='email'></label><label>Wachtwoord<input id='fp' type='password' autocomplete='current-password'></label><p class='hint'></p><div class='row' style='justify-content:flex-start;flex-wrap:wrap'><button id='fc'>Account maken</button><button id='fg'>Doorgaan met Google</button><button id='fr'>Wachtwoord vergeten</button></div>`,()=>{run(()=>C.fb.signInWithEmailAndPassword(C.auth,em(),pw()),true);return false},'Inloggen');
+ const q=s=>m.querySelector(s),em=()=>q('#fe').value.trim(),pw=()=>q('#fp').value;
+ const run=async(fn,need)=>{const h=q('.hint');h.style.color='';h.textContent='';if(need&&!em())return h.textContent=AUTHMSG['auth/missing-email'];if(need&&!pw())return h.textContent=AUTHMSG['auth/missing-password'];try{await fn();m.remove()}catch(e){h.textContent=authMsg(e)}};
+ q('#fc').onclick=()=>run(()=>C.fb.createUserWithEmailAndPassword(C.auth,em(),pw()),true);
+ q('#fg').onclick=()=>run(()=>C.fb.signInWithPopup(C.auth,new C.fb.GoogleAuthProvider()));
+ q('#fr').onclick=async()=>{const h=q('.hint');h.style.color='';h.textContent='';if(!em())return h.textContent=AUTHMSG['auth/missing-email'];try{await C.fb.sendPasswordResetEmail(C.auth,em());h.style.color='var(--ok)';h.textContent='E-mail verstuurd: volg de link om een nieuw wachtwoord te kiezen.'}catch(e){h.textContent=authMsg(e)}}}
+async function initCloud(){try{const B='https://www.gstatic.com/firebasejs/10.12.2/',mods=await Promise.all(['firebase-app','firebase-auth','firebase-firestore'].map(n=>import(B+n+'.js')));C.fb=Object.assign({},...mods);const app=C.fb.initializeApp(FBCONF);C.auth=C.fb.getAuth(app);C.db=C.fb.getFirestore(app);C.fb.onAuthStateChanged(C.auth,onUser,()=>{})}catch(e){C.fail=true;paintAuth()}}
+addEventListener('online',()=>cloudFlush());
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+render();
+initCloud();
+</script>
+</body>
+</html>
