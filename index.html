@@ -96,6 +96,7 @@ input[type=range]{padding:0;accent-color:var(--pri)}
 .ic{font-size:30px;line-height:1;display:block;margin-bottom:8px}.fs{margin-bottom:14px}.fs>.bar{margin:6px 0}
 .trow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px}.tc{position:relative;flex:0 0 250px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}.tc.next{flex-basis:320px;border-color:var(--pri);box-shadow:0 0 0 2px var(--pri),var(--sh)}.tc.old{opacity:.55}.tcb{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:14px 30px 14px 14px;cursor:pointer;width:100%}.tcb:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.tc>.x{position:absolute;top:4px;right:4px}.go{color:var(--pri);font-weight:600;margin-top:6px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:12px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px}.kpi b{display:block;font-size:28px;color:var(--pri);line-height:1.1}.chart{width:100%;height:auto}
+.up{display:flex;flex-direction:column;gap:4px}.up b{font-size:16px}.up button{margin-top:8px;align-self:flex-start}.bar label{font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -146,7 +147,7 @@ const sure=(msg,cb)=>modal(`<p>${esc(msg)}</p>`,()=>{cb()},'Verwijderen');
 const note=msg=>modal(`<p>${esc(msg)}</p>`,()=>{});
 
 /* ---------- schermen ---------- */
-const home=()=>`${resumeCard()}${toetsRow()}<div class='card bar'><b>🔥 ${streakNow()} dag${streakNow()==1?'':'en'} op rij</b><small class='m' style='display:inline'>record ${(S.streak||{}).best||0}</small></div><h2 style="margin-bottom:14px">Kies een vak</h2><div class="grid">${S.subjects.map(s=>`<button class="tile" data-a="openS" data-id="${s.id}"><span class='ic'>${esc(s.icon||'📘')}</span><b>${esc(s.name)}</b><small class="m">${s.lists.length} lijst${s.lists.length==1?'':'en'}</small></button>`).join('')}<button class="tile add" data-a="addS">+ Nieuw vak</button></div>`;
+const home=()=>`${resumeCard()}${toetsRow()}<div class='card bar'><b>🔥 ${streakNow()} dag${streakNow()==1?'':'en'} op rij</b><small class='m' style='display:inline'>record ${(S.streak||{}).best||0}</small></div><h2 style="margin-bottom:14px">Kies een vak</h2><div class="grid">${S.subjects.map(s=>`<button class="tile" data-a="openS" data-id="${s.id}"><span class='ic'>${esc(s.icon||'📘')}</span><b>${esc(s.name)}</b><small class="m">${s.lists.length} lijst${s.lists.length==1?'':'en'}</small></button>`).join('')}<button class="tile add" data-a="addS">+ Nieuw vak</button></div>${popSection()}`;
 
 function subjV(){const s=subj();return`<div class="bar"><button data-a="home">← Vakken</button><h2>${s.icon?esc(s.icon)+' ':''}${esc(s.name)}</h2><span class="sp"></span><button data-a="icoS">Icoon</button><button data-a="renS">Hernoem</button><button class="d" data-a="delS">Verwijder</button></div>
 ${folderView(s)}
@@ -204,7 +205,7 @@ ${errSection(r,L)}<div class="card"><h3>Cijfer per kolom</h3>${r.per.map(p=>`<di
 <div class="bar"><button class="p" data-a="start">Opnieuw oefenen</button>${r.w?'<button class="p" data-a="focus">Alleen fouten oefenen</button>':''}<button data-a="back">Klaar</button></div>`}
 
 function render(){const L=LST();let h='';const sc=$('#app .card.scroll'),pos=sc&&V.last===V.scr?[sc.scrollTop,sc.scrollLeft]:null,wy=window.scrollY;
- if(V.scr==='home')h=home();else if(V.scr==='subj')h=subjV();else if(V.scr==='list')h=listV(L);else if(V.scr==='setup')h=setupV(L);else if(V.scr==='quiz')h=quizV(L);else if(V.scr==='hist')h=histV();else if(V.scr==='histd')h=histD();else if(V.scr==='rules')h=rulesV();else if(V.scr==='stats')h=statsV();else h=resV(L);
+ if(V.scr==='home')h=home();else if(V.scr==='subj')h=subjV();else if(V.scr==='list')h=listV(L);else if(V.scr==='setup')h=setupV(L);else if(V.scr==='quiz')h=quizV(L);else if(V.scr==='hist')h=histV();else if(V.scr==='histd')h=histD();else if(V.scr==='rules')h=rulesV();else if(V.scr==='stats')h=statsV();else if(V.scr==='uploads')h=uploadsV();else h=resV(L);
  $('#app').innerHTML=h;if(pos){const n=$('#app .card.scroll');if(n){n.scrollTop=pos[0];n.scrollLeft=pos[1]}}if(V.last===V.scr)window.scrollTo(0,wy);V.last=V.scr;$('#st').textContent=streakNow()?'🔥 '+streakNow():'';const f=$('#app [data-focus]');f&&f.focus()}
 
 /* ---------- nakijken ---------- */
@@ -221,7 +222,7 @@ function toetsRow(){const T=(S.toetsen||[]).slice().sort((a,b)=>a.date<b.date?-1
  const dd=t=>{const n=Math.round((new Date(t.date+'T00:00')-new Date(today+'T00:00'))/864e5);return n<0?'verlopen':n===0?'vandaag':n===1?'morgen':'over '+n+' dagen'};
  const info=t=>{const s=S.subjects.find(x=>x.id===t.s),l=s&&s.lists.find(x=>x.id===t.l);if(!l)return null;const bs=blk(l).filter(b=>t.cfg.blk.includes(b.id)).map(b=>b.name);return`${esc(s.icon||'')} ${esc(s.name)} · ${esc(l.name)} · ${esc(bs.join(', ')||'geen blokken')}`};
  return`<h3 style='margin:4px 0 8px'>Opkomende toetsen</h3><div class='trow'>${T.map(t=>{const i=info(t);if(!i)return'';return`<div class='tc ${t===first?'next':''} ${t.date<today?'old':''}'><button class='tcb' data-a='toets' data-id='${t.id}'><b>${esc(t.name)}</b><span class='m'>${new Date(t.date+'T00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} · ${dd(t)}</span><small class='m'>${i}</small><span class='go'>▶ Start toets</span></button><button class='x' data-a='delT' data-id='${t.id}' title='Toets verwijderen' aria-label='Toets verwijderen'>×</button></div>`}).join('')}</div>`}
-function listCard(l,s){const r=l.results.at(-1);return`<div class='card'><div class='bar'><div><b>${esc(l.name)}</b><small class='m'>${l.cols.length} kolommen · ${l.rows.length} items${r?` · laatste cijfer ${fmt(r.grade)}`:''}</small></div><span class='sp'></span><button class='p' data-a='prac' data-id='${l.id}'>Leren</button><button data-a='edit' data-id='${l.id}'>Bewerken</button>${(s.folders||[]).length?`<button class='x' data-a='mv' data-id='${l.id}' title='Verplaats naar map' aria-label='Verplaats naar map'>📁</button>`:''}</div></div>`}
+function listCard(l,s){const r=l.results.at(-1);return`<div class='card'><div class='bar'><div><b>${esc(l.name)}</b><small class='m'>${l.cols.length} kolommen · ${l.rows.length} items${r?` · laatste cijfer ${fmt(r.grade)}`:''}</small></div><span class='sp'></span><button class='p' data-a='prac' data-id='${l.id}'>Leren</button><button data-a='edit' data-id='${l.id}'>Bewerken</button><button class='x' data-a='upl' data-id='${l.id}' title='Delen met anderen'>⬆ ${l.shared?'Bijwerken':'Uploaden'}</button>${(s.folders||[]).length?`<button class='x' data-a='mv' data-id='${l.id}' title='Verplaats naar map' aria-label='Verplaats naar map'>📁</button>`:''}</div></div>`}
 function folderView(s){const F=s.folders||[],ids=F.map(f=>f.id),loose=s.lists.filter(l=>!ids.includes(l.folder));
  if(!F.length)return s.lists.map(l=>listCard(l,s)).join('')||'<p class="m">Nog geen lijsten in dit vak.</p>';
  const sec=(f,ls)=>`<div class='fs'><div class='bar'>${f?`<h3 style='margin:0'>📁 ${esc(f.name)}</h3><span class='sp'></span><button class='x' data-a='addL' data-f='${f.id}'>+ lijst</button><button class='x' data-a='renF' data-id='${f.id}'>Hernoem</button><button class='x' data-a='delF' data-id='${f.id}'>Verwijder map</button>`:`<h3 style='margin:0' class='m'>Zonder map</h3>`}</div>${ls.map(l=>listCard(l,s)).join('')||'<p class="m">Geen lijsten in deze map.</p>'}</div>`;
@@ -457,7 +458,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  switch(a){
  case'home':go('home');break;
  case'openS':go('subj',{s:id});break;
- case'addS':modal(`<h3>Nieuw vak</h3><label>Naam<input id='m1'></label><label>Icoon (emoji, optioneel)<input id='m2' placeholder='bijv. 🏛️ of 🀄'></label><p class='hint'></p>`,m=>{const n=m.querySelector('#m1').value.trim();if(!n){m.querySelector('.hint').textContent='Vul een naam in.';return false}S.subjects.push({id:uid(),name:n,icon:Array.from(m.querySelector('#m2').value.trim()).slice(0,8).join(''),lists:[]});save();render()},'Toevoegen');break;
+ case'addS':addSubject();break;
  case'renS':ask('Vak hernoemen','Naam',s.name,v=>{s.name=v;save();render()});break;
  case'delS':sure(`Vak “${s.name}” met alle lijsten verwijderen?`,()=>{S.subjects=S.subjects.filter(x=>x!==s);save();go('home')});break;
  case'back':go('subj');break;
@@ -500,7 +501,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'dropRun':clearRun();render();break;
  case'stats':go('stats');break;
  case'login':loginBox();break;
- case'logout':C.fb&&C.fb.signOut(C.auth);break;
+ case'logout':C.mode='';C.gated=0;C.name='';C.pop=C.all=null;C.fb&&C.fb.signOut(C.auth);break;
+ case'allUp':go('uploads');break;
+ case'dl':dlShared(id);break;
+ case'upl':{const l0=s.lists.find(x=>x.id===id);openUpload(l0,s);break}
+ case'reloadUp':C.all=null;render();break;
  case'exp':exportBox();break;
  case'imp':importBox();break}});
 
@@ -512,6 +517,7 @@ document.addEventListener('change',e=>{const t=e.target,k=t.dataset.cfg;if(!k)re
 document.addEventListener('input',e=>{const t=e.target,L=LST();
  if(t.dataset.cell!==undefined){if(t.value.includes('\u2026'))t.value=t.value.replace(/\u2026/g,'...');L.rows[+t.dataset.r][+t.dataset.c]=t.value;save()}
  else if(t.dataset.col!==undefined){L.cols[+t.dataset.c]=t.value;save()}
+ else if(t.dataset.uf!==undefined){V.uf=V.uf||{};V.uf[t.dataset.uf]=t.value;const u=$('#ulist');if(u)u.innerHTML=uCards()}
  else if(t.dataset.bn!==undefined){blk(L).find(b=>b.id===t.dataset.id).name=t.value;save()}});
 
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target,ov=t.closest('.ovl');
@@ -531,18 +537,18 @@ const MK='woordjes.cloud',C={fb:null,auth:null,db:null,user:null,last:{},timer:n
 const getMarker=()=>{try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return{}}},setMarker=o=>{try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}},saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const AUTHMSG={'auth/invalid-email':'Dit e-mailadres is ongeldig.','auth/missing-email':'Vul je e-mailadres in.','auth/missing-password':'Vul je wachtwoord in.','auth/wrong-password':'Verkeerd wachtwoord.','auth/invalid-credential':'Verkeerd wachtwoord of onbekend e-mailadres.','auth/user-not-found':'Er is geen account met dit e-mailadres.','auth/weak-password':'Kies een wachtwoord van minstens 6 tekens.','auth/email-already-in-use':'Er bestaat al een account met dit e-mailadres.','auth/too-many-requests':'Te veel pogingen. Wacht even en probeer het opnieuw.','auth/network-request-failed':'Geen verbinding met Firebase. Controleer je internet. In de beveiligde claude.ai-weergave werkt cloud-opslag niet.','auth/popup-closed-by-user':'Het Google-venster is gesloten voordat het inloggen klaar was.','auth/popup-blocked':'De browser blokkeerde het Google-venster. Sta pop-ups toe.','auth/unauthorized-domain':'Dit domein is niet toegestaan in Firebase (Authentication › Instellingen › Geautoriseerde domeinen).','auth/operation-not-allowed':'Deze inlogmethode staat uit in de Firebase-console.','auth/user-disabled':'Dit account is uitgeschakeld.'};
 const authMsg=e=>AUTHMSG[e&&e.code]||'Inloggen mislukt'+(e&&e.code?' ('+e.code+')':'')+'.';
-function cloudStatus(t,warn){if(t!==undefined)C.st=t;const e=$('#cl');if(!e)return;e.textContent=C.user?'☁ '+(C.user.email||'ingelogd')+(C.st?' · '+C.st:''):(C.fail?'☁ cloud niet beschikbaar':'');e.style.color=warn?'var(--warn)':''}
+function cloudStatus(t,warn){if(t!==undefined)C.st=t;const e=$('#cl');if(!e)return;e.textContent=C.user?'☁ '+(C.name?'@'+C.name:(C.user.email||'ingelogd'))+(C.st?' · '+C.st:''):(C.fail?'☁ cloud niet beschikbaar':C.mode==='offline'?'☁ offline modus':'');e.style.color=warn?'var(--warn)':''}
 function paintAuth(){const b=$('#lg');if(b){b.textContent=C.user?'Uitloggen':'Inloggen';b.dataset.a=C.user?'logout':'login'}cloudStatus()}
 /* gebruikersdata in delen: users/{uid} (meta) en users/{uid}/parts/{sleutel} (veld j = JSON-tekst; blijft zo ruim onder de 1 MB per document) */
 function cloudParts(){const P={};
- P.core=JSON.stringify({v:1,theme:S.theme||null,streak:S.streak||null,toetsen:S.toetsen||[],hist:(S.hist||[]).map(h=>h.id),subjects:S.subjects.map(s=>({id:s.id,name:s.name,icon:s.icon||'',folders:s.folders||[],lists:s.lists.map(l=>l.id)}))});
+ P.core=JSON.stringify({v:1,theme:S.theme||null,streak:S.streak||null,toetsen:S.toetsen||[],hist:(S.hist||[]).map(h=>h.id),subjects:S.subjects.map(s=>({id:s.id,name:s.name,cat:s.cat||'',icon:s.icon||'',folders:s.folders||[],lists:s.lists.map(l=>l.id)}))});
  P.stat=JSON.stringify(S.stat||null);
  S.subjects.forEach(s=>s.lists.forEach(l=>P['l_'+l.id]=JSON.stringify(l)));
  (S.hist||[]).forEach(h=>P['h_'+h.id]=JSON.stringify(h));
  return P}
 function fromParts(P){if(!P.core)return null;const core=JSON.parse(P.core),L=k=>P[k]?JSON.parse(P[k]):null;
- return{subjects:core.subjects.map(s=>({id:s.id,name:s.name,icon:s.icon||undefined,folders:s.folders||[],lists:s.lists.map(id=>L('l_'+id)).filter(Boolean)})),theme:core.theme||undefined,streak:core.streak||undefined,toetsen:core.toetsen||[],hist:(core.hist||[]).map(id=>L('h_'+id)).filter(Boolean),stat:L('stat')||undefined}}
-async function cloudPull(){const{db,fb,user}=C,snap=await fb.getDocs(fb.collection(db,'users',user.uid,'parts')),P={};snap.forEach(d=>P[d.id]=d.data().j);const m=await fb.getDoc(fb.doc(db,'users',user.uid));return{P,t:m.exists()?m.data().t||0:0}}
+ return{subjects:core.subjects.map(s=>({id:s.id,name:s.name,cat:s.cat||undefined,icon:s.icon||undefined,folders:s.folders||[],lists:s.lists.map(id=>L('l_'+id)).filter(Boolean)})),theme:core.theme||undefined,streak:core.streak||undefined,toetsen:core.toetsen||[],hist:(core.hist||[]).map(id=>L('h_'+id)).filter(Boolean),stat:L('stat')||undefined}}
+async function cloudPull(){const{db,fb,user}=C,snap=await fb.getDocs(fb.collection(db,'users',user.uid,'parts')),P={};snap.forEach(d=>P[d.id]=d.data().j);const m=await fb.getDoc(fb.doc(db,'users',user.uid));C.name=m.exists()&&m.data().username||'';return{P,t:m.exists()?m.data().t||0:0}}
 async function cloudPush(full){const{db,fb,user}=C,P=cloudParts(),ops=[];
  Object.entries(P).forEach(([k,j])=>{if(full||C.last[k]!==j)ops.push(['s',k,j])});
  Object.keys(C.last).forEach(k=>{if(!(k in P))ops.push(['d',k])});
@@ -564,14 +570,14 @@ const conflict=(cloud,P,t)=>new Promise(res=>{const m=modal(`<h3>Gegevens samenv
   const v=mm.querySelector('[name=cs]:checked').value;
   try{if(v==='cloud')useCloud(cloud,P,t);else if(v==='local'){C.last=P;await cloudPush(false)}else{S=mergeCloud(cloud);C.last=P;saveLocal();await cloudPush(false);go('home')}}catch(e){cloudStatus('synchronisatie mislukt',1)}res()},'Doorgaan');
  const h=m.onclick;m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))return;h(e)};m.querySelector('[data-x]').remove()});
-async function onUser(u){C.user=u;paintAuth();if(!u){C.last={};return}
+async function onUser(u){C.user=u;paintAuth();if(!u){C.last={};C.name='';if(!C.gated){C.gated=1;gate()}return}
  C.hold=true;cloudStatus('laden…');
  try{const{P,t}=await cloudPull(),cloud=fromParts(P),m=getMarker(),local=!!localStorage.getItem(KEY);
   if(!cloud){C.last={};await cloudPush(true);if(local)note('Je lokale lijsten zijn naar je account geüpload.')}
   else if(!local||(m.uid===u.uid&&!m.dirty))useCloud(cloud,P,t);
   else if(m.uid===u.uid&&t<=(m.t||0)){C.last=P;await cloudPush(false)}
   else await conflict(cloud,P,t);
-  cloudStatus('gesynchroniseerd')}catch(e){cloudStatus(e&&e.code==='permission-denied'?'geen toegang: controleer de Firestore-regels':'kon niet laden, lokaal verder',1)}
+  cloudStatus('gesynchroniseerd');if(!C.name)askName()}catch(e){cloudStatus(e&&e.code==='permission-denied'?'geen toegang: controleer de Firestore-regels':'kon niet laden, lokaal verder',1)}
  C.hold=false}
 function loginBox(){
  if(C.fail)return note('Cloud-opslag is hier niet beschikbaar: Firebase kan niet laden of verbinden. Dat gebeurt in de beveiligde claude.ai-weergave. Open dit bestand op je eigen hosting of lokaal via http://localhost. Je gegevens blijven intussen lokaal bewaard.');
@@ -583,6 +589,66 @@ function loginBox(){
  q('#fg').onclick=()=>run(()=>C.fb.signInWithPopup(C.auth,new C.fb.GoogleAuthProvider()));
  q('#fr').onclick=async()=>{const h=q('.hint');h.style.color='';h.textContent='';if(!em())return h.textContent=AUTHMSG['auth/missing-email'];try{await C.fb.sendPasswordResetEmail(C.auth,em());h.style.color='var(--ok)';h.textContent='E-mail verstuurd: volg de link om een nieuw wachtwoord te kiezen.'}catch(e){h.textContent=authMsg(e)}}}
 async function initCloud(){try{const B='https://www.gstatic.com/firebasejs/10.12.2/',mods=await Promise.all(['firebase-app','firebase-auth','firebase-firestore'].map(n=>import(B+n+'.js')));C.fb=Object.assign({},...mods);const app=C.fb.initializeApp(FBCONF);C.auth=C.fb.getAuth(app);C.db=C.fb.getFirestore(app);C.fb.onAuthStateChanged(C.auth,onUser,()=>{})}catch(e){C.fail=true;paintAuth()}}
+/* ---------- vakken, gebruikersnaam, delen en downloaden ---------- */
+const SUBJ=['Nederlands','Engels','Frans','Duits','Spaans','Latijn','Grieks','Chinees','Arabisch','Fries','Wiskunde A','Wiskunde B','Wiskunde C','Wiskunde D','Natuurkunde','Scheikunde','Biologie','NLT','Informatica','Geschiedenis','Aardrijkskunde','Economie','Bedrijfseconomie','Maatschappijleer','Maatschappijwetenschappen','Filosofie','Kunst / Beeldende vorming','Muziek','Drama','Lichamelijke opvoeding (LO)','Overig'];
+const catOf=s=>s.cat||(SUBJ.includes(s.name)?s.name:'Overig');
+const METH=['Stepping Stones','Grandes Lignes','Tout à fait','Na klar!','Ad Fontes','Mundus','Hellas','Pallas','Nieuw Nederlands','Getal & Ruimte','Moderne Wiskunde'];
+const normM=s=>{s=String(s||'').trim().replace(/\s+/g,' ').slice(0,40);const k=METH.find(m=>m.toLowerCase()===s.toLowerCase());return k||(s?s[0].toUpperCase()+s.slice(1):'')};
+/* eenvoudige controle op ongepaste taal (ook leet-speak); geen garantie, wel een basisfilter */
+const BADW=['kut','lul','hoer','slet','fuck','shit','bitch','cunt','nazi','hitler','kanker','tering','tyfus','mongool','neger','nigger','faggot','pussy','whore','porn','pedo','kakker','klootzak','eikel','flikker'].map(w=>w.replace(/(.)\1+/g,'$1'));
+const lk=s=>s.toLowerCase().replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t').replace(/8/g,'b').replace(/@/g,'a').replace(/\$/g,'s').replace(/!/g,'i');
+function isBad(t){const raw=String(t).toLowerCase(),dd=x=>x.replace(/(.)\1+/g,'$1'),toks=[...raw.split(/[^a-z]+/),...lk(raw).split(/[^a-z]+/)].filter(Boolean).map(dd),whole=dd(lk(raw).replace(/[^a-z]/g,''));return BADW.some(w=>w.length<=3?toks.includes(w):whole.includes(w))}
+const nameErr=n=>!/^[A-Za-z0-9_]{3,20}$/.test(n)?'Gebruik 3 tot 20 tekens: letters, cijfers en underscores.':isBad(n)?'Deze naam is niet toegestaan. Kies een andere naam.':'';
+async function claimName(n){const{db,fb,user}=C,ref=fb.doc(db,'usernames',n.toLowerCase());
+ await fb.runTransaction(db,async tx=>{const s=await tx.get(ref);if(s.exists()&&s.data().uid!==user.uid)throw{code:'name-taken'};if(!s.exists())tx.set(ref,{uid:user.uid,name:n,t:Date.now()});tx.set(fb.doc(db,'users',user.uid),{username:n},{merge:true})});C.name=n}
+function askName(){if(C.askOpen||!C.user||!C.fb)return;C.askOpen=1;
+ const m=modal(`<h3>Kies een gebruikersnaam</h3><p class='m'>Verplicht voor je account. Anderen zien deze naam (@naam) bij lijsten die je deelt. 3 tot 20 tekens: letters, cijfers en _.</p><label>Gebruikersnaam<input id='un' maxlength='20' autocomplete='off' autocapitalize='off'></label><p class='hint'></p><button id='ulo'>Uitloggen</button>`,mm=>{save2(mm);return false},'Opslaan');
+ m.querySelector('[data-x]').remove();const h0=m.onclick;m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))return;h0(e)};
+ m.querySelector('#ulo').onclick=()=>{m.remove();C.askOpen=0;C.mode='';C.gated=0;C.fb.signOut(C.auth)};
+ const save2=async mm=>{const h=mm.querySelector('.hint'),n=mm.querySelector('#un').value.trim(),e=nameErr(n);if(e){h.textContent=e;return}h.textContent='Controleren…';
+  try{await claimName(n);mm.remove();C.askOpen=0;paintAuth();render()}catch(x){h.textContent=x&&x.code==='name-taken'?'Deze gebruikersnaam is al bezet. Kies een andere.':x&&x.code==='permission-denied'?'Geen toestemming: controleer de Firestore-regels voor usernames.':'Opslaan mislukt. Probeer het opnieuw.'}}}
+function gate(){const m=modal(`<h3>Welkom bij Woordjes</h3><p>Log in om je lijsten in de cloud te bewaren en lijsten van anderen te vinden, of ga offline verder. Offline blijft alles lokaal op dit apparaat, zonder cloud-sync of uploaden. Je kunt later altijd alsnog inloggen; je lokale lijsten worden dan meegenomen.</p><div style='display:grid;gap:8px'><button class='p big' id='g1'>Inloggen of account maken</button><button class='big' id='g2'>Offline doorgaan</button></div>`,()=>false);
+ m.querySelector('.row').remove();m.onclick=null;
+ m.querySelector('#g1').onclick=()=>{m.remove();loginBox()};m.querySelector('#g2').onclick=()=>{C.mode='offline';m.remove();paintAuth();render()}}
+function addSubject(){const m=modal(`<h3>Nieuw vak</h3><label>Vak<select id='m1'>${SUBJ.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label><label id='mo' style='display:none'>Naam (bij Overig)<input id='m3' maxlength='30' placeholder='bijv. Turks'></label><label>Icoon (emoji, optioneel)<input id='m2' placeholder='bijv. 🏛️'></label><p class='hint'></p>`,mm=>{
+  const cat=mm.querySelector('#m1').value,custom=mm.querySelector('#m3').value.trim().replace(/\s+/g,' '),name=cat==='Overig'?(custom||'Overig'):cat,h=mm.querySelector('.hint');
+  if(S.subjects.some(x=>x.name.toLowerCase()===name.toLowerCase())){h.textContent='Dit vak heb je al.';return false}
+  S.subjects.push({id:uid(),name,cat,icon:Array.from(mm.querySelector('#m2').value.trim()).slice(0,8).join(''),lists:[]});save();render()},'Toevoegen');
+ m.querySelector('#m1').onchange=e=>{m.querySelector('#mo').style.display=e.target.value==='Overig'?'block':'none'}}
+const canShare=()=>{if(!C.user){note('Log eerst in om lijsten te uploaden of te downloaden. In offline modus blijft alles lokaal.');return false}if(!C.name){askName();return false}return true};
+function openUpload(l,s){if(!l||!canShare())return;const sh=l.shared||{},cat=sh.subject||catOf(s),own=sh.method&&!METH.includes(sh.method);
+ const m=modal(`<h3>${sh.id?'Upload bijwerken':'Lijst uploaden'}</h3><label>Titel<input id='ut' maxlength='60' value='${esc(sh.title||l.name)}'></label><label>Vak<select id='us'>${SUBJ.map(v=>`<option ${v===cat?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Methode (optioneel)<select id='um'><option value=''>Geen methode</option>${METH.map(v=>`<option ${v===sh.method?'selected':''}>${esc(v)}</option>`).join('')}<option value='__x' ${own?'selected':''}>Anders…</option></select></label><label id='uxl' style='display:${own?'block':'none'}'>Eigen methode<input id='ux' maxlength='40' value='${esc(own?sh.method:'')}'></label><p class='m'>${l.rows.length} items · als @${esc(C.name)}</p><p class='hint'></p>${sh.id?`<button id='ud' class='d'>Upload verwijderen</button>`:''}`,mm=>{doUpload(l,mm);return false},sh.id?'Bijwerken':'Uploaden');
+ m.querySelector('#um').onchange=e=>{m.querySelector('#uxl').style.display=e.target.value==='__x'?'block':'none'};
+ const d=m.querySelector('#ud');if(d)d.onclick=async()=>{try{const b=C.fb.writeBatch(C.db);b.delete(C.fb.doc(C.db,'sharedLists',sh.id,'data','main'));b.delete(C.fb.doc(C.db,'sharedLists',sh.id));await b.commit();delete l.shared;save();C.all=C.pop=null;m.remove();render()}catch(e){m.querySelector('.hint').textContent='Verwijderen mislukt.'}}}
+async function doUpload(l,m){const h=m.querySelector('.hint'),q=s=>m.querySelector(s),title=q('#ut').value.trim().replace(/\s+/g,' '),subject=q('#us').value,mv=q('#um').value,method=mv==='__x'?normM(q('#ux').value):mv;
+ if(title.length<2){h.textContent='Geef een titel op (minstens 2 tekens).';return}
+ if(!l.rows.length){h.textContent='Deze lijst is leeg.';return}
+ if(isBad(title)||isBad(method)){h.textContent='De titel of methode bevat een niet-toegestaan woord.';return}
+ const j=JSON.stringify({rows:l.rows,blocks:l.blocks||[]});if(j.length>900000){h.textContent='Deze lijst is te groot om te delen.';return}
+ const{db,fb}=C,id=(l.shared&&l.shared.id)||fb.doc(fb.collection(db,'sharedLists')).id,ref=fb.doc(db,'sharedLists',id),meta={uid:C.user.uid,username:C.name,title,subject,method,methodKey:method.toLowerCase(),cols:l.cols,n:l.rows.length,updatedAt:fb.serverTimestamp()};
+ h.textContent='Bezig…';
+ try{const b=fb.writeBatch(db);if(l.shared&&l.shared.id)b.update(ref,meta);else b.set(ref,{...meta,downloads:0,createdAt:fb.serverTimestamp()});b.set(fb.doc(db,'sharedLists',id,'data','main'),{uid:C.user.uid,j});await b.commit();
+  l.shared={id,title,subject,method};save();C.all=C.pop=null;m.remove();render();note('Je lijst is gedeeld.')}
+ catch(e){h.textContent='Uploaden mislukt'+(e&&e.code==='permission-denied'?': geen toestemming (controleer de Firestore-regels).':'.')}}
+async function loadShared(kind){const{db,fb}=C,col=fb.collection(db,'sharedLists'),s=await fb.getDocs(kind==='pop'?fb.query(col,fb.orderBy('downloads','desc'),fb.limit(6)):fb.query(col,fb.orderBy('createdAt','desc'),fb.limit(300)));return s.docs.map(d=>({id:d.id,...d.data()}))}
+const upCard=it=>`<div class='card up'><b>${esc(it.title||'')}</b><small class='m'>${esc(it.subject||'')}${it.method?' · '+esc(it.method):''}</small><small class='m'>@${esc(it.username||'')} · ${it.n||0} items · ⬇ ${it.downloads||0}</small><button class='p' data-a='dl' data-id='${it.id}'>Downloaden / Toevoegen</button></div>`;
+function popSection(){const hd=`<div class='bar' style='margin-top:22px'><h3 style='margin:0'>Populaire downloads</h3><span class='sp'></span><button data-a='allUp'>Zie alle uploads</button></div>`;
+ if(!C.user)return hd+`<div class='card'><p class='m' style='margin:0'>${C.fail?'Gedeelde lijsten zijn hier niet beschikbaar.':'Log in om gedeelde lijsten van anderen te bekijken en te downloaden. In offline modus werkt de app alleen lokaal.'}</p>${C.fail?'':`<button class='p' data-a='login' style='margin-top:8px'>Inloggen</button>`}</div>`;
+ if(!C.pop){if(!C.popBusy){C.popBusy=1;C.perr=0;loadShared('pop').then(r=>{C.pop=r}).catch(()=>{C.pop=[];C.perr=1}).finally(()=>{C.popBusy=0;if(V.scr==='home')render()})}return hd+`<p class='m'>Laden…</p>`}
+ return hd+(C.pop.length?`<div class='grid'>${C.pop.map(upCard).join('')}</div>`:`<p class='m'>${C.perr?'Kon de uploads niet laden (controleer de Firestore-regels).':'Nog geen uploads. Deel als eerste een lijst!'}</p>`)}
+function uCards(){const f=V.uf||{},q=(f.q||'').trim().toLowerCase().replace(/^@/,''),r=(C.all||[]).filter(x=>(!q||(x.title||'').toLowerCase().includes(q)||(x.username||'').toLowerCase().includes(q))&&(!f.v||x.subject===f.v)&&(!f.m||(f.m==='__none'?!x.method:x.method===f.m)));
+ return r.length?`<div class='grid'>${r.map(upCard).join('')}</div>`:`<p class='m'>${C.aerr?'Kon de uploads niet laden (controleer de Firestore-regels).':'Geen uploads gevonden voor deze filters.'}</p>`}
+function uploadsV(){const top=`<div class='bar'><button data-a='home'>← Terug</button><h2>Alle uploads</h2><span class='sp'></span><button data-a='reloadUp'>Vernieuwen</button></div>`;
+ if(!C.user)return top+`<div class='card'><p>Log in om gedeelde lijsten te bekijken.</p><button class='p' data-a='login'>Inloggen</button></div>`;
+ if(!C.all&&!C.allBusy){C.allBusy=1;C.aerr=0;loadShared('all').then(r=>{C.all=r}).catch(()=>{C.all=[];C.aerr=1}).finally(()=>{C.allBusy=0;if(V.scr==='uploads')render()})}
+ const f=V.uf=V.uf||{q:'',v:'',m:''},ms=[...new Set((C.all||[]).map(x=>x.method).filter(Boolean))].sort();
+ return top+`<div class='card'><label>Zoek op titel of @maker<input data-uf='q' value='${esc(f.q)}' placeholder='bijv. werkwoorden of @vriend'></label><div class='bar' style='margin:8px 0 0'><label>Vak<select data-uf='v'><option value=''>Alle vakken</option>${SUBJ.map(v=>`<option ${f.v===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Methode<select data-uf='m'><option value=''>Alle methodes</option><option value='__none' ${f.m==='__none'?'selected':''}>Geen methode</option>${ms.map(v=>`<option ${f.m===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label></div></div><div id='ulist'>${C.all?uCards():'<p class="m">Laden…</p>'}</div>`}
+async function dlShared(id){if(!canShare())return;const it=[...(C.all||[]),...(C.pop||[])].find(x=>x.id===id);if(!it)return;
+ try{const{db,fb}=C,d=await fb.getDoc(fb.doc(db,'sharedLists',id,'data','main'));if(!d.exists())throw 0;const{rows,blocks}=JSON.parse(d.data().j);
+  let s=S.subjects.find(x=>catOf(x)===it.subject);if(!s){s={id:uid(),name:it.subject,cat:it.subject,lists:[]};S.subjects.push(s)}
+  s.lists.push({id:uid(),name:it.title,cols:it.cols,rows,results:[],blocks:blocks&&blocks.length?blocks:undefined});save();render();
+  fb.updateDoc(fb.doc(db,'sharedLists',id),{downloads:fb.increment(1)}).then(()=>{it.downloads=(it.downloads||0)+1;C.pop=null;if(V.scr==='home'||V.scr==='uploads')render()}).catch(()=>{});
+  note(`“${it.title}” is toegevoegd aan ${s.name}.`)}catch(e){note('Downloaden mislukt. Probeer het later opnieuw.')}}
 addEventListener('online',()=>cloudFlush());
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 render();
