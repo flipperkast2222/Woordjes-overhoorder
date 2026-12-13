@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woordjes Overhoorder</title>
-<link rel="icon" type="image/png" href="logo.png">
 <style>
 :root{--bg:#f5f6fb;--card:#fff;--ink:#1d2433;--mut:#6b7488;--line:#e2e5ef;--pri:#4f46e5;--pri-ink:#fff;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c2e;--ink:#e8eaf3;--mut:#9099b3;--line:#2a2f47;--pri:#818cf8;--pri-ink:#0f1220;--ok:#4ade80;--bad:#f87171;--okbg:#14532d66;--badbg:#7f1d1d66;color-scheme:dark}}
@@ -98,11 +97,63 @@ input[type=range]{padding:0;accent-color:var(--pri)}
 .trow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:12px}.tc{position:relative;flex:0 0 250px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}.tc.next{flex-basis:320px;border-color:var(--pri);box-shadow:0 0 0 2px var(--pri),var(--sh)}.tc.old{opacity:.55}.tcb{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:14px 30px 14px 14px;cursor:pointer;width:100%}.tcb:focus-visible{outline:2px solid var(--pri);outline-offset:2px}.tc>.x{position:absolute;top:4px;right:4px}.go{color:var(--pri);font-weight:600;margin-top:6px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:12px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px}.kpi b{display:block;font-size:28px;color:var(--pri);line-height:1.1}.chart{width:100%;height:auto}
 .up{display:flex;flex-direction:column;gap:4px}.up b{font-size:16px}.up button{margin-top:8px;align-self:flex-start}.bar label{font-size:13px;color:var(--mut)}
+
+/* ---- menu links + mobiel ---- */
+html{-webkit-text-size-adjust:100%}
+#mb{font-size:20px;padding:4px 12px;line-height:1.2}
+.logo{height:26px;width:auto;vertical-align:middle;margin-right:8px;border-radius:6px}
+#nav{position:fixed;top:0;left:0;bottom:0;width:264px;max-width:84vw;background:var(--card);border-right:1px solid var(--line);box-shadow:var(--sh);transform:translateX(-104%);transition:transform .2s;z-index:60;padding:calc(env(safe-area-inset-top,0px) + 12px) 10px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+body.nav-open #nav{transform:none}
+#scrim{display:none;position:fixed;inset:0;background:#0006;z-index:55}
+#nav hr{border:0;border-top:1px solid var(--line);width:100%;margin:8px 0}
+.brand{display:flex;align-items:center;gap:6px;padding:6px 10px 12px;font-size:18px}
+.badge{font-size:12px;background:var(--pri);color:var(--pri-ink);border-radius:99px;padding:2px 8px;margin-left:auto}
+.ni{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;box-shadow:none;padding:11px 12px;border-radius:10px;font-size:15px}
+.ni:hover{background:var(--bg);box-shadow:none}.ni.on{background:var(--bg);font-weight:600}
+.ni .i{width:24px;text-align:center;font-size:18px}
+.mchip{display:inline-flex;border:1px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden}.mchip button{border:0;box-shadow:none;border-radius:0;padding:5px 10px}.mchip.on{border-color:var(--pri);background:var(--pri)}.mchip.on button{color:var(--pri-ink)}
+@media(max-width:899px){body.nav-open #scrim{display:block}}
+@media(min-width:900px){body.nav-open .w{margin-left:264px;margin-right:0;max-width:calc(100% - 264px)}}
+@media(max-width:700px){
+.w{padding:12px 10px 40px}
+.card.scroll{max-height:none;overflow:visible;border:0;background:none;box-shadow:none}
+.ed,.ed tbody,.ed thead,.ed tr,.ed th,.ed td{display:block;width:100%;position:static!important;box-shadow:none!important}
+.ed thead tr{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:10px}
+.ed thead th{width:auto;flex:1 1 130px;padding:0;background:none}.ed thead th:first-child,.ed thead th:last-child{display:none}
+.ed tr:not(.bh){background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:var(--sh)!important}
+.ed td{padding:4px 0;background:none!important}
+.ed td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+.ed td.n{display:inline-block;width:auto;font-weight:600}
+.ed tr:not(.bh) td:last-child{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.ed input{min-width:0;font-size:16px}
+.bh td{padding:10px 0 4px!important;background:none!important}.bh .ch{position:static}
+.tile{min-height:84px}h2{font-size:20px}.qt{font-size:26px}
+.bar{gap:6px}.card{padding:12px}
+input,select,textarea{font-size:16px}
+}
 </style>
 </head>
 <body>
 <div class="w">
-<header><h1 data-a="home">📚 Woordjes</h1><span id="st" class="m"></span><span id="cl" class="m" style="font-size:13px"></span><button data-a="home">Vakken</button><button data-a="stats">Statistieken</button><button data-a="hist">Geschiedenis</button><button data-a="rules">Taalregels</button><button data-a="exp">Export</button><button data-a="imp">Import</button><button id="lg" data-a="login">Inloggen</button><button data-a="theme" title="Licht of donker" aria-label="Licht of donker">◐</button></header>
+<header><button id="mb" data-a="menu" aria-label="Menu openen of sluiten">☰</button><h1 data-a="home"><img class="logo" src="logo.png" alt="" onerror="this.remove()">Woordjes</h1><span id="st" class="m"></span><span id="cl" class="m" style="font-size:13px"></span></header>
+<div id="scrim" data-a="menu"></div>
+<aside id="nav" aria-label="Menu">
+<div class="brand"><img class="logo" src="logo.png" alt="" onerror="this.remove()"><b>Woordjes</b><span id="adm" class="badge"></span></div>
+<button class="ni" data-a="home"><span class="i">📚</span>Mijn lijsten &amp; vakken</button>
+<button class="ni" data-a="folders"><span class="i">📁</span>Mappen</button>
+<button class="ni" data-a="allUp"><span class="i">🌍</span>Community-bibliotheek</button>
+<button class="ni" data-a="groups"><span class="i">👥</span>Groepen</button>
+<button class="ni" data-a="stats"><span class="i">📊</span>Statistieken</button>
+<button class="ni" data-a="hist"><span class="i">🕘</span>Geschiedenis</button>
+<button class="ni" data-a="rules"><span class="i">📝</span>Nota bene</button>
+<hr>
+<button class="ni" data-a="acct"><span class="i">👤</span>Account &amp; instellingen</button>
+<button class="ni" data-a="exp"><span class="i">⬇️</span>Export (back-up)</button>
+<button class="ni" data-a="imp"><span class="i">⬆️</span>Import (back-up)</button>
+<button class="ni" data-a="theme"><span class="i">◐</span>Licht / donker</button>
+<button class="ni" id="lg" data-a="login"><span class="i" id="lgi">🔑</span><span id="lgt">Inloggen</span></button>
+<button class="ni" id="off" data-a="offline"><span class="i">📴</span>Offline modus</button>
+</aside>
 <main id="app"></main>
 </div>
 <input type="file" id="pdf" accept="application/pdf,.pdf,.docx,.xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt" hidden>
@@ -143,7 +194,7 @@ function modal(html,onOk,okText='OK'){
  document.body.appendChild(m);
  m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove();else if(e.target.closest('[data-ok]')&&onOk(m)!==false)m.remove()};
  const f=m.querySelector('input:not([type=file]),textarea');f&&f.focus();return m}
-const ask=(t,l,d,cb)=>modal(`<h3>${t}</h3><label>${l}<input id="m1" value="${esc(d)}"></label><p class="hint"></p>`,m=>{const v=m.querySelector('#m1').value.trim();if(!v){m.querySelector('.hint').textContent='Vul iets in.';return false}cb(v)},'Opslaan');
+const ask=(t,l,d,cb)=>modal(`<h3>${t}</h3><label>${l}<input id="m1" value="${esc(d)}"></label><p class="hint"></p>`,m=>{const v=m.querySelector('#m1').value.trim();if(!v){m.querySelector('.hint').textContent='Vul iets in.';return false}if(isBad(v)){m.querySelector('.hint').textContent='Deze tekst bevat een niet-toegestaan woord.';return false}cb(v)},'Opslaan');
 const sure=(msg,cb)=>modal(`<p>${esc(msg)}</p>`,()=>{cb()},'Verwijderen');
 const note=msg=>modal(`<p>${esc(msg)}</p>`,()=>{});
 
@@ -151,13 +202,13 @@ const note=msg=>modal(`<p>${esc(msg)}</p>`,()=>{});
 const home=()=>`${resumeCard()}${toetsRow()}<div class='card bar'><b>🔥 ${streakNow()} dag${streakNow()==1?'':'en'} op rij</b><small class='m' style='display:inline'>record ${(S.streak||{}).best||0}</small></div><h2 style="margin-bottom:14px">Kies een vak</h2><div class="grid">${S.subjects.map(s=>`<button class="tile" data-a="openS" data-id="${s.id}"><span class='ic'>${esc(s.icon||'📘')}</span><b>${esc(s.name)}</b><small class="m">${s.lists.length} lijst${s.lists.length==1?'':'en'}</small></button>`).join('')}<button class="tile add" data-a="addS">+ Nieuw vak</button></div>${popSection()}`;
 
 function subjV(){const s=subj();return`<div class="bar"><button data-a="home">← Vakken</button><h2>${s.icon?esc(s.icon)+' ':''}${esc(s.name)}</h2><span class="sp"></span><button data-a="icoS">Icoon</button><button data-a="renS">Hernoem</button><button class="d" data-a="delS">Verwijder</button></div>
-${folderView(s)}
+${methodBar(s)}${folderView(s)}
 <button class="p" data-a="addL">+ Nieuwe lijst</button> <button data-a="addF">+ Map</button>`}
 
 function listV(L){return`<div class="bar"><button data-a="back">← ${esc(subj().name)}</button><h2>${esc(L.name)}</h2><span class="sp"></span><button data-a="renL">Hernoem</button><button class="d" data-a="delL">Verwijder</button></div>
 <div class="bar"><button class="p" data-a="pdf">Bestand importeren (PDF, Word, Excel, CSV, TXT)</button><button data-a="paste">Tekst plakken</button><button data-a="addCol">+ Kolom</button><button data-a="addRow">+ Rij</button><span class="sp"></span><button class="p" data-a="prac" data-id="${L.id}">Leren →</button></div><p class="m" style="margin:0 0 10px">Tip: klik bij een rij op “✂ eindig hier” om daar een blok te laten eindigen. Je geeft het volgende blok meteen een naam; namen kun je altijd boven het blok aanpassen.</p>
 <div class="card scroll"><table class="ed"><thead><tr><th></th>${L.cols.map((c,i)=>`<th><div class="ch"><input data-col data-c="${i}" value="${esc(c)}"><button class="x" data-a="delCol" data-c="${i}" title="Kolom verwijderen">×</button></div></th>`).join('')}<th></th></tr></thead>
-<tbody>${L.rows.map((r,i)=>`${bHead(L,i)}<tr><td class="n">${i+1}</td>${L.cols.map((_,c)=>`<td><input data-cell data-r="${i}" data-c="${c}" value="${esc(r[c])}"></td>`).join('')}<td style="white-space:nowrap">${starBtn(L,i)}<button class="x" data-a="sayrow" data-r="${i}" title="Uitspraak" aria-label="Uitspraak">🔊</button>${cutBtn(L,i)}<button class="x" data-a="delRow" data-r="${i}" title="Rij verwijderen" aria-label="Rij verwijderen">🗑</button></td></tr>`).join('')}</tbody></table>
+<tbody>${L.rows.map((r,i)=>`${bHead(L,i)}<tr><td class="n">${i+1}</td>${L.cols.map((_,c)=>`<td data-l="${esc(L.cols[c])}"><input data-cell data-r="${i}" data-c="${c}" value="${esc(r[c])}"></td>`).join('')}<td style="white-space:nowrap">${starBtn(L,i)}<button class="x" data-a="sayrow" data-r="${i}" title="Uitspraak" aria-label="Uitspraak">🔊</button>${cutBtn(L,i)}<button class="x" data-a="delRow" data-r="${i}" title="Rij verwijderen" aria-label="Rij verwijderen">🗑</button></td></tr>`).join('')}</tbody></table>
 ${L.rows.length?'':'<p class="m">Nog geen items: upload een PDF, plak tekst of voeg een rij toe.</p>'}</div>`}
 
 function buildCards(L,c){const cards=[];
@@ -206,8 +257,8 @@ ${errSection(r,L)}<div class="card"><h3>Cijfer per kolom</h3>${r.per.map(p=>`<di
 <div class="bar"><button class="p" data-a="start">Opnieuw oefenen</button>${r.w?'<button class="p" data-a="focus">Alleen fouten oefenen</button>':''}<button data-a="back">Klaar</button></div>`}
 
 function render(){const L=LST();let h='';const sc=$('#app .card.scroll'),pos=sc&&V.last===V.scr?[sc.scrollTop,sc.scrollLeft]:null,wy=window.scrollY;
- if(V.scr==='home')h=home();else if(V.scr==='subj')h=subjV();else if(V.scr==='list')h=listV(L);else if(V.scr==='setup')h=setupV(L);else if(V.scr==='quiz')h=quizV(L);else if(V.scr==='hist')h=histV();else if(V.scr==='histd')h=histD();else if(V.scr==='rules')h=rulesV();else if(V.scr==='stats')h=statsV();else if(V.scr==='uploads')h=uploadsV();else h=resV(L);
- $('#app').innerHTML=h;if(pos){const n=$('#app .card.scroll');if(n){n.scrollTop=pos[0];n.scrollLeft=pos[1]}}if(V.last===V.scr)window.scrollTo(0,wy);V.last=V.scr;$('#st').textContent=streakNow()?'🔥 '+streakNow():'';const f=$('#app [data-focus]');f&&f.focus()}
+ if(V.scr==='home')h=home();else if(V.scr==='subj')h=subjV();else if(V.scr==='list')h=listV(L);else if(V.scr==='setup')h=setupV(L);else if(V.scr==='quiz')h=quizV(L);else if(V.scr==='hist')h=histV();else if(V.scr==='histd')h=histD();else if(V.scr==='rules')h=notaV();else if(V.scr==='stats')h=statsV();else if(V.scr==='uploads')h=uploadsV();else if(V.scr==='folders')h=foldersV();else if(V.scr==='groups')h=groupsV();else if(V.scr==='group')h=groupV();else if(V.scr==='acct')h=acctV();else h=resV(L);
+ $('#app').innerHTML=h;if(pos){const n=$('#app .card.scroll');if(n){n.scrollTop=pos[0];n.scrollLeft=pos[1]}}if(V.last===V.scr)window.scrollTo(0,wy);V.last=V.scr;markNav();$('#st').textContent=streakNow()?'🔥 '+streakNow():'';const f=$('#app [data-focus]');f&&f.focus()}
 
 /* ---------- nakijken ---------- */
 const nz=(s,l)=>{s=String(s||'').replace(/\u2026/g,'...').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();return l?s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC'):s};
@@ -223,11 +274,11 @@ function toetsRow(){const T=(S.toetsen||[]).slice().sort((a,b)=>a.date<b.date?-1
  const dd=t=>{const n=Math.round((new Date(t.date+'T00:00')-new Date(today+'T00:00'))/864e5);return n<0?'verlopen':n===0?'vandaag':n===1?'morgen':'over '+n+' dagen'};
  const info=t=>{const s=S.subjects.find(x=>x.id===t.s),l=s&&s.lists.find(x=>x.id===t.l);if(!l)return null;const bs=blk(l).filter(b=>t.cfg.blk.includes(b.id)).map(b=>b.name);return`${esc(s.icon||'')} ${esc(s.name)} · ${esc(l.name)} · ${esc(bs.join(', ')||'geen blokken')}`};
  return`<h3 style='margin:4px 0 8px'>Opkomende toetsen</h3><div class='trow'>${T.map(t=>{const i=info(t);if(!i)return'';return`<div class='tc ${t===first?'next':''} ${t.date<today?'old':''}'><button class='tcb' data-a='toets' data-id='${t.id}'><b>${esc(t.name)}</b><span class='m'>${new Date(t.date+'T00:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} · ${dd(t)}</span><small class='m'>${i}</small><span class='go'>▶ Start toets</span></button><button class='x' data-a='delT' data-id='${t.id}' title='Toets verwijderen' aria-label='Toets verwijderen'>×</button></div>`}).join('')}</div>`}
-function listCard(l,s){const r=l.results.at(-1);return`<div class='card'><div class='bar'><div><b>${esc(l.name)}</b><small class='m'>${l.cols.length} kolommen · ${l.rows.length} items${r?` · laatste cijfer ${fmt(r.grade)}`:''}</small></div><span class='sp'></span><button class='p' data-a='prac' data-id='${l.id}'>Leren</button><button data-a='edit' data-id='${l.id}'>Bewerken</button><button class='x' data-a='upl' data-id='${l.id}' title='Delen met anderen'>⬆ ${l.shared?'Bijwerken':'Uploaden'}</button>${(s.folders||[]).length?`<button class='x' data-a='mv' data-id='${l.id}' title='Verplaats naar map' aria-label='Verplaats naar map'>📁</button>`:''}</div></div>`}
-function folderView(s){const F=s.folders||[],ids=F.map(f=>f.id),loose=s.lists.filter(l=>!ids.includes(l.folder));
- if(!F.length)return s.lists.map(l=>listCard(l,s)).join('')||'<p class="m">Nog geen lijsten in dit vak.</p>';
- const sec=(f,ls)=>`<div class='fs'><div class='bar'>${f?`<h3 style='margin:0'>📁 ${esc(f.name)}</h3><span class='sp'></span><button class='x' data-a='addL' data-f='${f.id}'>+ lijst</button><button class='x' data-a='renF' data-id='${f.id}'>Hernoem</button><button class='x' data-a='delF' data-id='${f.id}'>Verwijder map</button>`:`<h3 style='margin:0' class='m'>Zonder map</h3>`}</div>${ls.map(l=>listCard(l,s)).join('')||'<p class="m">Geen lijsten in deze map.</p>'}</div>`;
- return F.map(f=>sec(f,s.lists.filter(l=>l.folder===f.id))).join('')+(loose.length?sec(null,loose):'')}
+function listCard(l,s){const r=l.results.at(-1);return`<div class='card'><div class='bar'><div><b>${esc(l.name)}</b><small class='m'>${l.cols.length} kolommen · ${l.rows.length} items${r?` · laatste cijfer ${fmt(r.grade)}`:''}</small></div><span class='sp'></span><button class='p' data-a='prac' data-id='${l.id}'>Leren</button><button data-a='edit' data-id='${l.id}'>Bewerken</button><button class='x' data-a='upl' data-id='${l.id}' title='Delen met anderen'>⬆ ${l.shared?'Bijwerken':'Uploaden'}</button>${(s.methods||[]).length?`<button class='x' data-a='mth' data-id='${l.id}' title='Methode van deze lijst'>📘 ${esc(l.method||'methode')}</button>`:''}${(s.folders||[]).length?`<button class='x' data-a='mv' data-id='${l.id}' title='Verplaats naar map' aria-label='Verplaats naar map'>📁</button>`:''}</div></div>`}
+function folderView(s){const LS=V.mf?s.lists.filter(l=>l.method===V.mf):s.lists,F=s.folders||[],ids=F.map(f=>f.id),loose=LS.filter(l=>!ids.includes(l.folder));
+ if(!F.length)return LS.map(l=>listCard(l,s)).join('')||'<p class="m">Nog geen lijsten in dit vak.</p>';
+ const sec=(f,ls)=>`<div class='fs'><div class='bar'>${f?`<h3 style='margin:0'>📁 ${esc(f.name)}</h3><span class='sp'></span><button class='x' data-a='shF' data-id='${f.id}'>⬆ ${f.shared?'Bijwerken':'Delen'}</button><button class='x' data-a='addL' data-f='${f.id}'>+ lijst</button><button class='x' data-a='renF' data-id='${f.id}'>Hernoem</button><button class='x' data-a='delF' data-id='${f.id}'>Verwijder map</button>`:`<h3 style='margin:0' class='m'>Zonder map</h3>`}</div>${ls.map(l=>listCard(l,s)).join('')||'<p class="m">Geen lijsten in deze map.</p>'}</div>`;
+ return F.map(f=>sec(f,LS.filter(l=>l.folder===f.id))).join('')+(loose.length?sec(null,loose):'')}
 /* oplopende lesnummers in een extra kolom → blokken “Les N”; die kolom wordt weggelaten */
 function lesSplit(rows,hd){const h=hd?rows[0]:null,d=hd?rows.slice(1):rows.slice(),w=Math.max(0,...d.map(r=>r.length));
  for(let j=w-1;j>=0;j--){const ne=d.map((r,i)=>[String(r[j]||'').trim(),i]).filter(a=>a[0]);
@@ -315,12 +366,6 @@ function histD(){const h=(S.hist||[]).find(x=>x.id===V.h);if(!h)return histV();c
 <div class='card hero'><div class='grade'>${fmt(h.grade)}</div><div><b>${esc(h.sn)} · ${esc(h.ln)}</b><div class='m'>${h.c} goed · ${h.w} fout · duur ${fmtT(h.dur)} · nakijken: ${['soepel','gemiddeld','streng'][h.s]||'–'}${h.mode==='fout-focus'?' · fout-focus':''}</div>${er.length?`<div class='m'>Foutsoorten: ${er.map(([k,n])=>`${ERRN[k]||k} ×${n}`).join(', ')}</div>`:''}</div></div>
 <div class='card'><h3>Cijfer per kolom</h3>${h.per.map(p=>`<div class='pc'><span>${esc(p.n)}</span><div class='prog'><i style='width:${p.c/(p.c+p.w)*100}%'></i></div><b>${fmt(p.g)}</b><small class='m'>${p.c} goed · ${p.w} fout</small></div>`).join('')}</div>
 <div class='card'><h3>Overzicht</h3><div class='scroll'><table class='rt'><thead><tr><th>Blok</th>${h.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${h.cards.map(k=>`<tr><td class='q'>${esc(k.b)}</td>${k.cells.map(c=>c.q?`<td class='q'>${esc(c.t)}<small>vraag</small></td>`:c.ok==null?`<td>${esc(c.t)}</td>`:c.ok?`<td class='ok'>✓ ${esc(c.t)}${c.n?`<small>${esc(c.n)}</small>`:''}</td>`:`<td class='bad'>✗ <s>${esc(c.g||'leeg')}</s> → ${esc(c.t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
-function rulesV(){return`<div class='bar'><h2>Taalregels &amp; uitleg</h2></div>
-<div class='card rl'><h3>Typen met een gewoon toetsenbord</h3><p class='m'>Accenten, spiritus en iota-subscriptum negeer je; hoofdletters maken niet uit. Je mag ook Griekse letters typen.</p><div class='chips'>${Object.entries(TR).map(([g,l])=>`<span class='chip'><b>${g}</b>&nbsp;=&nbsp;${l}</span>`).join('')}</div><p>Let op: η = <b>é</b> (lange e) en ω = <b>oo</b> (lange o). Die lange klinkers vergeet je makkelijk: de app meldt het, en rekent het fout als je dezelfde fout in een sessie herhaalt.</p></div>
-<div class='card rl'><h3>Augment (verleden tijd)</h3><p><b>Syllabisch:</b> begint de stam met een medeklinker, dan komt er <b>ἐ-</b> voor: λύω → <b>ἔ</b>λυσα.</p><p><b>Temporeel:</b> begint de stam met een klinker, dan wordt die lang: α → η, ε → η, ο → ω, ι → ῑ, υ → ῡ, αι → ῃ, οι → ῳ, αυ → ηυ, ευ → ηυ. Bijvoorbeeld ἄρχω → ἦρξα.</p><p><b>Samenstellingen:</b> het augment staat tussen voorzetsel en stam: ἀπο-λύω → ἀπ-έ-λυσα.</p><p class='m'>Geheugensteun: augment = extra klinker vooraan, alleen in de verleden tijd van de aanwijzende wijs.</p></div>
-<div class='card rl'><h3>Stamverlenging &amp; stamuitgang</h3><p>Bij contractwerkwoorden (-έω, -άω, -όω) wordt de stamklinker lang vóór σ en θ: ε → η, α → η (maar α blijft na ε, ι, ρ), ο → ω. Voorbeeld: φιλέω → φιλήσω, ἐφίλησα, ἐφιλήθην.</p><p><b>Medeklinkerstammen + σ:</b> κ, γ, χ + σ = ξ (ἄρχω → ἄρξω); π, β, φ + σ = ψ (γράφω → γράψω); τ, δ, θ, ζ vallen weg voor σ (πείθω → πείσω).</p></div>
-<div class='card rl'><h3>Tijdstammen &amp; uitgangen</h3><p><b>Futurum:</b> stam + σ + ω (λύσω).</p><p><b>Aoristus actief:</b> augment + stam + σα: -σα, -σας, -σε(ν), -σαμεν, -σατε, -σαν.</p><p><b>Aoristus passief:</b> augment + stam + θη: -θην, -θης, -θη, -θημεν, -θητε, -θησαν. Geheugensteun: θη is het passieve kenmerk.</p><p class='m'>Staat er in de lijst maar één aoristus, dan is de passieve kolom een “-”.</p></div>
-<div class='card rl'><h3>Chinees</h3><p>Leer altijd toon en woord samen (pinyin met toonteken). Radicalen (部首) helpen als geheugensteun voor tekens met dezelfde betekenisgroep.</p></div>`}
 /* ---------- import van rijen (PDF / plakken) ---------- */
 /* ---------- bestandsimport: Word, Excel, CSV, TXT ---------- */
 /* Tabellen (Excel, CSV, Word-tabellen): lege cellen blijven bewaard zodat kolommen op hun plek blijven */
@@ -451,14 +496,15 @@ function importBox(){const m=modal(`<h3>Back-up importeren</h3><p class="m">Vakk
 function newList(fid){modal(`<h3>Nieuwe lijst</h3><label>Naam<input id="m1" placeholder="Bijv. Onregelmatige werkwoorden"></label><label>Kolommen (gescheiden door komma’s)<input id="m2" value="Praesens, Aoristus actief, Aoristus passief, Futurum, Vertaling"></label><p class="hint"></p>`,m=>{
  const n=m.querySelector('#m1').value.trim(),c=m.querySelector('#m2').value.split(',').map(x=>x.trim()).filter(Boolean);
  if(!n||c.length<2){m.querySelector('.hint').textContent='Geef een naam en minstens 2 kolommen op.';return false}
+ if(isBad(n)||c.some(isBad)){m.querySelector('.hint').textContent='De naam of een kolomnaam bevat een niet-toegestaan woord.';return false}
  const l={id:uid(),name:n,cols:c,rows:[],results:[],folder:fid};subj().lists.push(l);save();go('list',{l:l.id})},'Maken')}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
- const a=b.dataset.a,id=b.dataset.id,s=subj(),L=LST();
+ const a=b.dataset.a,id=b.dataset.id,s=subj(),L=LST();if(a!=='menu'&&innerWidth<900&&b.closest('#nav'))document.body.classList.remove('nav-open');
  switch(a){
  case'home':go('home');break;
- case'openS':go('subj',{s:id});break;
+ case'openS':go('subj',{s:id,mf:''});break;
  case'addS':addSubject();break;
  case'renS':ask('Vak hernoemen','Naam',s.name,v=>{s.name=v;save();render()});break;
  case'delS':sure(`Vak “${s.name}” met alle lijsten verwijderen?`,()=>{S.subjects=S.subjects.filter(x=>x!==s);save();go('home')});break;
@@ -502,7 +548,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'dropRun':clearRun();render();break;
  case'stats':go('stats');break;
  case'login':loginBox();break;
- case'logout':C.mode='';C.gated=0;C.name='';C.pop=C.all=null;C.fb&&C.fb.signOut(C.auth);break;
+ case'logout':C.mode='';C.gated=0;C.name='';C.pop=C.all=C.groups=null;C.fb&&C.fb.signOut(C.auth);break;
+ case'menu':document.body.classList.toggle('nav-open');break;
+ case'offline':C.mode='offline';paintAuth();render();break;
+ case'folders':go('folders');break;
+ case'groups':go('groups');break;
+ case'acct':go('acct');break;
+ case'chName':chName();break;
+ case'chPw':chPw();break;
+ case'verif':C.fb.sendEmailVerification(C.user).then(()=>note('Verificatiemail verstuurd naar '+C.user.email+'. Klik op de link in de mail en kies hier daarna “Opnieuw controleren”.')).catch(e=>note(authMsg(e)));break;
+ case'recheck':C.user.reload().then(()=>C.user.getIdToken(true)).then(()=>{paintAuth();render()}).catch(()=>note('Controleren mislukt.'));break;
+ case'shF':{const s2=S.subjects.find(x=>x.id===(b.dataset.s||V.s)),f=s2&&(s2.folders||[]).find(x=>x.id===id);if(f)openUpload(folderPseudo(s2,f),s2);break}
+ case'addM':addMethod(s);break;
+ case'rmM':s.methods=(s.methods||[]).filter(x=>x!==id);if(V.mf===id)V.mf='';save();render();break;
+ case'mf':V.mf=(id&&id!==V.mf)?id:'';render();break;
+ case'mth':{const l0=s.lists.find(x=>x.id===id);modal(`<h3>Methode van “${esc(l0.name)}”</h3><label>Methode<select id='mm'><option value=''>Geen methode</option>${(s.methods||[]).map(x=>`<option ${l0.method===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`,m=>{const v=m.querySelector('#mm').value;if(v)l0.method=v;else delete l0.method;save();render()},'Opslaan');break}
+ case'adel':sure('Deze upload verwijderen (admin)?',()=>adminDelete(id,b.dataset.k));break;
+ case'gNew':ask('Nieuwe groep','Naam van de groep','',v=>newGroup(v));break;
+ case'gOpen':V.g=id;C.gsh=null;go('group');break;
+ case'gAdd':groupAdd(C.groups.find(x=>x.id===V.g));break;
+ case'gSend':sendToGroup(C.groups.find(x=>x.id===V.g));break;
+ case'gDl':gDownload(id);break;
+ case'gShDel':delShare(id);break;
+ case'gLeave':sure('Deze groep verlaten?',()=>leaveGroup());break;
+ case'gDel':sure('Deze groep en alles wat erin is gedeeld verwijderen?',()=>groupDelete(C.groups.find(x=>x.id===V.g)));break;
  case'allUp':go('uploads');break;
  case'dl':dlShared(id);break;
  case'upl':{const l0=s.lists.find(x=>x.id===id);openUpload(l0,s);break}
@@ -518,7 +587,7 @@ document.addEventListener('change',e=>{const t=e.target,k=t.dataset.cfg;if(!k)re
 document.addEventListener('input',e=>{const t=e.target,L=LST();
  if(t.dataset.cell!==undefined){if(t.value.includes('\u2026'))t.value=t.value.replace(/\u2026/g,'...');L.rows[+t.dataset.r][+t.dataset.c]=t.value;save()}
  else if(t.dataset.col!==undefined){L.cols[+t.dataset.c]=t.value;save()}
- else if(t.dataset.uf!==undefined){V.uf=V.uf||{};V.uf[t.dataset.uf]=t.value;const u=$('#ulist');if(u)u.innerHTML=uCards()}
+ else if(t.dataset.uf!==undefined){V.uf=V.uf||{};V.uf[t.dataset.uf]=t.type==='checkbox'?t.checked:t.value;const u=$('#ulist');if(u)u.innerHTML=uCards()}
  else if(t.dataset.bn!==undefined){blk(L).find(b=>b.id===t.dataset.id).name=t.value;save()}});
 
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target,ov=t.closest('.ovl');
@@ -537,18 +606,18 @@ const FBCONF={apiKey:'AIzaSyCOQuBMN_VY29MGnO4SnJT5hRfJtk3bdpI',authDomain:'woord
 const MK='woordjes.cloud',C={fb:null,auth:null,db:null,user:null,last:{},timer:null,busy:false,again:false,hold:false,fail:false,st:''};
 const getMarker=()=>{try{return JSON.parse(localStorage.getItem(MK))||{}}catch(e){return{}}},setMarker=o=>{try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}},saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const AUTHMSG={'auth/invalid-email':'Dit e-mailadres is ongeldig.','auth/missing-email':'Vul je e-mailadres in.','auth/missing-password':'Vul je wachtwoord in.','auth/wrong-password':'Verkeerd wachtwoord.','auth/invalid-credential':'Verkeerd wachtwoord of onbekend e-mailadres.','auth/user-not-found':'Er is geen account met dit e-mailadres.','auth/weak-password':'Kies een wachtwoord van minstens 6 tekens.','auth/email-already-in-use':'Er bestaat al een account met dit e-mailadres.','auth/too-many-requests':'Te veel pogingen. Wacht even en probeer het opnieuw.','auth/network-request-failed':'Geen verbinding met Firebase. Controleer je internet. In de beveiligde claude.ai-weergave werkt cloud-opslag niet.','auth/popup-closed-by-user':'Het Google-venster is gesloten voordat het inloggen klaar was.','auth/popup-blocked':'De browser blokkeerde het Google-venster. Sta pop-ups toe.','auth/unauthorized-domain':'Dit domein is niet toegestaan in Firebase (Authentication › Instellingen › Geautoriseerde domeinen).','auth/operation-not-allowed':'Deze inlogmethode staat uit in de Firebase-console.','auth/user-disabled':'Dit account is uitgeschakeld.'};
-const authMsg=e=>AUTHMSG[e&&e.code]||'Inloggen mislukt'+(e&&e.code?' ('+e.code+')':'')+'.';
+const authMsg=e=>AUTHMSG[e&&e.code]||AM2[e&&e.code]||'Inloggen mislukt'+(e&&e.code?' ('+e.code+')':'')+'.';
 function cloudStatus(t,warn){if(t!==undefined)C.st=t;const e=$('#cl');if(!e)return;e.textContent=C.user?'☁ '+(C.name?'@'+C.name:(C.user.email||'ingelogd'))+(C.st?' · '+C.st:''):(C.fail?'☁ cloud niet beschikbaar':C.mode==='offline'?'☁ offline modus':'');e.style.color=warn?'var(--warn)':''}
-function paintAuth(){const b=$('#lg');if(b){b.textContent=C.user?'Uitloggen':'Inloggen';b.dataset.a=C.user?'logout':'login'}cloudStatus()}
+function paintAuth(){const b=$('#lg');if(b){$('#lgi').textContent=C.user?'🚪':'🔑';$('#lgt').textContent=C.user?'Uitloggen':'Inloggen';b.dataset.a=C.user?'logout':'login'}const o=$('#off');if(o)o.style.display=C.user?'none':'flex';const a=$('#adm');if(a)a.textContent=isAdmin()?'🛡 Admin':'';cloudStatus()}
 /* gebruikersdata in delen: users/{uid} (meta) en users/{uid}/parts/{sleutel} (veld j = JSON-tekst; blijft zo ruim onder de 1 MB per document) */
 function cloudParts(){const P={};
- P.core=JSON.stringify({v:1,theme:S.theme||null,streak:S.streak||null,toetsen:S.toetsen||[],hist:(S.hist||[]).map(h=>h.id),subjects:S.subjects.map(s=>({id:s.id,name:s.name,cat:s.cat||'',icon:s.icon||'',folders:s.folders||[],lists:s.lists.map(l=>l.id)}))});
+ P.core=JSON.stringify({v:1,theme:S.theme||null,streak:S.streak||null,toetsen:S.toetsen||[],hist:(S.hist||[]).map(h=>h.id),subjects:S.subjects.map(s=>({id:s.id,name:s.name,cat:s.cat||'',methods:s.methods||[],icon:s.icon||'',folders:s.folders||[],lists:s.lists.map(l=>l.id)}))});
  P.stat=JSON.stringify(S.stat||null);
  S.subjects.forEach(s=>s.lists.forEach(l=>P['l_'+l.id]=JSON.stringify(l)));
  (S.hist||[]).forEach(h=>P['h_'+h.id]=JSON.stringify(h));
  return P}
 function fromParts(P){if(!P.core)return null;const core=JSON.parse(P.core),L=k=>P[k]?JSON.parse(P[k]):null;
- return{subjects:core.subjects.map(s=>({id:s.id,name:s.name,cat:s.cat||undefined,icon:s.icon||undefined,folders:s.folders||[],lists:s.lists.map(id=>L('l_'+id)).filter(Boolean)})),theme:core.theme||undefined,streak:core.streak||undefined,toetsen:core.toetsen||[],hist:(core.hist||[]).map(id=>L('h_'+id)).filter(Boolean),stat:L('stat')||undefined}}
+ return{subjects:core.subjects.map(s=>({id:s.id,name:s.name,cat:s.cat||undefined,methods:s.methods||undefined,icon:s.icon||undefined,folders:s.folders||[],lists:s.lists.map(id=>L('l_'+id)).filter(Boolean)})),theme:core.theme||undefined,streak:core.streak||undefined,toetsen:core.toetsen||[],hist:(core.hist||[]).map(id=>L('h_'+id)).filter(Boolean),stat:L('stat')||undefined}}
 async function cloudPull(){const{db,fb,user}=C,snap=await fb.getDocs(fb.collection(db,'users',user.uid,'parts')),P={};snap.forEach(d=>P[d.id]=d.data().j);const m=await fb.getDoc(fb.doc(db,'users',user.uid));C.name=m.exists()&&m.data().username||'';return{P,t:m.exists()?m.data().t||0:0}}
 async function cloudPush(full){const{db,fb,user}=C,P=cloudParts(),ops=[];
  Object.entries(P).forEach(([k,j])=>{if(full||C.last[k]!==j)ops.push(['s',k,j])});
@@ -572,23 +641,23 @@ const conflict=(cloud,P,t)=>new Promise(res=>{const m=modal(`<h3>Gegevens samenv
   try{if(v==='cloud')useCloud(cloud,P,t);else if(v==='local'){C.last=P;await cloudPush(false)}else{S=mergeCloud(cloud);C.last=P;saveLocal();await cloudPush(false);go('home')}}catch(e){cloudStatus('synchronisatie mislukt',1)}res()},'Doorgaan');
  const h=m.onclick;m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))return;h(e)};m.querySelector('[data-x]').remove()});
 async function onUser(u){C.user=u;paintAuth();if(!u){C.last={};C.name='';if(!C.gated){C.gated=1;gate()}return}
- C.hold=true;cloudStatus('laden…');
+ C.hold=true;C.pop=C.all=C.groups=null;cloudStatus('laden…');
  try{const{P,t}=await cloudPull(),cloud=fromParts(P),m=getMarker(),local=!!localStorage.getItem(KEY);
   if(!cloud){C.last={};await cloudPush(true);if(local)note('Je lokale lijsten zijn naar je account geüpload.')}
   else if(!local||(m.uid===u.uid&&!m.dirty))useCloud(cloud,P,t);
   else if(m.uid===u.uid&&t<=(m.t||0)){C.last=P;await cloudPush(false)}
   else await conflict(cloud,P,t);
-  cloudStatus('gesynchroniseerd');if(!C.name)askName()}catch(e){cloudStatus(e&&e.code==='permission-denied'?'geen toegang: controleer de Firestore-regels':'kon niet laden, lokaal verder',1)}
+  cloudStatus('gesynchroniseerd');if(!C.name)askName();else syncNameDoc()}catch(e){cloudStatus(e&&e.code==='permission-denied'?'geen toegang: controleer de Firestore-regels':'kon niet laden, lokaal verder',1)}
  C.hold=false}
 function loginBox(){
  if(C.fail)return note('Cloud-opslag is hier niet beschikbaar: Firebase kan niet laden of verbinden. Dat gebeurt in de beveiligde claude.ai-weergave. Open dit bestand op je eigen hosting of lokaal via http://localhost. Je gegevens blijven intussen lokaal bewaard.');
  if(!C.fb)return note('Firebase is nog aan het laden. Probeer het over een paar seconden opnieuw.');
- const m=modal(`<h3>Inloggen</h3><label>E-mailadres<input id='fe' type='email' autocomplete='email'></label><label>Wachtwoord<input id='fp' type='password' autocomplete='current-password'></label><p class='hint'></p><div class='row' style='justify-content:flex-start;flex-wrap:wrap'><button id='fc'>Account maken</button><button id='fg'>Doorgaan met Google</button><button id='fr'>Wachtwoord vergeten</button></div>`,()=>{run(()=>C.fb.signInWithEmailAndPassword(C.auth,em(),pw()),true);return false},'Inloggen');
+ const m=modal(`<h3>Inloggen</h3><label>E-mailadres of gebruikersnaam<input id='fe' autocomplete='username' autocapitalize='off'></label><label>Wachtwoord<input id='fp' type='password' autocomplete='current-password'></label><p class='hint'></p><div class='row' style='justify-content:flex-start;flex-wrap:wrap'><button id='fc'>Account maken</button><button id='fg'>Doorgaan met Google</button><button id='fr'>Wachtwoord vergeten</button></div>`,()=>{run(async()=>C.fb.signInWithEmailAndPassword(C.auth,await mailOf(em()),pw()),true);return false},'Inloggen');
  const q=s=>m.querySelector(s),em=()=>q('#fe').value.trim(),pw=()=>q('#fp').value;
  const run=async(fn,need)=>{const h=q('.hint');h.style.color='';h.textContent='';if(need&&!em())return h.textContent=AUTHMSG['auth/missing-email'];if(need&&!pw())return h.textContent=AUTHMSG['auth/missing-password'];try{await fn();m.remove()}catch(e){h.textContent=authMsg(e)}};
- q('#fc').onclick=()=>run(()=>C.fb.createUserWithEmailAndPassword(C.auth,em(),pw()),true);
+ q('#fc').onclick=()=>run(()=>{if(!em().includes('@'))throw{code:'auth/invalid-email'};return C.fb.createUserWithEmailAndPassword(C.auth,em(),pw())},true);
  q('#fg').onclick=()=>run(()=>C.fb.signInWithPopup(C.auth,new C.fb.GoogleAuthProvider()));
- q('#fr').onclick=async()=>{const h=q('.hint');h.style.color='';h.textContent='';if(!em())return h.textContent=AUTHMSG['auth/missing-email'];try{await C.fb.sendPasswordResetEmail(C.auth,em());h.style.color='var(--ok)';h.textContent='E-mail verstuurd: volg de link om een nieuw wachtwoord te kiezen.'}catch(e){h.textContent=authMsg(e)}}}
+ q('#fr').onclick=async()=>{const h=q('.hint');h.style.color='';h.textContent='';if(!em())return h.textContent=AUTHMSG['auth/missing-email'];try{await C.fb.sendPasswordResetEmail(C.auth,await mailOf(em()));h.style.color='var(--ok)';h.textContent='E-mail verstuurd: volg de link om een nieuw wachtwoord te kiezen.'}catch(e){h.textContent=authMsg(e)}}}
 async function initCloud(){try{const B='https://www.gstatic.com/firebasejs/10.12.2/',mods=await Promise.all(['firebase-app','firebase-auth','firebase-firestore'].map(n=>import(B+n+'.js')));C.fb=Object.assign({},...mods);const app=C.fb.initializeApp(FBCONF);C.auth=C.fb.getAuth(app);C.db=C.fb.getFirestore(app);C.fb.onAuthStateChanged(C.auth,onUser,()=>{})}catch(e){C.fail=true;paintAuth()}}
 /* ---------- vakken, gebruikersnaam, delen en downloaden ---------- */
 const SUBJ=['Nederlands','Engels','Frans','Duits','Spaans','Latijn','Grieks','Chinees','Arabisch','Fries','Wiskunde A','Wiskunde B','Wiskunde C','Wiskunde D','Natuurkunde','Scheikunde','Biologie','NLT','Informatica','Geschiedenis','Aardrijkskunde','Economie','Bedrijfseconomie','Maatschappijleer','Maatschappijwetenschappen','Filosofie','Kunst / Beeldende vorming','Muziek','Drama','Lichamelijke opvoeding (LO)','Overig'];
@@ -601,7 +670,7 @@ const lk=s=>s.toLowerCase().replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e'
 function isBad(t){const raw=String(t).toLowerCase(),dd=x=>x.replace(/(.)\1+/g,'$1'),toks=[...raw.split(/[^a-z]+/),...lk(raw).split(/[^a-z]+/)].filter(Boolean).map(dd),whole=dd(lk(raw).replace(/[^a-z]/g,''));return BADW.some(w=>w.length<=3?toks.includes(w):whole.includes(w))}
 const nameErr=n=>!/^[A-Za-z0-9_]{3,20}$/.test(n)?'Gebruik 3 tot 20 tekens: letters, cijfers en underscores.':isBad(n)?'Deze naam is niet toegestaan. Kies een andere naam.':'';
 async function claimName(n){const{db,fb,user}=C,ref=fb.doc(db,'usernames',n.toLowerCase());
- await fb.runTransaction(db,async tx=>{const s=await tx.get(ref);if(s.exists()&&s.data().uid!==user.uid)throw{code:'name-taken'};if(!s.exists())tx.set(ref,{uid:user.uid,name:n,t:Date.now()});tx.set(fb.doc(db,'users',user.uid),{username:n},{merge:true})});C.name=n}
+ await fb.runTransaction(db,async tx=>{const s=await tx.get(ref);if(s.exists()&&s.data().uid!==user.uid)throw{code:'name-taken'};if(!s.exists())tx.set(ref,{uid:user.uid,name:n,email:user.email||null,t:Date.now()});tx.set(fb.doc(db,'users',user.uid),{username:n},{merge:true})});C.name=n}
 function askName(){if(C.askOpen||!C.user||!C.fb)return;C.askOpen=1;
  const m=modal(`<h3>Kies een gebruikersnaam</h3><p class='m'>Verplicht voor je account. Anderen zien deze naam (@naam) bij lijsten die je deelt. 3 tot 20 tekens: letters, cijfers en _.</p><label>Gebruikersnaam<input id='un' maxlength='20' autocomplete='off' autocapitalize='off'></label><p class='hint'></p><button id='ulo'>Uitloggen</button>`,mm=>{save2(mm);return false},'Opslaan');
  m.querySelector('[data-x]').remove();const h0=m.onclick;m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]'))return;h0(e)};
@@ -613,45 +682,131 @@ function gate(){const m=modal(`<h3>Welkom bij Woordjes</h3><p>Log in om je lijst
  m.querySelector('#g1').onclick=()=>{m.remove();loginBox()};m.querySelector('#g2').onclick=()=>{C.mode='offline';m.remove();paintAuth();render()}}
 function addSubject(){const m=modal(`<h3>Nieuw vak</h3><label>Vak<select id='m1'>${SUBJ.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label><label id='mo' style='display:none'>Naam (bij Overig)<input id='m3' maxlength='30' placeholder='bijv. Turks'></label><label>Icoon (emoji, optioneel)<input id='m2' placeholder='bijv. 🏛️'></label><p class='hint'></p>`,mm=>{
   const cat=mm.querySelector('#m1').value,custom=mm.querySelector('#m3').value.trim().replace(/\s+/g,' '),name=cat==='Overig'?(custom||'Overig'):cat,h=mm.querySelector('.hint');
+  if(isBad(name)){h.textContent='Deze naam bevat een niet-toegestaan woord.';return false}
   if(S.subjects.some(x=>x.name.toLowerCase()===name.toLowerCase())){h.textContent='Dit vak heb je al.';return false}
   S.subjects.push({id:uid(),name,cat,icon:Array.from(mm.querySelector('#m2').value.trim()).slice(0,8).join(''),lists:[]});save();render()},'Toevoegen');
  m.querySelector('#m1').onchange=e=>{m.querySelector('#mo').style.display=e.target.value==='Overig'?'block':'none'}}
 const canShare=()=>{if(!C.user){note('Log eerst in om lijsten te uploaden of te downloaden. In offline modus blijft alles lokaal.');return false}if(!C.name){askName();return false}return true};
-function openUpload(l,s){if(!l||!canShare())return;const sh=l.shared||{},cat=sh.subject||catOf(s),own=sh.method&&!METH.includes(sh.method);
- const m=modal(`<h3>${sh.id?'Upload bijwerken':'Lijst uploaden'}</h3><label>Titel<input id='ut' maxlength='60' value='${esc(sh.title||l.name)}'></label><label>Vak<select id='us'>${SUBJ.map(v=>`<option ${v===cat?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Methode (optioneel)<select id='um'><option value=''>Geen methode</option>${METH.map(v=>`<option ${v===sh.method?'selected':''}>${esc(v)}</option>`).join('')}<option value='__x' ${own?'selected':''}>Anders…</option></select></label><label id='uxl' style='display:${own?'block':'none'}'>Eigen methode<input id='ux' maxlength='40' value='${esc(own?sh.method:'')}'></label><p class='m'>${l.rows.length} items · als @${esc(C.name)}</p><p class='hint'></p>${sh.id?`<button id='ud' class='d'>Upload verwijderen</button>`:''}`,mm=>{doUpload(l,mm);return false},sh.id?'Bijwerken':'Uploaden');
+function openUpload(l,s){if(!l||!canShare())return;const ML=[...new Set([...(s.methods||[]),...METH])],sh=l.shared||{},cat=sh.subject||catOf(s),own=sh.method&&!ML.includes(sh.method);
+ const m=modal(`<h3>${sh.id?'Upload bijwerken':'Lijst uploaden'}</h3><label>Titel<input id='ut' maxlength='60' value='${esc(sh.title||l.name)}'></label><label>Vak<select id='us'>${SUBJ.map(v=>`<option ${v===cat?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Methode (optioneel)<select id='um'><option value=''>Geen methode</option>${ML.map(v=>`<option ${v===sh.method?'selected':''}>${esc(v)}</option>`).join('')}<option value='__x' ${own?'selected':''}>Anders…</option></select></label><label id='uxl' style='display:${own?'block':'none'}'>Eigen methode<input id='ux' maxlength='40' value='${esc(own?sh.method:'')}'></label><p class='m'>${l.rows.length} items · als @${esc(C.name)}</p><p class='hint'></p>${sh.id?`<button id='ud' class='d'>Upload verwijderen</button>`:''}`,mm=>{doUpload(l,mm);return false},sh.id?'Bijwerken':'Uploaden');
  m.querySelector('#um').onchange=e=>{m.querySelector('#uxl').style.display=e.target.value==='__x'?'block':'none'};
- const d=m.querySelector('#ud');if(d)d.onclick=async()=>{try{const b=C.fb.writeBatch(C.db);b.delete(C.fb.doc(C.db,'sharedLists',sh.id,'data','main'));b.delete(C.fb.doc(C.db,'sharedLists',sh.id));await b.commit();delete l.shared;save();C.all=C.pop=null;m.remove();render()}catch(e){m.querySelector('.hint').textContent='Verwijderen mislukt.'}}}
+ const d=m.querySelector('#ud');if(d)d.onclick=async()=>{try{const b=C.fb.writeBatch(C.db);b.delete(C.fb.doc(C.db,colOf(l),sh.id,'data','main'));b.delete(C.fb.doc(C.db,colOf(l),sh.id));await b.commit();delete (l.holder||l).shared;save();C.all=C.pop=null;m.remove();render()}catch(e){m.querySelector('.hint').textContent='Verwijderen mislukt.'}}}
 async function doUpload(l,m){const h=m.querySelector('.hint'),q=s=>m.querySelector(s),title=q('#ut').value.trim().replace(/\s+/g,' '),subject=q('#us').value,mv=q('#um').value,method=mv==='__x'?normM(q('#ux').value):mv;
  if(title.length<2){h.textContent='Geef een titel op (minstens 2 tekens).';return}
  if(!l.rows.length){h.textContent='Deze lijst is leeg.';return}
  if(isBad(title)||isBad(method)){h.textContent='De titel of methode bevat een niet-toegestaan woord.';return}
- const j=JSON.stringify({rows:l.rows,blocks:l.blocks||[]});if(j.length>900000){h.textContent='Deze lijst is te groot om te delen.';return}
- const{db,fb}=C,id=(l.shared&&l.shared.id)||fb.doc(fb.collection(db,'sharedLists')).id,ref=fb.doc(db,'sharedLists',id),meta={uid:C.user.uid,username:C.name,title,subject,method,methodKey:method.toLowerCase(),cols:l.cols,n:l.rows.length,updatedAt:fb.serverTimestamp()};
+ if(l.rows.some(r=>r.some(c=>isBad(c)))){h.textContent='De inhoud bevat een niet-toegestaan woord en kan niet worden gedeeld.';return}
+ const j=JSON.stringify(l.kind==='folder'?{lists:l.lists}:{rows:l.rows,blocks:l.blocks||[]});if(j.length>900000){h.textContent='Deze lijst is te groot om te delen.';return}
+ const{db,fb}=C,id=(l.shared&&l.shared.id)||fb.doc(fb.collection(db,colOf(l))).id,ref=fb.doc(db,colOf(l),id),meta={uid:C.user.uid,username:C.name,title,subject,method,methodKey:method.toLowerCase(),cols:l.cols,n:l.rows.length,...(l.kind==='folder'?{nl:l.lists.length}:{}),updatedAt:fb.serverTimestamp()};
  h.textContent='Bezig…';
- try{const b=fb.writeBatch(db);if(l.shared&&l.shared.id)b.update(ref,meta);else b.set(ref,{...meta,downloads:0,createdAt:fb.serverTimestamp()});b.set(fb.doc(db,'sharedLists',id,'data','main'),{uid:C.user.uid,j});await b.commit();
-  l.shared={id,title,subject,method};save();C.all=C.pop=null;m.remove();render();note('Je lijst is gedeeld.')}
+ try{const b=fb.writeBatch(db);if(l.shared&&l.shared.id)b.update(ref,meta);else b.set(ref,{...meta,downloads:0,createdAt:fb.serverTimestamp()});b.set(fb.doc(db,colOf(l),id,'data','main'),{uid:C.user.uid,j});await b.commit();
+  (l.holder||l).shared={id,title,subject,method};if(method&&!METH.includes(method))registerMethod(subject,method);save();C.all=C.pop=null;m.remove();render();note(l.kind==='folder'?'Je map is gedeeld.':'Je lijst is gedeeld.')}
  catch(e){h.textContent='Uploaden mislukt'+(e&&e.code==='permission-denied'?': geen toestemming (controleer de Firestore-regels).':'.')}}
-async function loadShared(kind){const{db,fb}=C,col=fb.collection(db,'sharedLists'),s=await fb.getDocs(kind==='pop'?fb.query(col,fb.orderBy('downloads','desc'),fb.limit(6)):fb.query(col,fb.orderBy('createdAt','desc'),fb.limit(300)));return s.docs.map(d=>({id:d.id,...d.data()}))}
-const upCard=it=>`<div class='card up'><b>${esc(it.title||'')}</b><small class='m'>${esc(it.subject||'')}${it.method?' · '+esc(it.method):''}</small><small class='m'>@${esc(it.username||'')} · ${it.n||0} items · ⬇ ${it.downloads||0}</small><button class='p' data-a='dl' data-id='${it.id}'>Downloaden / Toevoegen</button></div>`;
+async function loadShared(kind){const{db,fb}=C,one=async(name,k)=>{const col=fb.collection(db,name),r=await fb.getDocs(kind==='pop'?fb.query(col,fb.orderBy('downloads','desc'),fb.limit(6)):fb.query(col,fb.orderBy('createdAt','desc'),fb.limit(300)));return r.docs.map(d=>({id:d.id,kind:k,...d.data()}))},a=await one('sharedLists','list'),b=await one('sharedFolders','folder').catch(()=>[]),r=[...a,...b];return kind==='pop'?r.sort((x,y)=>(y.downloads||0)-(x.downloads||0)).slice(0,6):r.sort((x,y)=>((y.createdAt&&y.createdAt.seconds)||0)-((x.createdAt&&x.createdAt.seconds)||0))}
+const upCard=it=>`<div class='card up'><b>${it.kind==='folder'?'📁 ':''}${esc(it.title||'')}</b><small class='m'>${esc(it.subject||'')}${it.method?' · '+esc(it.method):''}</small><small class='m'>@${esc(it.username||'')} · ${it.n||0} items${it.kind==='folder'?' · '+(it.nl||0)+' lijsten':''} · ⬇ ${it.downloads||0}</small><button class='p' data-a='dl' data-id='${it.id}'>Downloaden / Toevoegen</button>${isAdmin()?`<button class='x d' data-a='adel' data-id='${it.id}' data-k='${it.kind||'list'}'>🗑 Verwijderen (admin)</button>`:''}</div>`;
 function popSection(){const hd=`<div class='bar' style='margin-top:22px'><h3 style='margin:0'>Populaire downloads</h3><span class='sp'></span><button data-a='allUp'>Zie alle uploads</button></div>`;
  if(!C.user)return hd+`<div class='card'><p class='m' style='margin:0'>${C.fail?'Gedeelde lijsten zijn hier niet beschikbaar.':'Log in om gedeelde lijsten van anderen te bekijken en te downloaden. In offline modus werkt de app alleen lokaal.'}</p>${C.fail?'':`<button class='p' data-a='login' style='margin-top:8px'>Inloggen</button>`}</div>`;
  if(!C.pop){if(!C.popBusy){C.popBusy=1;C.perr=0;loadShared('pop').then(r=>{C.pop=r}).catch(()=>{C.pop=[];C.perr=1}).finally(()=>{C.popBusy=0;if(V.scr==='home')render()})}return hd+`<p class='m'>Laden…</p>`}
  return hd+(C.pop.length?`<div class='grid'>${C.pop.map(upCard).join('')}</div>`:`<p class='m'>${C.perr?'Kon de uploads niet laden (controleer de Firestore-regels).':'Nog geen uploads. Deel als eerste een lijst!'}</p>`)}
-function uCards(){const f=V.uf||{},q=(f.q||'').trim().toLowerCase().replace(/^@/,''),r=(C.all||[]).filter(x=>(!q||(x.title||'').toLowerCase().includes(q)||(x.username||'').toLowerCase().includes(q))&&(!f.v||x.subject===f.v)&&(!f.m||(f.m==='__none'?!x.method:x.method===f.m)));
+function uCards(){const myM=myMethods(),f=V.uf||{},q=(f.q||'').trim().toLowerCase().replace(/^@/,''),r=(C.all||[]).filter(x=>(!q||(x.title||'').toLowerCase().includes(q)||(x.username||'').toLowerCase().includes(q))&&(!f.v||x.subject===f.v)&&(!f.m||(f.m==='__none'?!x.method:x.method===f.m))&&(!f.k||(x.kind||'list')===f.k)&&(!f.own||myM.has((x.method||'').toLowerCase())));
  return r.length?`<div class='grid'>${r.map(upCard).join('')}</div>`:`<p class='m'>${C.aerr?'Kon de uploads niet laden (controleer de Firestore-regels).':'Geen uploads gevonden voor deze filters.'}</p>`}
 function uploadsV(){const top=`<div class='bar'><button data-a='home'>← Terug</button><h2>Alle uploads</h2><span class='sp'></span><button data-a='reloadUp'>Vernieuwen</button></div>`;
  if(!C.user)return top+`<div class='card'><p>Log in om gedeelde lijsten te bekijken.</p><button class='p' data-a='login'>Inloggen</button></div>`;
  if(!C.all&&!C.allBusy){C.allBusy=1;C.aerr=0;loadShared('all').then(r=>{C.all=r}).catch(()=>{C.all=[];C.aerr=1}).finally(()=>{C.allBusy=0;if(V.scr==='uploads')render()})}
  const f=V.uf=V.uf||{q:'',v:'',m:''},ms=[...new Set((C.all||[]).map(x=>x.method).filter(Boolean))].sort();
- return top+`<div class='card'><label>Zoek op titel of @maker<input data-uf='q' value='${esc(f.q)}' placeholder='bijv. werkwoorden of @vriend'></label><div class='bar' style='margin:8px 0 0'><label>Vak<select data-uf='v'><option value=''>Alle vakken</option>${SUBJ.map(v=>`<option ${f.v===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Methode<select data-uf='m'><option value=''>Alle methodes</option><option value='__none' ${f.m==='__none'?'selected':''}>Geen methode</option>${ms.map(v=>`<option ${f.m===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label></div></div><div id='ulist'>${C.all?uCards():'<p class="m">Laden…</p>'}</div>`}
+ return top+`<div class='card'><label>Zoek op titel of @maker<input data-uf='q' value='${esc(f.q)}' placeholder='bijv. werkwoorden of @vriend'></label><div class='bar' style='margin:8px 0 0'><label>Vak<select data-uf='v'><option value=''>Alle vakken</option>${SUBJ.map(v=>`<option ${f.v===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Methode<select data-uf='m'><option value=''>Alle methodes</option><option value='__none' ${f.m==='__none'?'selected':''}>Geen methode</option>${ms.map(v=>`<option ${f.m===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Soort<select data-uf='k'><option value=''>Lijsten en mappen</option><option value='list' ${f.k==='list'?'selected':''}>Alleen lijsten</option><option value='folder' ${f.k==='folder'?'selected':''}>Alleen mappen</option></select></label></div><label class='opt' style='align-items:center;margin-top:6px'><input type='checkbox' data-uf='own' ${f.own?'checked':''}><span>Alleen mijn methodes / boeken</span></label></div><div id='ulist'>${C.all?uCards():'<p class="m">Laden…</p>'}</div>`}
 async function dlShared(id){if(!canShare())return;const it=[...(C.all||[]),...(C.pop||[])].find(x=>x.id===id);if(!it)return;
- try{const{db,fb}=C,d=await fb.getDoc(fb.doc(db,'sharedLists',id,'data','main'));if(!d.exists())throw 0;const{rows,blocks}=JSON.parse(d.data().j);
+ try{const{db,fb}=C,d=await fb.getDoc(fb.doc(db,it.kind==='folder'?'sharedFolders':'sharedLists',id,'data','main'));if(!d.exists())throw 0;const dat=JSON.parse(d.data().j);
   let s=S.subjects.find(x=>catOf(x)===it.subject);if(!s){s={id:uid(),name:it.subject,cat:it.subject,lists:[]};S.subjects.push(s)}
-  s.lists.push({id:uid(),name:it.title,cols:it.cols,rows,results:[],blocks:blocks&&blocks.length?blocks:undefined});save();render();
-  fb.updateDoc(fb.doc(db,'sharedLists',id),{downloads:fb.increment(1)}).then(()=>{it.downloads=(it.downloads||0)+1;C.pop=null;if(V.scr==='home'||V.scr==='uploads')render()}).catch(()=>{});
+  addShared(s,it,dat);save();render();
+  fb.updateDoc(fb.doc(db,it.kind==='folder'?'sharedFolders':'sharedLists',id),{downloads:fb.increment(1)}).then(()=>{it.downloads=(it.downloads||0)+1;C.pop=null;if(V.scr==='home'||V.scr==='uploads')render()}).catch(()=>{});
   note(`“${it.title}” is toegevoegd aan ${s.name}.`)}catch(e){note('Downloaden mislukt. Probeer het later opnieuw.')}}
+/* ---------- account, admin, methodes, mappen delen, groepen ---------- */
+const AM2={'name-unknown':'Er is geen account met deze gebruikersnaam.','no-email':'Aan deze gebruikersnaam is nog geen e-mailadres gekoppeld. Log eenmalig in met je e-mailadres.'};
+async function mailOf(v){if(v.includes('@'))return v;const d=await C.fb.getDoc(C.fb.doc(C.db,'usernames',v.toLowerCase()));if(!d.exists())throw{code:'name-unknown'};if(!d.data().email)throw{code:'no-email'};return d.data().email}
+function syncNameDoc(){if(!C.name||C.nameSynced===C.user.uid)return;C.nameSynced=C.user.uid;C.fb.setDoc(C.fb.doc(C.db,'usernames',C.name.toLowerCase()),{uid:C.user.uid,name:C.name,email:C.user.email||null,t:Date.now()},{merge:true}).catch(()=>{})}
+const ADMINS=['filip.loermans@gmail.com','filip.loermans2@gmail.com'],isAdmin=()=>!!(C.user&&C.user.emailVerified&&ADMINS.includes((C.user.email||'').toLowerCase()));
+const NAVMAP={subj:'home',list:'home',setup:'home',quiz:'home',res:'home',histd:'hist',uploads:'allUp',group:'groups'};
+function markNav(){const a=NAVMAP[V.scr]||V.scr;document.querySelectorAll('#nav .ni').forEach(n=>n.classList.toggle('on',n.dataset.a===a))}
+function acctV(){const top=`<div class='bar'><h2>Account &amp; instellingen</h2></div>`;
+ if(!C.user)return top+`<div class='card'><p>${C.mode==='offline'?'Je werkt offline: alles blijft lokaal op dit apparaat.':'Je bent niet ingelogd.'} Log in om te synchroniseren, lijsten te delen en groepen te gebruiken.</p><button class='p' data-a='login'>Inloggen</button></div>`;
+ const em=C.user.email||'',pend=ADMINS.includes(em.toLowerCase())&&!C.user.emailVerified;
+ return top+`<div class='card'><div class='bar'><div><b>${C.name?'@'+esc(C.name):'(nog geen gebruikersnaam)'}</b> ${isAdmin()?'<span class="badge">🛡 Admin</span>':''}<small class='m'>${esc(em)}</small></div></div>${pend?`<p class='hint'>Dit e-mailadres krijgt admin-rechten zodra het is geverifieerd.</p><div class='bar'><button data-a='verif'>Verificatiemail sturen</button><button data-a='recheck'>Opnieuw controleren</button></div>`:''}<div class='bar' style='margin-top:8px'><button data-a='chName'>Gebruikersnaam wijzigen</button><button data-a='chPw'>Wachtwoord wijzigen</button></div><small class='m'>Synchronisatie: ${esc(C.st||'actief')}</small></div>`}
+function chName(){if(!C.user||!C.fb)return;modal(`<h3>Gebruikersnaam wijzigen</h3><p class='m'>Nu: @${esc(C.name||'-')}. De nieuwe naam wordt ook bij je uploads getoond.</p><label>Nieuwe gebruikersnaam<input id='un' maxlength='20' autocomplete='off' autocapitalize='off'></label><p class='hint'></p>`,mm=>{doRename(mm);return false},'Opslaan')}
+async function doRename(m){const h=m.querySelector('.hint'),n=m.querySelector('#un').value.trim(),e=nameErr(n);if(e){h.textContent=e;return}if(n===C.name){h.textContent='Dit is al je gebruikersnaam.';return}h.textContent='Controleren…';
+ try{await renameName(n);m.remove();paintAuth();render();note('Je gebruikersnaam is gewijzigd.')}catch(x){h.textContent=x&&x.code==='name-taken'?'Deze gebruikersnaam is al bezet.':x&&x.code==='permission-denied'?'Geen toestemming: controleer de Firestore-regels.':'Wijzigen mislukt.'}}
+async function renameName(n){const{db,fb,user}=C,nr=fb.doc(db,'usernames',n.toLowerCase()),or=C.name?fb.doc(db,'usernames',C.name.toLowerCase()):null;
+ await fb.runTransaction(db,async tx=>{const d=await tx.get(nr);if(d.exists()&&d.data().uid!==user.uid)throw{code:'name-taken'};if(!d.exists())tx.set(nr,{uid:user.uid,name:n,email:user.email||null,t:Date.now()});else tx.update(nr,{name:n});if(or&&or.path!==nr.path)tx.delete(or);tx.set(fb.doc(db,'users',user.uid),{username:n},{merge:true})});
+ C.name=n;
+ for(const col of ['sharedLists','sharedFolders']){try{const q=await fb.getDocs(fb.query(fb.collection(db,col),fb.where('uid','==',user.uid)));if(q.size){const b=fb.writeBatch(db);q.forEach(d=>b.update(d.ref,{username:n}));await b.commit()}}catch(e){}}
+ C.all=C.pop=C.groups=null}
+function chPw(){if(!C.user)return;if(!(C.user.providerData||[]).some(p=>p.providerId==='password'))return note('Je account gebruikt Google om in te loggen. Je wachtwoord wijzig je bij Google.');
+ modal(`<h3>Wachtwoord wijzigen</h3><label>Huidig wachtwoord<input id='pw0' type='password' autocomplete='current-password'></label><label>Nieuw wachtwoord<input id='pw1' type='password' autocomplete='new-password'></label><label>Nieuw wachtwoord (nog eens)<input id='pw2' type='password' autocomplete='new-password'></label><p class='hint'></p>`,mm=>{doPw(mm);return false},'Wijzigen')}
+async function doPw(m){const h=m.querySelector('.hint'),v=q=>m.querySelector(q).value;
+ if(!v('#pw0')){h.textContent='Vul je huidige wachtwoord in.';return}if(v('#pw1').length<6){h.textContent=AUTHMSG['auth/weak-password'];return}if(v('#pw1')!==v('#pw2')){h.textContent='De twee nieuwe wachtwoorden zijn niet gelijk.';return}
+ try{await C.fb.reauthenticateWithCredential(C.user,C.fb.EmailAuthProvider.credential(C.user.email,v('#pw0')));await C.fb.updatePassword(C.user,v('#pw1'));m.remove();note('Je wachtwoord is gewijzigd.')}catch(e){h.textContent=e&&(e.code==='auth/wrong-password'||e.code==='auth/invalid-credential')?'Je huidige wachtwoord klopt niet.':authMsg(e)}}
+function notaV(){return`<div class='bar'><h2>Nota bene</h2></div>
+<div class='card rl'><h3>Grieks mag je ook in het Nederlands typen</h3><p>Je hoeft bij Grieks geen Griekse letters te gebruiken. Typ het woord <b>fonetisch met Latijnse letters</b> op een gewoon toetsenbord. De app rekent het goed als het overeenkomt met de Griekse spelling volgens de tabel hieronder. Accenten en spiritus negeer je, en hoofdletters maken niet uit.</p><p class='m'>Voorbeelden: <b>λόγος</b> typ je als <b>logos</b>, <b>λύω</b> als <b>luoo</b> en <b>ἔλυσα</b> als <b>elusa</b>.</p><div class='chips'>${Object.entries(TR).map(([g,l])=>`<span class='chip'><b>${g}</b>&nbsp;=&nbsp;${l}</span>`).join('')}</div>
+<p>Let op de lange klinkers: η wordt <b>é</b> en ω wordt <b>oo</b>. Typ je ze als gewone e of o, dan hangt het van de nakijk-slider af (Soepel, Gemiddeld, Streng) of het goed wordt gerekend. Je krijgt dan altijd een melding. Dezelfde soort fout voor de 2e keer in een sessie telt altijd fout.</p></div>
+<div class='card rl'><h3>Meerdere onderdelen in een antwoord</h3><p>Bestaat het juiste antwoord uit meerdere delen, gescheiden door een komma of puntkomma (bijvoorbeeld <b>leren kennen ; begrijpen</b>), dan moet je alle delen invoeren. De volgorde maakt niet uit. Drie puntjes (…) typ je gewoon als <b>...</b>.</p></div>`}
+const slug=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+const myMethods=()=>new Set(S.subjects.flatMap(s=>(s.methods||[]).map(m=>m.toLowerCase())));
+function methodBar(s){const M=s.methods||[];return`<div class='bar'><small class='m' style='display:inline'>📘 Methodes:</small>${M.map(m=>`<span class='mchip ${V.mf===m?'on':''}'><button data-a='mf' data-id='${esc(m)}'>${esc(m)}</button><button class='x' data-a='rmM' data-id='${esc(m)}' title='Methode loskoppelen' aria-label='Methode loskoppelen'>×</button></span>`).join('')}<button class='x' data-a='addM'>+ Methode</button>${V.mf?`<button class='x' data-a='mf' data-id=''>Filter wissen</button>`:''}</div>`}
+async function loadMethods(cat){const{db,fb}=C,r=await fb.getDocs(fb.query(fb.collection(db,'methods'),fb.where('subject','==',cat),fb.limit(60)));return r.docs.map(d=>d.data())}
+function registerMethod(cat,name){if(!C.user||!C.fb)return;C.fb.setDoc(C.fb.doc(C.db,'methods',slug(cat)+'__'+slug(name)),{name,subject:cat,uid:C.user.uid,t:Date.now()}).catch(()=>{})}
+function addMethod(s){const cat=catOf(s),m=modal(`<h3>Methode toevoegen aan ${esc(s.name)}</h3><label>Kies een methode<select id='mm'><option value=''>— kies —</option>${METH.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label><p class='m' id='mc'>${C.user?'Methodes van andere gebruikers worden geladen…':'Log in om ook methodes van andere gebruikers te zien.'}</p><label>…of voeg een nieuwe methode toe<input id='mn' maxlength='40' placeholder='bijv. Stepping Stones'></label><p class='hint'></p>`,mm=>{
+  const nn=normM(mm.querySelector('#mn').value),name=nn||mm.querySelector('#mm').value,h=mm.querySelector('.hint');
+  if(!name){h.textContent='Kies of typ een methode.';return false}if(isBad(name)){h.textContent='Deze naam bevat een niet-toegestaan woord.';return false}
+  const M=s.methods=s.methods||[];if(!M.some(x=>x.toLowerCase()===name.toLowerCase())){M.push(name);if(nn&&!METH.includes(nn))registerMethod(cat,nn)}save();render()},'Toevoegen');
+ if(C.user)loadMethods(cat).then(r=>{const sel=m.querySelector('#mm'),have=new Set(METH.map(x=>x.toLowerCase())),extra=r.filter(x=>x.name&&!have.has(x.name.toLowerCase()));m.querySelector('#mc').textContent=extra.length?'Methodes van andere gebruikers staan onderaan de lijst.':'Nog geen methodes van anderen voor dit vak.';extra.forEach(x=>{const o=document.createElement('option');o.textContent=x.name+' (community)';o.value=x.name;sel.appendChild(o)})}).catch(()=>{m.querySelector('#mc').textContent='Kon methodes van anderen niet laden.'})}
+const colOf=l=>l.kind==='folder'?'sharedFolders':'sharedLists';
+const folderPseudo=(s,f)=>{const ls=s.lists.filter(l=>l.folder===f.id);return{kind:'folder',holder:f,name:f.name,shared:f.shared,cols:[],rows:ls.flatMap(l=>l.rows),lists:ls.map(l=>({name:l.name,cols:l.cols,rows:l.rows,blocks:l.blocks,method:l.method}))}};
+function addShared(s,it,dat){const mk=(name,x)=>({id:uid(),name,cols:x.cols,rows:x.rows,results:[],blocks:x.blocks&&x.blocks.length?x.blocks:undefined,method:x.method||it.method||undefined});
+ if(it.method&&!(s.methods||[]).includes(it.method))(s.methods=s.methods||[]).push(it.method);
+ if(it.kind==='folder'){const f={id:uid(),name:it.title};(s.folders=s.folders||[]).push(f);dat.lists.forEach(x=>s.lists.push({...mk(x.name,x),folder:f.id}))}
+ else s.lists.push(mk(it.title,{cols:it.cols,rows:dat.rows,blocks:dat.blocks}))}
+async function adminDelete(id,kind){const col=kind==='folder'?'sharedFolders':'sharedLists',{db,fb}=C;try{const b=fb.writeBatch(db);b.delete(fb.doc(db,col,id,'data','main'));b.delete(fb.doc(db,col,id));await b.commit();C.all=C.pop=null;render()}catch(e){note('Verwijderen mislukt.')}}
+function foldersV(){const all=S.subjects.flatMap(s=>(s.folders||[]).map(f=>({s,f})));
+ return`<div class='bar'><h2>Mappen</h2></div>`+(all.length?all.map(({s,f})=>{const n=s.lists.filter(l=>l.folder===f.id);return`<div class='card'><div class='bar'><div><b>📁 ${esc(f.name)}</b><small class='m'>${esc(s.icon||'')} ${esc(s.name)} · ${n.length} lijsten · ${n.reduce((a,l)=>a+l.rows.length,0)} items${f.shared?' · gedeeld':''}</small></div><span class='sp'></span><button data-a='openS' data-id='${s.id}'>Openen</button><button class='x' data-a='shF' data-id='${f.id}' data-s='${s.id}'>⬆ ${f.shared?'Bijwerken':'Delen'}</button></div></div>`}).join(''):`<p class='m'>Nog geen mappen. Maak er een in een vak met “+ Map”.</p>`)}
+/* groepen: groups/{id} met leden; groups/{id}/shares/{id} met de gestuurde lijst of map */
+async function loadGroups(){const{db,fb,user}=C,r=await fb.getDocs(fb.query(fb.collection(db,'groups'),fb.where('members','array-contains',user.uid))),g=r.docs.map(d=>({id:d.id,...d.data()}));g.forEach(x=>{if(C.name&&x.names&&x.names[user.uid]!==C.name)fb.updateDoc(fb.doc(db,'groups',x.id),{['names.'+user.uid]:C.name}).catch(()=>{})});return g}
+async function loadShares(gid){const{db,fb}=C,r=await fb.getDocs(fb.query(fb.collection(db,'groups',gid,'shares'),fb.orderBy('createdAt','desc'),fb.limit(100)));return r.docs.map(d=>({id:d.id,...d.data()}))}
+function groupsV(){const top=`<div class='bar'><h2>Groepen</h2><span class='sp'></span><button class='p' data-a='gNew'>+ Nieuwe groep</button></div>`;
+ if(!C.user)return top+`<div class='card'><p>Log in om groepen met vrienden te gebruiken. Offline modus is alleen lokaal.</p><button class='p' data-a='login'>Inloggen</button></div>`;
+ if(!C.groups&&!C.gBusy){C.gBusy=1;C.gerr=0;loadGroups().then(r=>{C.groups=r}).catch(()=>{C.groups=[];C.gerr=1}).finally(()=>{C.gBusy=0;if(V.scr==='groups')render()})}
+ if(!C.groups)return top+`<p class='m'>Laden…</p>`;
+ return top+(C.groups.length?C.groups.map(g=>`<div class='card'><div class='bar'><div><b>👥 ${esc(g.name)}</b><small class='m'>${g.members.length} leden · van @${esc(g.ownerName||'')}</small></div><span class='sp'></span><button class='p' data-a='gOpen' data-id='${g.id}'>Openen</button></div></div>`).join(''):`<p class='m'>${C.gerr?'Kon de groepen niet laden (controleer de Firestore-regels).':'Je zit nog in geen enkele groep. Maak er een en voeg vrienden toe met hun gebruikersnaam.'}</p>`)}
+const sendOptions=()=>S.subjects.flatMap(s=>[...(s.folders||[]).map(f=>`<option value='F:${s.id}:${f.id}'>📁 ${esc(s.name)} › ${esc(f.name)}</option>`),...s.lists.map(l=>`<option value='L:${s.id}:${l.id}'>${esc(s.name)} › ${esc(l.name)}</option>`)]).join('')||`<option value=''>Je hebt nog geen lijsten</option>`;
+const shCard=(it,g)=>`<div class='card up'><b>${it.kind==='folder'?'📁 ':''}${esc(it.title||'')}</b><small class='m'>${esc(it.subject||'')}${it.method?' · '+esc(it.method):''}</small><small class='m'>van @${esc(it.fromName||'')} · ${it.n||0} items</small><button class='p' data-a='gDl' data-id='${it.id}'>Toevoegen aan mijn lijsten</button>${(it.fromUid===C.user.uid||g.ownerUid===C.user.uid||isAdmin())?`<button class='x d' data-a='gShDel' data-id='${it.id}'>Verwijderen</button>`:''}</div>`;
+function groupV(){const g=(C.groups||[]).find(x=>x.id===V.g);if(!g)return groupsV();const own=g.ownerUid===C.user.uid;
+ if((!C.gsh||C.gsh.id!==g.id)&&!C.gshBusy){C.gshBusy=1;loadShares(g.id).then(r=>{C.gsh={id:g.id,items:r}}).catch(()=>{C.gsh={id:g.id,items:[]}}).finally(()=>{C.gshBusy=0;if(V.scr==='group')render()})}
+ const items=C.gsh&&C.gsh.id===g.id?C.gsh.items:null;
+ return`<div class='bar'><button data-a='groups'>← Groepen</button><h2>👥 ${esc(g.name)}</h2></div>
+<div class='card'><h3>Leden</h3><div class='chips'>${Object.entries(g.names||{}).map(([u,n])=>`<span class='chip'>@${esc(n)}${u===g.ownerUid?' 👑':''}</span>`).join('')}</div>${own?`<div class='bar' style='margin-top:10px'><input id='gan' placeholder='Gebruikersnaam van een vriend' style='max-width:260px'><button data-a='gAdd'>Toevoegen</button></div><p class='hint' id='gh'></p>`:''}<div class='bar' style='margin-top:8px'>${own?`<button class='d' data-a='gDel'>Groep verwijderen</button>`:`<button class='d' data-a='gLeave'>Groep verlaten</button>`}</div></div>
+<div class='card'><h3>Iets naar de groep sturen</h3><div class='bar'><select id='gsel' style='max-width:340px'>${sendOptions()}</select><button class='p' data-a='gSend'>Versturen</button></div><p class='hint' id='gh2'></p></div>
+<h3>Gedeeld in deze groep</h3>${items===null?`<p class='m'>Laden…</p>`:items.length?`<div class='grid'>${items.map(it=>shCard(it,g)).join('')}</div>`:`<p class='m'>Nog niets gedeeld.</p>`}`}
+async function newGroup(v){if(!canShare())return;const{db,fb,user}=C;try{await fb.setDoc(fb.doc(fb.collection(db,'groups')),{name:v,ownerUid:user.uid,ownerName:C.name,members:[user.uid],names:{[user.uid]:C.name},createdAt:fb.serverTimestamp()});C.groups=null;render()}catch(e){note('Groep maken mislukt'+(e&&e.code==='permission-denied'?': geen toestemming (controleer de Firestore-regels).':'.'))}}
+async function groupAdd(g){const n=$('#gan').value.trim(),h=$('#gh');h.textContent='';if(!n)return;
+ try{const d=await C.fb.getDoc(C.fb.doc(C.db,'usernames',n.toLowerCase()));if(!d.exists()){h.textContent='Deze gebruiker bestaat niet.';return}const u=d.data();if(g.members.includes(u.uid)){h.textContent='Deze gebruiker zit al in de groep.';return}
+  await C.fb.updateDoc(C.fb.doc(C.db,'groups',g.id),{members:C.fb.arrayUnion(u.uid),['names.'+u.uid]:u.name});C.groups=null;render()}catch(e){h.textContent='Toevoegen mislukt.'}}
+async function sendToGroup(g){const v=$('#gsel').value,h=$('#gh2');if(!v)return;const[t,sid,id]=v.split(':'),s=S.subjects.find(x=>x.id===sid);let it,dat,all;
+ if(t==='L'){const l=s.lists.find(x=>x.id===id);it={kind:'list',title:l.name,cols:l.cols,n:l.rows.length,method:l.method||''};dat={rows:l.rows,blocks:l.blocks||[]};all=l.rows}
+ else{const f=s.folders.find(x=>x.id===id),p=folderPseudo(s,f);it={kind:'folder',title:f.name,cols:[],n:p.rows.length,nl:p.lists.length,method:''};dat={lists:p.lists};all=p.rows}
+ if(!all.length){h.textContent='Dit is leeg.';return}
+ if(isBad(it.title)||all.some(r=>r.some(c=>isBad(c)))){h.textContent='De inhoud bevat een niet-toegestaan woord.';return}
+ const j=JSON.stringify(dat);if(j.length>900000){h.textContent='Dit is te groot om te versturen.';return}
+ const{db,fb}=C,ref=fb.doc(fb.collection(db,'groups',g.id,'shares')),b=fb.writeBatch(db);
+ b.set(ref,{...it,subject:catOf(s),fromUid:C.user.uid,fromName:C.name,createdAt:fb.serverTimestamp()});b.set(fb.doc(db,'groups',g.id,'shares',ref.id,'data','main'),{fromUid:C.user.uid,j});
+ try{await b.commit();C.gsh=null;render();note('Verstuurd naar de groep.')}catch(e){h.textContent='Versturen mislukt.'}}
+async function gDownload(id){const it=(C.gsh&&C.gsh.items||[]).find(x=>x.id===id);if(!it)return;
+ try{const{db,fb}=C,d=await fb.getDoc(fb.doc(db,'groups',V.g,'shares',id,'data','main'));if(!d.exists())throw 0;const dat=JSON.parse(d.data().j);let s=S.subjects.find(x=>catOf(x)===it.subject);if(!s){s={id:uid(),name:it.subject,cat:it.subject,lists:[]};S.subjects.push(s)}
+  addShared(s,it,dat);save();render();note(`“${it.title}” is toegevoegd aan ${s.name}.`)}catch(e){note('Toevoegen mislukt.')}}
+async function delShare(id){const{db,fb}=C;try{const b=fb.writeBatch(db);b.delete(fb.doc(db,'groups',V.g,'shares',id,'data','main'));b.delete(fb.doc(db,'groups',V.g,'shares',id));await b.commit();C.gsh=null;render()}catch(e){note('Verwijderen mislukt.')}}
+async function leaveGroup(){const{db,fb,user}=C;try{await fb.updateDoc(fb.doc(db,'groups',V.g),{members:fb.arrayRemove(user.uid),['names.'+user.uid]:fb.deleteField()});C.groups=null;go('groups')}catch(e){note('Verlaten mislukt.')}}
+async function groupDelete(g){const{db,fb}=C;try{const sh=await fb.getDocs(fb.collection(db,'groups',g.id,'shares'));for(const d of sh.docs){const b=fb.writeBatch(db);b.delete(fb.doc(db,'groups',g.id,'shares',d.id,'data','main'));b.delete(d.ref);await b.commit()}await fb.deleteDoc(fb.doc(db,'groups',g.id));C.groups=null;go('groups')}catch(e){note('Verwijderen mislukt.')}}
 addEventListener('online',()=>cloudFlush());
 if(S.theme)document.documentElement.dataset.theme=S.theme;
+if(innerWidth>=900)document.body.classList.add('nav-open');
 render();
 initCloud();
 </script>
