@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Woordjes Overhoorder</title>
-<link rel="icon" type="image/png" href="logo.png">
 <style>
 :root{--bg:#f5f6fb;--card:#fff;--ink:#1d2433;--mut:#6b7488;--line:#e2e5ef;--pri:#4f46e5;--pri-ink:#fff;--ok:#15803d;--bad:#dc2626;--okbg:#dcfce7;--badbg:#fee2e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1220;--card:#181c2e;--ink:#e8eaf3;--mut:#9099b3;--line:#2a2f47;--pri:#818cf8;--pri-ink:#0f1220;--ok:#4ade80;--bad:#f87171;--okbg:#14532d66;--badbg:#7f1d1d66;color-scheme:dark}}
@@ -132,6 +131,15 @@ body.nav-open #nav{transform:none}
 .bar{gap:6px}.card{padding:12px}
 input,select,textarea{font-size:16px}
 }
+
+/* ---- schrijven met 2 schermen ---- */
+.code{font-size:26px;letter-spacing:6px;font-weight:700;border:1px dashed var(--line);padding:6px 12px;border-radius:10px;background:var(--bg)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.bx{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bx img{width:100%;height:100%;object-fit:contain}
+.bx.ex{font-size:min(28vw,120px);line-height:1;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+.guide{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+#cv{width:100%;height:56vh;min-height:260px;max-height:72vh;background:#fff;border:2px solid var(--line);border-radius:14px;touch-action:none;display:block;cursor:crosshair;user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
@@ -144,6 +152,7 @@ input,select,textarea{font-size:16px}
 <button class="ni" data-a="folders"><span class="i">📁</span>Mappen</button>
 <button class="ni" data-a="allUp"><span class="i">🌍</span>Community-bibliotheek</button>
 <button class="ni" data-a="groups"><span class="i">👥</span>Groepen</button>
+<button class="ni" data-a="pair"><span class="i">✍️</span>Schrijven met 2 schermen</button>
 <button class="ni" data-a="stats"><span class="i">📊</span>Statistieken</button>
 <button class="ni" data-a="hist"><span class="i">🕘</span>Geschiedenis</button>
 <button class="ni" data-a="rules"><span class="i">📝</span>Nota bene</button>
@@ -208,6 +217,7 @@ ${methodBar(s)}${folderView(s)}
 
 function listV(L){return`<div class="bar"><button data-a="back">← ${esc(subj().name)}</button><h2>${esc(L.name)}</h2><span class="sp"></span><button data-a="renL">Hernoem</button><button class="d" data-a="delL">Verwijder</button></div>
 <div class="bar"><button class="p" data-a="pdf">Bestand importeren (PDF, Word, Excel, CSV, TXT)</button><button data-a="paste">Tekst plakken</button><button data-a="addCol">+ Kolom</button><button data-a="addRow">+ Rij</button><span class="sp"></span><button class="p" data-a="prac" data-id="${L.id}">Leren →</button></div><p class="m" style="margin:0 0 10px">Tip: klik bij een rij op “✂ eindig hier” om daar een blok te laten eindigen. Je geeft het volgende blok meteen een naam; namen kun je altijd boven het blok aanpassen.</p>
+<div class="card"><label>Schrijfrichtlijn / beoordelingscriteria (optioneel, voor schrijf-overhoringen)<textarea data-guide rows="2" placeholder="bijv. slagvolgorde, verhouding van de radicalen, let op de laatste streek">${esc(L.guide||'')}</textarea></label></div>
 <div class="card scroll"><table class="ed"><thead><tr><th></th>${L.cols.map((c,i)=>`<th><div class="ch"><input data-col data-c="${i}" value="${esc(c)}"><button class="x" data-a="delCol" data-c="${i}" title="Kolom verwijderen">×</button></div></th>`).join('')}<th></th></tr></thead>
 <tbody>${L.rows.map((r,i)=>`${bHead(L,i)}<tr><td class="n">${i+1}</td>${L.cols.map((_,c)=>`<td data-l="${esc(L.cols[c])}"><input data-cell data-r="${i}" data-c="${c}" value="${esc(r[c])}"></td>`).join('')}<td style="white-space:nowrap">${starBtn(L,i)}<button class="x" data-a="sayrow" data-r="${i}" title="Uitspraak" aria-label="Uitspraak">🔊</button>${cutBtn(L,i)}<button class="x" data-a="delRow" data-r="${i}" title="Rij verwijderen" aria-label="Rij verwijderen">🗑</button></td></tr>`).join('')}</tbody></table>
 ${L.rows.length?'':'<p class="m">Nog geen items: upload een PDF, plak tekst of voeg een rij toe.</p>'}</div>`}
@@ -233,7 +243,7 @@ ${c.m==='B'?`<div class="sub">Nooit als vraag (wel als antwoord):<div class="chi
 <div class='card'><h3>4. Nakijk-strengheid</h3><input type='range' min='0' max='2' step='1' value='${c.s}' data-cfg='s' aria-label='Nakijk-strengheid'><div class='bar' style='justify-content:space-between;margin:6px 0'>${['Soepel','Gemiddeld','Streng'].map((n,i)=>i==c.s?`<b>${n}</b>`:`<span class='m'>${n}</span>`).join('')}</div><small class='m'>${['Soepel: korte klinkers (e voor é, o voor oo), z, c, kh en iets grotere tikfouten worden goedgerekend, mét melding.','Gemiddeld: een vergeten lange klinker (e voor é, o voor oo) en een klein tikfoutje (1 letter fout, vergeten of extra) bij langere woorden worden goedgerekend, mét melding.','Streng: exacte spelling volgens de transliteratie (é, oo, dz, ch, ps, ks…).'][c.s]} Dezelfde soort fout voor de 2e keer in een sessie telt altijd fout.</small></div>
 <label class='opt'><input type='checkbox' data-cfg='star' ${c.star?'checked':''}><span>Alleen woorden met een ster ★ oefenen</span></label>
 <label class="opt"><input type="checkbox" data-cfg="len" ${c.len?'checked':''}><span>Accenten negeren bij het nakijken<small class="m">Hoofdletters tellen nooit mee. Meerdere goede antwoorden in één cel scheid je met / of ;</small></span></label>
-<p class="m">${n} kaartjes</p><button class="p big" data-a="start" ${ok?'':'disabled'}>Leren</button><button class='big' data-a='mkT' ${ok?'':'disabled'}>📝 Opslaan als toets…</button>`}
+<p class="m">${n} kaartjes</p><button class="p big" data-a="start" ${ok?'':'disabled'}>Leren</button><button class='big' data-a='mkT' ${ok?'':'disabled'}>📝 Opslaan als toets…</button><button class='big' data-a='wStart' ${ok?'':'disabled'}>✍️ Schrijven met 2 schermen</button>`}
 
 function quizV(L){const z=V.qz,k=z.q[0],done=z.cards.filter(c=>c.done).length;
  const inp=k.a.map((i,j)=>{const f=z.fb&&z.fb[i];return`<div class="fld"><label>${esc(L.cols[i])}</label><input id="in${i}" autocomplete="off" autocapitalize="off" spellcheck="false" class="${f?(f.ok?(f.note?'warn':'ok'):'bad'):''}" value="${f?esc(f.given):''}" ${z.fb?'readonly':''} ${!z.fb&&j===0?'data-focus':''}>${f&&f.note?`<div class='fnote'>${esc(f.note)}</div>`:''}${f&&!f.ok?`<div class="fbk">Goed: <b>${esc(L.rows[k.ri][i])}</b></div>`:''}</div>`}).join('');
@@ -258,8 +268,8 @@ ${errSection(r,L)}<div class="card"><h3>Cijfer per kolom</h3>${r.per.map(p=>`<di
 <div class="bar"><button class="p" data-a="start">Opnieuw oefenen</button>${r.w?'<button class="p" data-a="focus">Alleen fouten oefenen</button>':''}<button data-a="back">Klaar</button></div>`}
 
 function render(){const L=LST();let h='';const sc=$('#app .card.scroll'),pos=sc&&V.last===V.scr?[sc.scrollTop,sc.scrollLeft]:null,wy=window.scrollY;
- if(V.scr==='home')h=home();else if(V.scr==='subj')h=subjV();else if(V.scr==='list')h=listV(L);else if(V.scr==='setup')h=setupV(L);else if(V.scr==='quiz')h=quizV(L);else if(V.scr==='hist')h=histV();else if(V.scr==='histd')h=histD();else if(V.scr==='rules')h=notaV();else if(V.scr==='stats')h=statsV();else if(V.scr==='uploads')h=uploadsV();else if(V.scr==='folders')h=foldersV();else if(V.scr==='groups')h=groupsV();else if(V.scr==='group')h=groupV();else if(V.scr==='acct')h=acctV();else h=resV(L);
- $('#app').innerHTML=h;if(pos){const n=$('#app .card.scroll');if(n){n.scrollTop=pos[0];n.scrollLeft=pos[1]}}if(V.last===V.scr)window.scrollTo(0,wy);V.last=V.scr;markNav();$('#st').textContent=streakNow()?'🔥 '+streakNow():'';const f=$('#app [data-focus]');f&&f.focus()}
+ if(V.scr==='home')h=home();else if(V.scr==='subj')h=subjV();else if(V.scr==='list')h=listV(L);else if(V.scr==='setup')h=setupV(L);else if(V.scr==='quiz')h=quizV(L);else if(V.scr==='hist')h=histV();else if(V.scr==='histd')h=histD();else if(V.scr==='rules')h=notaV();else if(V.scr==='stats')h=statsV();else if(V.scr==='uploads')h=uploadsV();else if(V.scr==='folders')h=foldersV();else if(V.scr==='groups')h=groupsV();else if(V.scr==='group')h=groupV();else if(V.scr==='acct')h=acctV();else if(V.scr==='pair')h=pairV();else if(V.scr==='pen')h=penV();else if(V.scr==='write')h=writeV();else h=resV(L);
+ $('#app').innerHTML=h;if(pos){const n=$('#app .card.scroll');if(n){n.scrollTop=pos[0];n.scrollLeft=pos[1]}}if(V.last===V.scr)window.scrollTo(0,wy);V.last=V.scr;markNav();if(V.scr!=='write'&&V.scr!=='pen')stopDraw();$('#st').textContent=streakNow()?'🔥 '+streakNow():'';const f=$('#app [data-focus]');f&&f.focus()}
 
 /* ---------- nakijken ---------- */
 const nz=(s,l)=>{s=String(s||'').replace(/\u2026/g,'...').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();return l?s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC'):s};
@@ -494,11 +504,11 @@ function importBox(){const m=modal(`<h3>Back-up importeren</h3><p class="m">Vakk
    save();render()}catch(e){m.querySelector('.hint').textContent='Dit is geen geldig back-upbestand.';return false}},'Importeren');
  m.querySelector('#jf').onchange=async e=>{const f=e.target.files[0];if(f)m.querySelector('#jt').value=await f.text()}}
 
-function newList(fid){modal(`<h3>Nieuwe lijst</h3><label>Naam<input id="m1" placeholder="Bijv. Onregelmatige werkwoorden"></label><label>Kolommen (gescheiden door komma’s)<input id="m2" value="Praesens, Aoristus actief, Aoristus passief, Futurum, Vertaling"></label><p class="hint"></p>`,m=>{
+function newList(fid){modal(`<h3>Nieuwe lijst</h3><label>Naam<input id="m1" placeholder="Bijv. Onregelmatige werkwoorden"></label><label>Kolommen (gescheiden door komma’s)<input id="m2" value="Praesens, Aoristus actief, Aoristus passief, Futurum, Vertaling"></label><label>Schrijfrichtlijn (optioneel)<textarea id="m4" rows="2" placeholder="bijv. slagvolgorde en verhoudingen"></textarea></label><p class="hint"></p>`,m=>{
  const n=m.querySelector('#m1').value.trim(),c=m.querySelector('#m2').value.split(',').map(x=>x.trim()).filter(Boolean);
  if(!n||c.length<2){m.querySelector('.hint').textContent='Geef een naam en minstens 2 kolommen op.';return false}
  if(isBad(n)||c.some(isBad)){m.querySelector('.hint').textContent='De naam of een kolomnaam bevat een niet-toegestaan woord.';return false}
- const l={id:uid(),name:n,cols:c,rows:[],results:[],folder:fid};subj().lists.push(l);save();go('list',{l:l.id})},'Maken')}
+ const l={id:uid(),name:n,cols:c,rows:[],results:[],folder:fid,guide:m.querySelector('#m4').value.trim()||undefined};subj().lists.push(l);save();go('list',{l:l.id})},'Maken')}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
@@ -545,7 +555,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'mkT':{const dt=new Date(Date.now()+7*864e5);modal(`<h3>Toets opslaan</h3><label>Naam<input id='m1' placeholder='bijv. Toets Les 1 t/m 3'></label><label>Datum van de toets<input type='date' id='m2' value='${day(dt)}'></label><p class='m'>De toets bewaart de gekozen blokken, kolommen, methode en strengheid. Je start hem later met één klik op het hoofdscherm.</p><p class='hint'></p>`,m=>{const n=m.querySelector('#m1').value.trim(),d=m.querySelector('#m2').value;if(!n||!d){m.querySelector('.hint').textContent='Geef een naam en een datum op.';return false}(S.toetsen=S.toetsen||[]).push({id:uid(),name:n,date:d,s:V.s,l:V.l,cfg:JSON.parse(JSON.stringify(V.cfg))});save();go('home')},'Opslaan');break}
  case'delT':S.toetsen=(S.toetsen||[]).filter(x=>x.id!==id);save();render();break;
  case'toets':{const t=(S.toetsen||[]).find(x=>x.id===id),s0=t&&S.subjects.find(x=>x.id===t.s),l0=s0&&s0.lists.find(x=>x.id===t.l);if(!l0){note('Deze toets hoort bij een lijst die niet meer bestaat.');break}V.s=t.s;V.l=t.l;V.cfg=JSON.parse(JSON.stringify(t.cfg));V.cfg.blk=V.cfg.blk.filter(i=>blk(l0).some(b=>b.id===i));const cards=buildCards(l0,V.cfg);if(!cards.length){note('Deze toets bevat geen kaartjes (blokken leeg of verwijderd).');break}V.qz={cards,q:cards.slice(),fb:null,err:{},t0:Date.now(),mode:'toets',toets:t.name};saveRun();go('quiz');break}
- case'resume':{const r=getRun(),s0=r&&S.subjects.find(x=>x.id===r.s),l0=s0&&s0.lists.find(x=>x.id===r.l);if(!l0||r.z.cards.some(k=>k.ri>=l0.rows.length)){clearRun();render();note('Deze sessie kan niet meer hervat worden (de lijst is gewijzigd).');break}V.s=r.s;V.l=r.l;V.cfg=r.cfg;const cards=r.z.cards;V.qz={cards,q:r.z.q.map(i=>cards[i]).filter(k=>!k.done),fb:null,err:r.z.err||{},t0:Date.now()-(r.z.d||0)*1000,mode:r.z.mode,toets:r.z.toets};V.qz.q.length?go('quiz'):finish(l0);break}
+ case'resume':{const r=getRun(),s0=r&&S.subjects.find(x=>x.id===r.s),l0=s0&&s0.lists.find(x=>x.id===r.l);if(!l0||r.z.cards.some(k=>k.ri>=l0.rows.length)){clearRun();render();note('Deze sessie kan niet meer hervat worden (de lijst is gewijzigd).');break}V.s=r.s;V.l=r.l;V.cfg=r.cfg;const cards=r.z.cards;V.qz={cards,q:r.z.q.map(i=>cards[i]).filter(k=>!k.done),fb:null,err:r.z.err||{},t0:Date.now()-(r.z.d||0)*1000,mode:r.z.mode,toets:r.z.toets};V.qz.q.length?(V.qz.mode==='schrijven'?(C.user&&C.fb?beginWrite():note('Log in om deze schrijf-overhoring te hervatten.')):go('quiz')):finish(l0);break}
  case'dropRun':clearRun();render();break;
  case'stats':go('stats');break;
  case'login':loginBox();break;
@@ -573,6 +583,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case'gShDel':delShare(id);break;
  case'gLeave':sure('Deze groep verlaten?',()=>leaveGroup());break;
  case'gDel':sure('Deze groep en alles wat erin is gedeeld verwijderen?',()=>groupDelete(C.groups.find(x=>x.id===V.g)));break;
+ case'pair':go('pair');break;
+ case'penOpen':V.pen={};go('pen');break;
+ case'penGo':penConnect();break;
+ case'pUndo':if(V.pen&&V.pen.strokes){V.pen.strokes.pop();redrawPen()}break;
+ case'pClear':if(V.pen){V.pen.strokes=[];redrawPen()}break;
+ case'pSend':penSend();break;
+ case'pGood':penVerdict('good');break;
+ case'pBad':penVerdict('bad');break;
+ case'wStart':startWrite();break;
+ case'wStop':stopDraw();go('subj');break;
+ case'wGood':applyVerdict(true);break;
+ case'wBad':applyVerdict(false);break;
  case'allUp':go('uploads');break;
  case'dl':dlShared(id);break;
  case'upl':{const l0=s.lists.find(x=>x.id===id);openUpload(l0,s);break}
@@ -589,6 +611,7 @@ document.addEventListener('input',e=>{const t=e.target,L=LST();
  if(t.dataset.cell!==undefined){if(t.value.includes('\u2026'))t.value=t.value.replace(/\u2026/g,'...');L.rows[+t.dataset.r][+t.dataset.c]=t.value;save()}
  else if(t.dataset.col!==undefined){L.cols[+t.dataset.c]=t.value;save()}
  else if(t.dataset.uf!==undefined){V.uf=V.uf||{};V.uf[t.dataset.uf]=t.type==='checkbox'?t.checked:t.value;const u=$('#ulist');if(u)u.innerHTML=uCards()}
+ else if(t.dataset.guide!==undefined){L.guide=t.value;save()}
  else if(t.dataset.bn!==undefined){blk(L).find(b=>b.id===t.dataset.id).name=t.value;save()}});
 
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target,ov=t.closest('.ovl');
@@ -696,8 +719,8 @@ async function doUpload(l,m){const h=m.querySelector('.hint'),q=s=>m.querySelect
  if(title.length<2){h.textContent='Geef een titel op (minstens 2 tekens).';return}
  if(!l.rows.length){h.textContent='Deze lijst is leeg.';return}
  if(isBad(title)||isBad(method)){h.textContent='De titel of methode bevat een niet-toegestaan woord.';return}
- if(l.rows.some(r=>r.some(c=>isBad(c)))){h.textContent='De inhoud bevat een niet-toegestaan woord en kan niet worden gedeeld.';return}
- const j=JSON.stringify(l.kind==='folder'?{lists:l.lists}:{rows:l.rows,blocks:l.blocks||[]});if(j.length>900000){h.textContent='Deze lijst is te groot om te delen.';return}
+ if(l.rows.some(r=>r.some(c=>isBad(c)))||isBad(l.guide||'')){h.textContent='De inhoud bevat een niet-toegestaan woord en kan niet worden gedeeld.';return}
+ const j=JSON.stringify(l.kind==='folder'?{lists:l.lists}:{rows:l.rows,blocks:l.blocks||[],guide:l.guide||''});if(j.length>900000){h.textContent='Deze lijst is te groot om te delen.';return}
  const{db,fb}=C,id=(l.shared&&l.shared.id)||fb.doc(fb.collection(db,colOf(l))).id,ref=fb.doc(db,colOf(l),id),meta={uid:C.user.uid,username:C.name,title,subject,method,methodKey:method.toLowerCase(),cols:l.cols,n:l.rows.length,...(l.kind==='folder'?{nl:l.lists.length}:{}),updatedAt:fb.serverTimestamp()};
  h.textContent='Bezig…';
  try{const b=fb.writeBatch(db);if(l.shared&&l.shared.id)b.update(ref,meta);else b.set(ref,{...meta,downloads:0,createdAt:fb.serverTimestamp()});b.set(fb.doc(db,colOf(l),id,'data','main'),{uid:C.user.uid,j});await b.commit();
@@ -727,7 +750,7 @@ const AM2={'name-unknown':'Er is geen account met deze gebruikersnaam.','no-emai
 async function mailOf(v){if(v.includes('@'))return v;const d=await C.fb.getDoc(C.fb.doc(C.db,'usernames',v.toLowerCase()));if(!d.exists())throw{code:'name-unknown'};if(!d.data().email)throw{code:'no-email'};return d.data().email}
 function syncNameDoc(){if(!C.name||C.nameSynced===C.user.uid)return;C.nameSynced=C.user.uid;C.fb.setDoc(C.fb.doc(C.db,'usernames',C.name.toLowerCase()),{uid:C.user.uid,name:C.name,email:C.user.email||null,t:Date.now()},{merge:true}).catch(()=>{})}
 const ADMINS=['filip.loermans@gmail.com','filip.loermans2@gmail.com'],isAdmin=()=>!!(C.user&&C.user.emailVerified&&ADMINS.includes((C.user.email||'').toLowerCase()));
-const NAVMAP={subj:'home',list:'home',setup:'home',quiz:'home',res:'home',histd:'hist',uploads:'allUp',group:'groups'};
+const NAVMAP={pen:'pair',write:'pair',subj:'home',list:'home',setup:'home',quiz:'home',res:'home',histd:'hist',uploads:'allUp',group:'groups'};
 function markNav(){const a=NAVMAP[V.scr]||V.scr;document.querySelectorAll('#nav .ni').forEach(n=>n.classList.toggle('on',n.dataset.a===a))}
 function acctV(){const top=`<div class='bar'><h2>Account &amp; instellingen</h2></div>`;
  if(!C.user)return top+`<div class='card'><p>${C.mode==='offline'?'Je werkt offline: alles blijft lokaal op dit apparaat.':'Je bent niet ingelogd.'} Log in om te synchroniseren, lijsten te delen en groepen te gebruiken.</p><button class='p' data-a='login'>Inloggen</button></div>`;
@@ -761,11 +784,11 @@ function addMethod(s){const cat=catOf(s),m=modal(`<h3>Methode toevoegen aan ${es
   const M=s.methods=s.methods||[];if(!M.some(x=>x.toLowerCase()===name.toLowerCase())){M.push(name);if(nn&&!METH.includes(nn))registerMethod(cat,nn)}save();render()},'Toevoegen');
  if(C.user)loadMethods(cat).then(r=>{const sel=m.querySelector('#mm'),have=new Set(METH.map(x=>x.toLowerCase())),extra=r.filter(x=>x.name&&!have.has(x.name.toLowerCase()));m.querySelector('#mc').textContent=extra.length?'Methodes van andere gebruikers staan onderaan de lijst.':'Nog geen methodes van anderen voor dit vak.';extra.forEach(x=>{const o=document.createElement('option');o.textContent=x.name+' (community)';o.value=x.name;sel.appendChild(o)})}).catch(()=>{m.querySelector('#mc').textContent='Kon methodes van anderen niet laden.'})}
 const colOf=l=>l.kind==='folder'?'sharedFolders':'sharedLists';
-const folderPseudo=(s,f)=>{const ls=s.lists.filter(l=>l.folder===f.id);return{kind:'folder',holder:f,name:f.name,shared:f.shared,cols:[],rows:ls.flatMap(l=>l.rows),lists:ls.map(l=>({name:l.name,cols:l.cols,rows:l.rows,blocks:l.blocks,method:l.method}))}};
-function addShared(s,it,dat){const mk=(name,x)=>({id:uid(),name,cols:x.cols,rows:x.rows,results:[],blocks:x.blocks&&x.blocks.length?x.blocks:undefined,method:x.method||it.method||undefined});
+const folderPseudo=(s,f)=>{const ls=s.lists.filter(l=>l.folder===f.id);return{kind:'folder',holder:f,name:f.name,shared:f.shared,cols:[],rows:ls.flatMap(l=>l.rows),lists:ls.map(l=>({name:l.name,cols:l.cols,rows:l.rows,blocks:l.blocks,method:l.method,guide:l.guide}))}};
+function addShared(s,it,dat){const mk=(name,x)=>({id:uid(),name,cols:x.cols,rows:x.rows,results:[],blocks:x.blocks&&x.blocks.length?x.blocks:undefined,method:x.method||it.method||undefined,guide:x.guide||undefined});
  if(it.method&&!(s.methods||[]).includes(it.method))(s.methods=s.methods||[]).push(it.method);
  if(it.kind==='folder'){const f={id:uid(),name:it.title};(s.folders=s.folders||[]).push(f);dat.lists.forEach(x=>s.lists.push({...mk(x.name,x),folder:f.id}))}
- else s.lists.push(mk(it.title,{cols:it.cols,rows:dat.rows,blocks:dat.blocks}))}
+ else s.lists.push(mk(it.title,{cols:it.cols,rows:dat.rows,blocks:dat.blocks,guide:dat.guide}))}
 async function adminDelete(id,kind){const col=kind==='folder'?'sharedFolders':'sharedLists',{db,fb}=C;try{const b=fb.writeBatch(db);b.delete(fb.doc(db,col,id,'data','main'));b.delete(fb.doc(db,col,id));await b.commit();C.all=C.pop=null;render()}catch(e){note('Verwijderen mislukt.')}}
 function foldersV(){const all=S.subjects.flatMap(s=>(s.folders||[]).map(f=>({s,f})));
  return`<div class='bar'><h2>Mappen</h2></div>`+(all.length?all.map(({s,f})=>{const n=s.lists.filter(l=>l.folder===f.id);return`<div class='card'><div class='bar'><div><b>📁 ${esc(f.name)}</b><small class='m'>${esc(s.icon||'')} ${esc(s.name)} · ${n.length} lijsten · ${n.reduce((a,l)=>a+l.rows.length,0)} items${f.shared?' · gedeeld':''}</small></div><span class='sp'></span><button data-a='openS' data-id='${s.id}'>Openen</button><button class='x' data-a='shF' data-id='${f.id}' data-s='${s.id}'>⬆ ${f.shared?'Bijwerken':'Delen'}</button></div></div>`}).join(''):`<p class='m'>Nog geen mappen. Maak er een in een vak met “+ Map”.</p>`)}
@@ -791,7 +814,7 @@ async function groupAdd(g){const n=$('#gan').value.trim(),h=$('#gh');h.textConte
  try{const d=await C.fb.getDoc(C.fb.doc(C.db,'usernames',n.toLowerCase()));if(!d.exists()){h.textContent='Deze gebruiker bestaat niet.';return}const u=d.data();if(g.members.includes(u.uid)){h.textContent='Deze gebruiker zit al in de groep.';return}
   await C.fb.updateDoc(C.fb.doc(C.db,'groups',g.id),{members:C.fb.arrayUnion(u.uid),['names.'+u.uid]:u.name});C.groups=null;render()}catch(e){h.textContent='Toevoegen mislukt.'}}
 async function sendToGroup(g){const v=$('#gsel').value,h=$('#gh2');if(!v)return;const[t,sid,id]=v.split(':'),s=S.subjects.find(x=>x.id===sid);let it,dat,all;
- if(t==='L'){const l=s.lists.find(x=>x.id===id);it={kind:'list',title:l.name,cols:l.cols,n:l.rows.length,method:l.method||''};dat={rows:l.rows,blocks:l.blocks||[]};all=l.rows}
+ if(t==='L'){const l=s.lists.find(x=>x.id===id);it={kind:'list',title:l.name,cols:l.cols,n:l.rows.length,method:l.method||''};dat={rows:l.rows,blocks:l.blocks||[],guide:l.guide||''};all=l.rows}
  else{const f=s.folders.find(x=>x.id===id),p=folderPseudo(s,f);it={kind:'folder',title:f.name,cols:[],n:p.rows.length,nl:p.lists.length,method:''};dat={lists:p.lists};all=p.rows}
  if(!all.length){h.textContent='Dit is leeg.';return}
  if(isBad(it.title)||all.some(r=>r.some(c=>isBad(c)))){h.textContent='De inhoud bevat een niet-toegestaan woord.';return}
@@ -805,6 +828,75 @@ async function gDownload(id){const it=(C.gsh&&C.gsh.items||[]).find(x=>x.id===id
 async function delShare(id){const{db,fb}=C;try{const b=fb.writeBatch(db);b.delete(fb.doc(db,'groups',V.g,'shares',id,'data','main'));b.delete(fb.doc(db,'groups',V.g,'shares',id));await b.commit();C.gsh=null;render()}catch(e){note('Verwijderen mislukt.')}}
 async function leaveGroup(){const{db,fb,user}=C;try{await fb.updateDoc(fb.doc(db,'groups',V.g),{members:fb.arrayRemove(user.uid),['names.'+user.uid]:fb.deleteField()});C.groups=null;go('groups')}catch(e){note('Verlaten mislukt.')}}
 async function groupDelete(g){const{db,fb}=C;try{const sh=await fb.getDocs(fb.collection(db,'groups',g.id,'shares'));for(const d of sh.docs){const b=fb.writeBatch(db);b.delete(fb.doc(db,'groups',g.id,'shares',d.id,'data','main'));b.delete(d.ref);await b.commit()}await fb.deleteDoc(fb.doc(db,'groups',g.id));C.groups=null;go('groups')}catch(e){note('Verwijderen mislukt.')}}
+/* ---------- schrijven met 2 schermen: drawSessions/{uid} ---------- */
+const dataOk=u=>typeof u==='string'&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(u);
+const cmpHtml=(img,target,guide)=>`<div class='cmp'><div><small class='m'>Jouw schrift</small><div class='bx'>${dataOk(img)?`<img src='${img}' alt='geschreven karakter'>`:''}</div></div><div><small class='m'>Juiste voorbeeld</small><div class='bx ex'>${esc(target)}</div></div></div>${guide?`<div class='guide'><small class='m'>Schrijfrichtlijn</small><div>${esc(guide).replace(/\n/g,'<br>')}</div></div>`:`<small class='m'>Geen schrijfrichtlijn ingesteld bij deze lijst.</small>`}`;
+function stopDraw(){if(C.dsUnsub){C.dsUnsub();C.dsUnsub=null}clearInterval(C.dsBeat);clearInterval(C.penBeat);if(V.pen)V.pen.on=false}
+function pairV(){return`<div class='bar'><h2>✍️ Schrijven met 2 schermen</h2></div><div class='card'><p>Oefen handgeschreven karakters met twee apparaten op hetzelfde account: een <b>hoofdscherm</b> (laptop of pc) en een <b>schrijfpad</b> (telefoon of tablet). Je beoordeelt zelf met het voorbeeld en de richtlijn van de lijst.</p><ol><li><b>Hoofdscherm:</b> open een lijst › <b>Leren</b> › kies kolommen › <b>✍️ Schrijven met 2 schermen</b>. Je krijgt een code van 4 cijfers.</li><li><b>Schrijfpad:</b> kies hieronder, log in met hetzelfde account en voer de code in.</li></ol><div class='bar'><button class='p' data-a='penOpen'>Dit apparaat is het schrijfpad</button><button data-a='home'>Dit is het hoofdscherm: naar mijn lijsten</button></div></div>`}
+/* --- scherm A (hoofdscherm) --- */
+function startWrite(){if(!C.user||!C.fb)return note('Log eerst in: de twee schermen worden via je account gekoppeld. In offline modus kan dit niet.');
+ const L=LST(),cards=buildCards(L,V.cfg);if(!cards.length)return;cards.forEach(k=>{k.a=[k.a[0]]});
+ V.qz={cards,q:cards.slice(),fb:null,err:{},t0:Date.now(),mode:'schrijven'};saveRun();beginWrite()}
+function beginWrite(){V.dw={code:String(Math.floor(1000+Math.random()*9000)),seq:0,phase:'word',pen:0,id:uid(),ref:C.fb.doc(C.db,'drawSessions',C.user.uid)};go('write');listenHost();pushWord()}
+function hostHtml(){const d=V.dw,z=V.qz,k=z.q[0],L=LST();if(!k)return'';const con=d.pen&&Date.now()-d.pen<20000,i=k.a[0],done=z.cards.filter(c=>c.done).length;
+ const head=`<div class='card'><div class='bar'><div><b>${con?'🟢 Verbonden met Schrijfpad':'🟠 Wachten op 2e scherm…'}</b><small class='m'>${con?'Schrijf op je tweede scherm.':'Open op je telefoon of tablet: menu › Schrijven met 2 schermen › Dit apparaat is het schrijfpad, en voer de code in.'}</small></div><span class='sp'></span><div class='code' title='Koppelcode'>${d.code}</div></div><div class='prog'><i style='width:${done/z.cards.length*100}%'></i></div><small class='m'>${done}/${z.cards.length} afgerond</small></div>`;
+ if(d.phase==='review')return head+`<div class='card'><h3>Beoordeel zelf: Goed of Fout?</h3>${cmpHtml(d.drawing,L.rows[k.ri][i],L.guide)}<div class='bar' style='margin-top:12px'><button class='p big' data-a='wGood'>✅ Goed</button><button class='big' data-a='wBad'>❌ Fout / Nog een keer</button></div></div>`;
+ return head+`<div class='card qc'><small class='m'>${esc(L.cols[k.q])} → schrijf: ${esc(L.cols[i])}</small><div class='qt'>${esc(L.rows[k.ri][k.q])}</div><small class='m'>Wachten tot je het karakter instuurt…</small></div>`}
+function writeV(){if(!V.dw||!V.qz)return pairV();return`<div class='bar'><button data-a='wStop'>← Stoppen</button><h2>✍️ Schrijf-overhoring</h2></div><div id='hs'>${hostHtml()}</div>`}
+function hostPaint(){const e=$('#hs');if(e&&V.scr==='write')e.innerHTML=hostHtml()}
+function hostErr(e){if(V.dw&&V.dw.err)return;if(V.dw)V.dw.err=1;note('Synchronisatie met het tweede scherm mislukt'+(e&&e.code==='permission-denied'?': controleer de Firestore-regels voor drawSessions.':'.'))}
+async function pushWord(){const z=V.qz,k=z.q[0],L=LST(),d=V.dw,i=k.a[0];d.seq++;d.phase='word';d.drawing=null;
+ const data={hostId:d.id,code:d.code,seq:d.seq,phase:'word',prompt:L.rows[k.ri][k.q],promptCol:L.cols[k.q],target:L.rows[k.ri][i],targetCol:L.cols[i],guide:L.guide||'',idx:z.cards.filter(c=>c.done).length,total:z.cards.length,list:L.name,drawing:null,verdict:null,hostBeat:Date.now(),t:Date.now()};
+ hostPaint();try{await C.fb.setDoc(d.ref,data,{merge:true})}catch(e){hostErr(e)}}
+function listenHost(){stopDraw();const d=V.dw;
+ C.dsUnsub=C.fb.onSnapshot(d.ref,sn=>{const x=sn.data();if(!x||V.dw!==d)return;
+  if(x.hostId&&x.hostId!==d.id){stopDraw();note('Deze schrijfsessie is overgenomen door een ander scherm.');go('home');return}
+  if(x.penBeat)d.pen=x.penBeat;
+  if(d.phase==='word'&&x.drawing&&x.seq===d.seq){d.phase='review';d.drawing=x.drawing;C.fb.updateDoc(d.ref,{phase:'review'}).catch(()=>{})}
+  else if(d.phase==='review'&&x.verdict&&x.seq===d.seq){applyVerdict(x.verdict==='good');return}
+  if(V.scr==='write')hostPaint()},hostErr);
+ C.dsBeat=setInterval(()=>{C.fb.updateDoc(d.ref,{hostBeat:Date.now()}).catch(()=>{});hostPaint()},8000)}
+function applyVerdict(ok){const z=V.qz,d=V.dw,k=z&&z.q[0];if(!k||!d||d.phase!=='review')return;
+ const i=k.a[0];if(!k.first)k.first={[i]:{ok,given:'✍ handgeschreven'}};k.tries++;k.done=ok;z.q.shift();
+ if(!ok)z.q.splice(Math.min(z.q.length,3+Math.floor(Math.random()*3)),0,k);
+ saveRun();if(!z.q.length)return endWrite();pushWord()}
+async function endWrite(){const d=V.dw,L=LST();try{await C.fb.setDoc(d.ref,{phase:'done',seq:d.seq+1,drawing:null,verdict:null},{merge:true})}catch(e){}stopDraw();finish(L)}
+/* --- scherm B (schrijfpad) --- */
+const penBody=()=>`<div class='card'><div class='bar'><div><b id='pprompt'>…</b><small class='m' id='ptarget'></small></div><span class='sp'></span><small class='m' id='pprog'></small></div></div><div id='pdraw'><canvas id='cv'></canvas><div class='bar' style='margin-top:8px'><button data-a='pUndo'>↶ Ongedaan (1 streep)</button><button data-a='pClear'>🧹 Wissen</button><button class='p' data-a='pSend'>Versturen ➜</button></div><small class='m' id='pmsg'></small></div><div id='prev' style='display:none'></div>`;
+function penHtml(){const P=V.pen||(V.pen={});
+ if(!C.user)return`<div class='card'><p>Log in met hetzelfde account als je hoofdscherm.</p><button class='p' data-a='login'>Inloggen</button></div>`;
+ if(!P.on)return`<div class='card'><p>Voer de 4-cijferige code in die op je hoofdscherm staat.</p><div class='bar'><input id='pcode' inputmode='numeric' maxlength='4' placeholder='0000' style='max-width:150px;font-size:22px;letter-spacing:4px'><button class='p' data-a='penGo'>Verbinden</button></div><p class='hint'>${esc(P.err||'')}</p></div>`;
+ return penBody()}
+function penV(){if(V.pen&&V.pen.on)setTimeout(()=>{initCanvas();if(V.pen.last)penSync(V.pen.last)},0);return`<div class='bar'><button data-a='pair'>← Terug</button><h2>✍️ Schrijfpad</h2></div><div id='ps'>${penHtml()}</div>`}
+async function penConnect(){const P=V.pen,code=(($('#pcode')||{}).value||'').trim(),paint=()=>{$('#ps').innerHTML=penHtml()};
+ try{const ref=C.fb.doc(C.db,'drawSessions',C.user.uid),d=await C.fb.getDoc(ref);
+  if(!d.exists()||d.data().phase==='done'){P.err='Er is geen actieve schrijfsessie. Start er een op je hoofdscherm.';return paint()}
+  if(String(d.data().code)!==code){P.err='Verkeerde code.';return paint()}
+  stopDraw();P.on=true;P.err='';P.ref=ref;P.seq=-1;$('#ps').innerHTML=penBody();initCanvas();
+  C.dsUnsub=C.fb.onSnapshot(ref,sn=>{const x=sn.data();if(x){P.last=x;penSync(x)}});
+  const beat=()=>C.fb.updateDoc(ref,{penBeat:Date.now()}).catch(()=>{});beat();C.penBeat=setInterval(beat,6000)}
+ catch(e){P.err=e&&e.code==='permission-denied'?'Geen toegang: controleer de Firestore-regels voor drawSessions.':'Verbinden mislukt.';paint()}}
+function penSync(x){const P=V.pen,g=id=>document.getElementById(id);if(!P||!P.on||!g('pprompt'))return;
+ g('pprompt').textContent=x.prompt||'';g('ptarget').textContent=x.promptCol?x.promptCol+' → schrijf: '+x.targetCol:'';g('pprog').textContent=x.total?x.idx+'/'+x.total:'';
+ const dr=g('pdraw'),pv=g('prev');
+ if(x.phase==='word'){dr.style.display='';pv.style.display='none';if(x.seq!==P.seq){P.seq=x.seq;P.strokes=[];g('pmsg').textContent=''}fitPen()}
+ else if(x.phase==='review'){dr.style.display='none';pv.style.display='';pv.innerHTML=`<div class='card'><h3>Beoordeel zelf: Goed of Fout?</h3>${cmpHtml(x.drawing,x.target,x.guide)}<div class='bar' style='margin-top:12px'><button class='p big' data-a='pGood'>✅ Goed</button><button class='big' data-a='pBad'>❌ Fout / Nog een keer</button></div></div>`}
+ else{dr.style.display='none';pv.style.display='';pv.innerHTML=`<div class='card'><h3>Klaar! 🎉</h3><p>De sessie is afgerond op je hoofdscherm.</p></div>`}}
+function fitPen(){const P=V.pen,cv=P&&P.cv;if(!cv)return;const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;if(!r.width)return;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);redrawPen()}
+function redrawPen(){const P=V.pen,cv=P&&P.cv;if(!cv)return;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.strokeStyle='#111';c.lineCap=c.lineJoin='round';c.lineWidth=Math.max(4,cv.width*.014);
+ (P.strokes||[]).forEach(st=>{c.beginPath();st.forEach((p,i)=>i?c.lineTo(p.x*cv.width,p.y*cv.width):c.moveTo(p.x*cv.width,p.y*cv.width));if(st.length===1)c.lineTo(st[0].x*cv.width+.1,st[0].y*cv.width);c.stroke()})}
+function initCanvas(){const P=V.pen,cv=$('#cv');if(!cv)return;P.cv=cv;P.strokes=P.strokes||[];P.cur=null;
+ const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.width}};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);P.cur=[pt(e)];P.strokes.push(P.cur);redrawPen()});
+ cv.addEventListener('pointermove',e=>{if(!P.cur)return;e.preventDefault();P.cur.push(pt(e));redrawPen()});
+ const up=()=>{P.cur=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ onresize=fitPen;fitPen()}
+function strokesToPng(st){const pts=st.flat(),xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),side=Math.max(x1-x0,y1-y0,.12),N=280,pad=22,k=(N-2*pad)/side,ox=(N-(x1-x0)*k)/2-x0*k,oy=(N-(y1-y0)*k)/2-y0*k;
+ const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);g.strokeStyle='#111';g.lineCap=g.lineJoin='round';g.lineWidth=12;
+ st.forEach(s=>{g.beginPath();s.forEach((p,i)=>i?g.lineTo(p.x*k+ox,p.y*k+oy):g.moveTo(p.x*k+ox,p.y*k+oy));if(s.length===1)g.lineTo(s[0].x*k+ox+.1,s[0].y*k+oy);g.stroke()});return c.toDataURL('image/png')}
+async function penSend(){const P=V.pen,m=$('#pmsg');if(!P.strokes.length){m.textContent='Schrijf eerst het karakter.';return}m.textContent='Versturen…';
+ try{await C.fb.updateDoc(P.ref,{drawing:strokesToPng(P.strokes),drewAt:Date.now()});m.textContent='Verstuurd. Wachten op het hoofdscherm…'}catch(e){m.textContent='Versturen mislukt. Controleer je verbinding.'}}
+async function penVerdict(v){try{await C.fb.updateDoc(V.pen.ref,{verdict:v});const pv=$('#prev');if(pv)pv.innerHTML=`<div class='card'><p>Doorgegeven… het volgende woord komt zo.</p></div>`}catch(e){note('Doorgeven mislukt.')}}
 addEventListener('online',()=>cloudFlush());
 if(S.theme)document.documentElement.dataset.theme=S.theme;
 if(innerWidth>=900)document.body.classList.add('nav-open');
