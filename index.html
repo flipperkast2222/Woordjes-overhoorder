@@ -1233,7 +1233,8 @@ if(innerWidth>=900)document.body.classList.add('nav-open');
 render();
 initCloud();
 </script>
- <script>
+
+<script>
 /* ---------- Spotify (PKCE), skip-menu en synthesizer ---------- */
 const SPOTIFY_CLIENT_ID = '3d7c1a91448448619d541ea9430152f7'; // Vul hier je Spotify Client ID in
 const SP_SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing playlist-read-private playlist-read-collaborative';
@@ -1255,33 +1256,41 @@ body.nav-open .synth-dock{left:264px}
 .synth-meta{min-width:0}
 .synth-meta b,.synth-meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .synth-meta b{font-size:14px}
-.synth-bars{display:flex;align-items:center;gap:3px;height:44px;width:100%;padding:4px 8px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
-.synth-bars i{display:block;flex:1;height:18%;background:linear-gradient(180deg,#1db954,var(--pri));border-radius:3px;transition:height .14s ease}
-.synth-bars.play i{animation:synWave .85s ease-in-out infinite alternate}
-@keyframes synWave{0%{height:16%}50%{height:94%}100%{height:28%}}
+.synth-prog{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-variant-numeric:tabular-nums}
+.synth-prog progress{flex:1;min-width:0;height:8px;accent-color:#1db954}
 .synth-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 body.has-synth{padding-bottom:84px}
-@media(max-width:720px){.synth-in{grid-template-columns:1fr auto}.synth-bars{grid-column:1/-1;order:3;height:34px}body.has-synth{padding-bottom:130px}}
+@media(max-width:720px){.synth-in{grid-template-columns:1fr auto}.synth-prog{grid-column:1/-1;order:3}body.has-synth{padding-bottom:130px}}
 </style>`);
 
 document.getElementById('st').insertAdjacentHTML('beforebegin', `<button class="sp-pill" id="spBtn" data-a="spMenu" title="Spotify &amp; afspeelmenu"><span class="sp-dot"></span><span id="spLabel">Spotify</span></button>`);
 document.querySelector('#nav hr').insertAdjacentHTML('beforebegin', `<button class="ni" data-a="spMenu"><span class="i">🎵</span>Spotify &amp; skip-menu</button>`);
 document.querySelector('.w').insertAdjacentHTML('beforeend', `<div id="synthDock" class="synth-dock" style="display:none" aria-label="Synthesizer muziekbalk"><div class="synth-in">
 <div class="synth-meta"><b id="synTitle"></b><small id="synArtist" class="m"></small></div>
-<div class="synth-bars" id="synBars" aria-hidden="true">${Array.from({length:36}, (_,i)=>`<i style="animation-delay:${(i*7)%11*.06}s;animation-duration:${(.55+(i*13)%8*.08).toFixed(2)}s"></i>`).join('')}</div>
+<div class="synth-prog"><span id="synPos"></span><progress id="synBar" max="1" value="0" aria-label="Voortgang van het nummer"></progress><span id="synDur"></span></div>
 <div class="synth-ctl"><button id="synPrev" title="Vorig nummer">⏮</button><button id="synPlay" class="p" title="Afspelen of pauzeren">▶</button><button id="synNext" title="Volgend nummer (skip)">⏭</button><button data-a="spMenu" title="Spotify menu">🎵</button></div></div></div>`);
 
 function syncSynthDock(){
   const show = V.scr === 'quiz', t = SP.curTrack, el = id => document.getElementById(id);
   el('synthDock').style.display = show ? '' : 'none';
   document.body.classList.toggle('has-synth', show);
-  el('synBars').classList.toggle('play', SP.playing);
+  spTick();
   el('synPlay').textContent = SP.playing ? '⏸' : '▶';
   el('synTitle').textContent = t ? t.name : SP.token ? 'Geen actief nummer' : 'Spotify niet gekoppeld';
   el('synArtist').textContent = t ? t.artists : SP.status || 'Klik op 🎵 om Spotify te koppelen of te skippen';
   el('spBtn').classList.toggle('on', !!SP.token);
   el('spLabel').textContent = SP.token ? (t ? t.name.slice(0,28) : 'Spotify aan') : 'Spotify';
 }
+
+const spTime = ms => Math.floor(ms/60000) + ':' + String(Math.floor(ms/1000)%60).padStart(2,'0');
+/* tussen twee verversingen (elke 5 s) telt de balk zelf door */
+function spTick(){
+  const d = SP.curTrack?.dur || 0, p = Math.min(d, (SP.pos || 0) + (SP.playing ? Date.now() - SP.at : 0));
+  document.getElementById('synBar').value = d ? p/d : 0;
+  document.getElementById('synPos').textContent = spTime(p);
+  document.getElementById('synDur').textContent = spTime(d);
+}
+setInterval(spTick, 1000);
 
 function spForget(status=''){
   Object.assign(SP, {token:'', exp:0, curTrack:null, playing:false, playlists:[], tracks:[], pid:'', status});
@@ -1332,7 +1341,9 @@ async function spRefreshPlayback(){
   if(!d) return;
   const old = JSON.stringify([SP.playing, SP.curTrack, SP.status]);
   SP.playing = !!d.is_playing;
-  SP.curTrack = d.item ? {id: d.item.id, name: d.item.name, artists: (d.item.artists || []).map(a=>a.name).join(', ')} : null;
+  SP.pos = d.progress_ms || 0;
+  SP.at = Date.now();
+  SP.curTrack = d.item ? {id: d.item.id, name: d.item.name, dur: d.item.duration_ms, artists: (d.item.artists || []).map(a=>a.name).join(', ')} : null;
   SP.status = d.device ? 'Apparaat: ' + d.device.name : '';
   if(V.scr === 'spotify' && old !== JSON.stringify([SP.playing, SP.curTrack, SP.status])) render();
   else syncSynthDock();
