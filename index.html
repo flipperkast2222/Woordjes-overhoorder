@@ -321,21 +321,119 @@ function assistant(ls,o,n,ragged){const L=LST(),body=o.hd?ls.rows.slice(1):ls.ro
   importRows(body.map(r=>sl.map((v,j)=>{if(v==='-')return'-';if(v==='')return'';let t=r[+v];if(mg&&j===last&&+v<n-1)t=r.slice(+v).filter(Boolean).join(' ');return t&&String(t).trim()?t:fill})),false,ls.marks)},'Importeren')}
 /* StudyGo en andere websites: een gekopieerde tabel wordt rij voor rij met tabs ingevuld */
 function wirePaste(){const t=$('#pt');if(t)t.addEventListener('paste',e=>{const h=e.clipboardData&&e.clipboardData.getData('text/html');if(h&&/<table/i.test(h)){e.preventDefault();const d=new DOMParser().parseFromString(h,'text/html');t.value=[...d.querySelectorAll('tr')].map(tr=>[...tr.children].map(c=>c.textContent.replace(/\s+/g,' ').trim()).join('\t')).join('\n')}})}
-/* statistieken */
-function logStats(L){const st=S.stat=S.stat||{days:{},words:{}},d=st.days[day()]=st.days[day()]||{c:0,w:0,n:0,g:0,sec:0};
- d.c+=V.res.c;d.w+=V.res.w;d.n++;d.g+=V.res.grade||0;d.sec+=Math.round((Date.now()-V.qz.t0)/1000);
+/* ===== Statistieken: vervangt de oude logStats() en statsV() ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.sfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sfil select,.sfil button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.sfil select{max-width:100%}.sfil option{color:#000;background:#fff}
+.sfil button[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 -3px var(--pri);font-weight:700}
+.sleg{display:flex;gap:16px;font-size:13px;margin:0 0 10px}
+.splot{display:grid;grid-template-columns:38px minmax(0,1fr);padding-top:8px}
+.sy,.sarea{position:relative;height:180px}
+.sy span{position:absolute;right:6px;transform:translateY(50%);font-size:11px;color:var(--mut)}
+.sscroll{overflow-x:auto;padding:8px 0 0;margin-top:-8px}
+.sline{position:absolute;left:0;right:0;border-top:1px solid var(--line);opacity:.6}
+.scols,.slab{display:flex}.scols{position:absolute;inset:0}
+.scols button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.scols i{display:block;width:65%;max-width:34px;transform-origin:bottom;animation:sgrow .5s ease-out}
+.scols button:hover,.scols button:focus-visible{background:rgba(128,128,128,.15)}
+.slab span{flex:1;text-align:center;font-size:10px;color:var(--mut);white-space:nowrap;padding-top:4px}
+.sarea svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:swipe .8s ease-out}
+.sdot{position:absolute;width:28px;height:28px;margin:0 0 -14px -14px;padding:0;border:0;background:none;cursor:pointer}
+.sdot::after{content:'';display:block;width:11px;height:11px;margin:auto;border-radius:50%;background:var(--pri);transition:transform .15s}
+.sdot:hover::after,.sdot:focus-visible::after{transform:scale(1.7)}
+#stip{position:fixed;z-index:99;display:none;max-width:240px;padding:8px 10px;border-radius:8px;background:#1f2430;color:#fff;font-size:13px;line-height:1.5;white-space:pre-line;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+@keyframes sgrow{from{transform:scaleY(0)}}@keyframes swipe{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px -10px -10px 0)}}
+@media(prefers-reduced-motion:reduce){.scols i,.sarea svg{animation:none}}
+</style>`);
+
+const SF={q:'',v:'14'};let STIPS=[];
+
+function logStats(L){const st=S.stat=S.stat||{days:{},words:{}},d=st.days[day()]=st.days[day()]||{c:0,w:0,n:0,g:0,sec:0},sec=Math.round((Date.now()-V.qz.t0)/1000);
+ d.c+=V.res.c;d.w+=V.res.w;d.n++;d.g+=V.res.grade||0;d.sec+=sec;
+ // shortcut: max. 2000 losse pogingen (localStorage); oudere tellen nog mee in de dagtotalen
+ st.log=[...(st.log||[]),{t:Date.now(),id:L.id,ln:L.name,c:V.res.c,w:V.res.w,g:V.res.grade||0,sec,nm:V.res.norm}].slice(-2000);
  V.res.cards.forEach(k=>{const t=L.rows[k.ri][0]||'',key=L.id+'|'+t.slice(0,40),w=st.words[key]=st.words[key]||{t,ln:L.name,ok:0,ko:0,run:0},good=k.first&&Object.values(k.first).every(f=>f.ok);if(good){w.ok++;w.run++}else{w.ko++;w.run=0}w.last=day()})}
-function statsV(){const st=S.stat||{days:{},words:{}},W=Object.values(st.words),D=Object.values(st.days);
- if(!D.length)return`<div class='bar'><h2>Statistieken</h2></div><p class='m'>Nog geen gegevens: rond een overhoring af om je voortgang te zien.</p>`;
- const sum=k=>D.reduce((a,d)=>a+(d[k]||0),0),learned=W.filter(w=>w.run>=2).length,busy=W.filter(w=>w.run<2&&w.ok+w.ko>0).length,avg=sum('n')?sum('g')/sum('n'):null,pct=sum('c')+sum('w')?Math.round(100*sum('c')/(sum('c')+sum('w'))):0;
- const days=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return{l:d.getDate(),...(st.days[day(d)]||{c:0,w:0,n:0,g:0})}}),mx=Math.max(10,...days.map(d=>d.c+d.w));
- const bars=days.map((d,i)=>{const x=i*38+8,hc=d.c/mx*110,hw=d.w/mx*110;return`<rect x='${x}' y='${120-hc-hw}' width='26' height='${hw}' fill='var(--bad)' rx='3'/><rect x='${x}' y='${120-hc}' width='26' height='${hc}' fill='var(--ok)' rx='3'/><text x='${x+13}' y='136' font-size='10' text-anchor='middle' fill='var(--mut)'>${d.l}</text>`}).join('');
- const pts=days.map((d,i)=>d.n?[i*38+21,10+(10-d.g/d.n)/9*100,d.g/d.n]:null).filter(Boolean),hard=W.filter(w=>w.ko).sort((a,b)=>b.ko-a.ko).slice(0,8);
- return`<div class='bar'><h2>Statistieken</h2></div>
-<div class='kpis'><div class='kpi'><b>${learned}</b>woorden geleerd<small class='m'>2× foutloos op rij</small></div><div class='kpi'><b>${busy}</b>woorden in oefening</div><div class='kpi'><b>${fmt(avg)}</b>gemiddeld cijfer<small class='m'>volgens de normering per sessie</small></div><div class='kpi'><b>${pct}%</b>antwoorden goed</div><div class='kpi'><b>${sum('n')}</b>overhoringen<small class='m'>${Math.round(sum('sec')/60)} min geoefend</small></div><div class='kpi'><b>🔥 ${streakNow()}</b>dagen op rij<small class='m'>record ${(S.streak||{}).best||0}</small></div></div>
-<div class='card'><h3>Antwoorden per dag (laatste 14 dagen)</h3><svg viewBox='0 0 540 142' class='chart' role='img' aria-label='Goede en foute antwoorden per dag'>${bars}</svg><small class='m'><span class='ok-t'>■</span> goed  <span class='bad-t'>■</span> fout</small></div>
-<div class='card'><h3>Gemiddeld cijfer per dag</h3><svg viewBox='0 0 540 125' class='chart' role='img' aria-label='Gemiddeld cijfer per dag'><line x1='0' x2='540' y1='60' y2='60' stroke='var(--line)' stroke-dasharray='4'/><polyline points='${pts.map(p=>p[0]+','+p[1]).join(' ')}' fill='none' stroke='var(--pri)' stroke-width='2'/>${pts.map(p=>`<circle cx='${p[0]}' cy='${p[1]}' r='4' fill='var(--pri)'><title>${fmt(p[2])}</title></circle>`).join('')}</svg><small class='m'>Stippellijn = 5,5 (voldoende)</small></div>
+
+const sSum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);
+const sPct=x=>x.c+x.w?Math.round(100*x.c/(x.c+x.w)):null;
+const sStep=max=>{const r=Math.max(max,4)/4,p=10**Math.floor(Math.log10(r));return Math.max(1,[1,2,5,10].find(m=>m*p>=r)*p)};
+const sDate=(t,o={day:'numeric',month:'short'})=>new Date(t).toLocaleString('nl-NL',o);
+
+// Losse pogingen, plus (bij alle toetsen) de oude dagtotalen van vóór deze update
+function sEntries(st,q){const log=st.log||[];
+ if(q)return log.filter(e=>String(e.id)===q).map(e=>({...e,n:1}));
+ const out=log.map(e=>({...e,n:1}));
+ // shortcut: kijkt maximaal 1500 dagen terug
+ for(let i=0;i<1500;i++){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const k=day(d),tot=st.days[k];if(!tot)continue;
+  const same=log.filter(e=>day(new Date(e.t))===k),n=tot.n-same.length;
+  if(n>0)out.push({t:+d,old:true,ln:'Eerdere resultaten',n,c:tot.c-sSum(same,'c'),w:tot.w-sSum(same,'w'),g:tot.g-sSum(same,'g'),sec:tot.sec-sSum(same,'sec')})}
+ return out.sort((a,b)=>a.t-b.t)}
+
+function sGroups(E,v){
+ if(v==='poging')return E.filter(e=>!e.old).map(e=>({t:e.t,items:[e]}));
+ const m=new Map();
+ if(v==='14')for(let i=13;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);m.set(day(d),{t:+d,items:[]})}
+ E.forEach(e=>{const k=day(new Date(e.t));if(!m.has(k)){if(v==='14')return;m.set(k,{t:e.t,items:[]})}m.get(k).items.push(e)});
+ return[...m.values()]}
+
+function sCharts(G){
+ const R=G.map(g=>({t:g.t,c:sSum(g.items,'c'),w:sSum(g.items,'w'),n:sSum(g.items,'n'),names:[...new Set(g.items.map(e=>e.ln))].join(', ')||'Niet geoefend',nm:[...new Set(g.items.map(e=>e.nm).filter(Boolean))].map(x=>'\nNormering: '+x).join('')}));
+ const step=sStep(Math.max(...R.map(r=>r.c+r.w))),mx=step*4,width=`style='min-width:${R.length*30}px'`,every=R.length>10?2:1;
+ const axis=(max,unit)=>`<div class='sy'>${[0,1,2,3,4].map(i=>`<span style='bottom:${i*25}%'>${max*i/4}${unit}</span>`).join('')}</div>`;
+ const grid=[0,1,2,3,4].map(i=>`<div class='sline' style='bottom:${i*25}%'></div>`).join('');
+ const labels=`<div class='slab'>${R.map((r,i)=>`<span>${(R.length-1-i)%every?'':SF.v==='poging'?sDate(r.t,{day:'numeric',month:'numeric'}):new Date(r.t).getDate()}</span>`).join('')}</div>`;
+ const tip=s=>STIPS.push(s)-1;
+ const plot=(max,unit,body)=>`<div class='splot'>${axis(max,unit)}<div class='sscroll'><div ${width}><div class='sarea'>${grid}${body}</div>${labels}</div></div></div>`;
+ const bars=R.map(r=>{const s=`${sDate(r.t)}\n${r.names}\nGoed: ${r.c}\nFout: ${r.w}\nTotaal: ${r.c+r.w} vragen${r.nm}`;
+  return`<button type='button' data-tip='${tip(s)}' aria-label='${sDate(r.t)}: ${r.c} goed, ${r.w} fout'><i style='height:${r.w/mx*100}%;background:var(--bad)'></i><i style='height:${r.c/mx*100}%;background:var(--ok)'></i></button>`}).join('');
+ const P=R.map((r,i)=>({r,i,p:sPct(r)})).filter(x=>x.p!==null);
+ const dots=P.map(({r,i,p})=>{const s=`Score: ${p}%\n${sDate(r.t,SF.v==='poging'?{dateStyle:'medium',timeStyle:'short'}:{dateStyle:'medium'})}\n${r.names}${r.n>1?`\n${r.n} pogingen samen`:''}${r.nm}`;
+  return`<button type='button' class='sdot' style='left:${(i+.5)/R.length*100}%;bottom:${p}%' data-tip='${tip(s)}' aria-label='${sDate(r.t)}: ${p} procent'></button>`}).join('');
+ return`<div class='card'><h3>Goede en foute antwoorden</h3><div class='sleg'><span><span class='ok-t'>■</span> goed</span><span><span class='bad-t'>■</span> fout</span></div>${plot(mx,'',`<div class='scols'>${bars}</div>`)}</div>
+<div class='card'><h3>Score in procenten</h3>${plot(100,'%',`<svg viewBox='0 0 ${R.length} 100' preserveAspectRatio='none' aria-hidden='true'><polyline points='${P.map(x=>(x.i+.5)+','+(100-x.p)).join(' ')}' fill='none' stroke='var(--pri)' stroke-width='2' vector-effect='non-scaling-stroke'/></svg>${dots}`)}</div>`}
+
+function statsBody(){const st=S.stat||{days:{},words:{}},head=`<div class='bar'><h2>Statistieken</h2></div>`;
+ if(!Object.keys(st.days).length)return head+`<p class='m'>Nog geen gegevens: rond een overhoring af om je voortgang te zien.</p>`;
+ STIPS=[];
+ const names=new Map();
+ Object.entries(st.words).forEach(([k,w])=>names.set(k.split('|')[0],w.ln));
+ (st.log||[]).forEach(e=>names.set(String(e.id),e.ln));
+ if(!names.has(SF.q))SF.q='';
+ const all=sEntries(st,SF.q),G=sGroups(all,SF.v),E=G.flatMap(g=>g.items),has=E.length>0;
+ const W=Object.entries(st.words).filter(([k])=>!SF.q||k.startsWith(SF.q+'|')).map(x=>x[1]);
+ const tot={c:sSum(E,'c'),w:sSum(E,'w')},best=E.filter(e=>!e.old).map(sPct).filter(p=>p!==null),n=sSum(E,'n');
+ const hard=W.filter(w=>w.ko).sort((a,b)=>b.ko-a.ko).slice(0,8),pc=p=>p===null?'–':p+'%';
+ const views=[['14','Laatste 2 weken'],['dag','Per dag'],['poging','Per poging']];
+ return head+`<div class='sfil'><select data-sq aria-label='Toets'><option value=''>Alle toetsen</option>${[...names].map(([id,nm])=>`<option value="${esc(id)}" ${id===SF.q?'selected':''}>${esc(nm)}</option>`).join('')}</select>${views.map(([v,l])=>`<button type='button' data-sv='${v}' aria-pressed='${SF.v===v}'>${l}</button>`).join('')}</div>
+<div class='kpis'><div class='kpi'><b>${tot.c+tot.w}</b>vragen gemaakt</div><div class='kpi'><b>${pc(sPct(tot))}</b>gemiddelde score</div><div class='kpi'><b>${pc(best.length?Math.max(...best):null)}</b>hoogste score</div><div class='kpi'><b>🔥 ${streakNow()}</b>dagen op rij<small class='m'>alle toetsen, record ${(S.streak||{}).best||0}</small></div></div>
+<p class='m'>${SF.v==='14'?'Laatste 2 weken':'Hele periode'}: ${n} overhoringen, ${Math.round(sSum(E,'sec')/60)} min geoefend, gemiddeld cijfer ${n?fmt(sSum(E,'g')/n):'–'}. Normering: ${[...new Set(E.map(e=>e.nm||'Lineair'))].join('; ')||'–'}. In totaal ${W.filter(w=>w.run>=2).length} woorden geleerd (2× foutloos op rij) en ${W.filter(w=>w.run<2&&w.ok+w.ko>0).length} in oefening.</p>
+${has?sCharts(G):`<div class='card'><p>Geen resultaten voor deze filters.${SF.q||SF.v==='poging'?' Oudere resultaten zijn niet per toets of poging opgeslagen.':''}</p><div class='sfil'><button type='button' data-reset>Filters resetten</button></div></div>`}
+${SF.v==='poging'&&!SF.q&&all.some(e=>e.old)?`<p class='m'>Oudere resultaten zonder losse pogingen zie je bij "Per dag".</p>`:''}
 ${hard.length?`<div class='card'><h3>Moeilijkste woorden</h3>${hard.map(w=>`<div class='ec'><b>${esc(w.t)}</b><span class='m'>${esc(w.ln)}</span><span class='bad-t'>${w.ko}× fout</span><span class='ok-t'>${w.ok}× goed</span></div>`).join('')}</div>`:''}`}
+
+const sEnd=()=>document.querySelectorAll('.sscroll').forEach(e=>e.scrollLeft=e.scrollWidth);
+function statsV(){setTimeout(sEnd);return`<div id='stats'>${statsBody()}</div>`}
+
+function sDraw(focus){sHide();document.getElementById('stats').innerHTML=statsBody();sEnd();document.querySelector(focus)?.focus()}
+function sHide(){const t=document.getElementById('stip');if(t)t.style.display='none'}
+function sShow(el){let t=document.getElementById('stip');
+ if(!t){t=document.createElement('div');t.id='stip';t.setAttribute('role','tooltip');document.body.append(t)}
+ t.textContent=STIPS[el.dataset.tip];t.style.display='block';
+ const r=(el.firstElementChild||el).getBoundingClientRect(),h=t.offsetHeight,top=r.top-h-8;
+ t.style.left=Math.max(8,Math.min(innerWidth-t.offsetWidth-8,r.left+r.width/2-t.offsetWidth/2))+'px';
+ t.style.top=(top<8?Math.min(innerHeight-h-8,r.bottom+8):top)+'px'}
+
+['pointerover','focusin','click'].forEach(type=>document.addEventListener(type,e=>{const el=e.target.closest?.('[data-tip]');if(el)sShow(el);else if(type==='click')sHide()}));
+document.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest?.('[data-tip]'))sHide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sHide()});
+document.addEventListener('scroll',sHide,true);
+document.addEventListener('change',e=>{if(e.target.matches?.('[data-sq]')){SF.q=e.target.value;sDraw('[data-sq]')}});
+document.addEventListener('click',e=>{const v=e.target.closest?.('[data-sv]');
+ if(v){SF.v=v.dataset.sv;sDraw(`[data-sv='${SF.v}']`)}
+ else if(e.target.closest?.('[data-reset]')){SF.q='';SF.v='dag';sDraw('[data-sq]')}});
+// zelfcontrole van de asschaal
+console.assert(sStep(0)===1&&sStep(10)===5&&sStep(37)===10,'sStep klopt niet');
 /* ---------- transliteratie, nakijken, strengheid ---------- */
 const TR={'α':'a','β':'b','γ':'g','δ':'d','ε':'e','ζ':'dz','η':'é','θ':'th','ι':'i','κ':'k','λ':'l','μ':'m','ν':'n','ξ':'ks','ο':'o','π':'p','ρ':'r','σ':'s','ς':'s','τ':'t','υ':'u','φ':'f','χ':'ch','ψ':'ps','ω':'oo'};
 const ERRN={eta:'eta (é)',omega:'omega (oo)',dz:'zèta (dz)',ch:'chi (ch)',ks:'ksi (ks)',spelling:'spelling'};
