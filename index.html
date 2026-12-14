@@ -1233,5 +1233,172 @@ if(innerWidth>=900)document.body.classList.add('nav-open');
 render();
 initCloud();
 </script>
+ <script>
+/* ---------- Spotify (PKCE), skip-menu en synthesizer ---------- */
+const SPOTIFY_CLIENT_ID = ''; // Vul hier je Spotify Client ID in
+const SP_SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing playlist-read-private playlist-read-collaborative';
+const spExp = +(localStorage.getItem('sp.exp') || 0);
+const SP = {token: Date.now() < spExp ? localStorage.getItem('sp.tok') || '' : '', exp: spExp, playlists: [], tracks: [], pid: '', curTrack: null, playing: false, status: ''};
+
+document.head.insertAdjacentHTML('beforeend', `<style>
+.sp-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer}
+.sp-pill.on{border-color:#1db954;background:rgba(29,185,84,.12)}
+.sp-dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}
+.sp-pill.on .sp-dot{background:#1db954}
+.sp-trk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.sp-trk:last-child{border-bottom:0}
+.sp-trk.cur{background:rgba(29,185,84,.12);border-radius:8px}
+.synth-dock{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(15,23,42,.14);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px)}
+body.nav-open .synth-dock{left:264px}
+@media(max-width:899px){body.nav-open .synth-dock{left:0}}
+.synth-in{max-width:1368px;margin:0 auto;display:grid;grid-template-columns:minmax(180px,280px) 1fr auto;gap:14px;align-items:center}
+.synth-meta{min-width:0}
+.synth-meta b,.synth-meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.synth-meta b{font-size:14px}
+.synth-bars{display:flex;align-items:center;gap:3px;height:44px;width:100%;padding:4px 8px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.synth-bars i{display:block;flex:1;height:18%;background:linear-gradient(180deg,#1db954,var(--pri));border-radius:3px;transition:height .14s ease}
+.synth-bars.play i{animation:synWave .85s ease-in-out infinite alternate}
+@keyframes synWave{0%{height:16%}50%{height:94%}100%{height:28%}}
+.synth-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body.has-synth{padding-bottom:84px}
+@media(max-width:720px){.synth-in{grid-template-columns:1fr auto}.synth-bars{grid-column:1/-1;order:3;height:34px}body.has-synth{padding-bottom:130px}}
+</style>`);
+
+document.getElementById('st').insertAdjacentHTML('beforebegin', `<button class="sp-pill" id="spBtn" data-a="spMenu" title="Spotify &amp; afspeelmenu"><span class="sp-dot"></span><span id="spLabel">Spotify</span></button>`);
+document.querySelector('#nav hr').insertAdjacentHTML('beforebegin', `<button class="ni" data-a="spMenu"><span class="i">🎵</span>Spotify &amp; skip-menu</button>`);
+document.querySelector('.w').insertAdjacentHTML('beforeend', `<div id="synthDock" class="synth-dock" style="display:none" aria-label="Synthesizer muziekbalk"><div class="synth-in">
+<div class="synth-meta"><b id="synTitle"></b><small id="synArtist" class="m"></small></div>
+<div class="synth-bars" id="synBars" aria-hidden="true">${Array.from({length:36}, (_,i)=>`<i style="animation-delay:${(i*7)%11*.06}s;animation-duration:${(.55+(i*13)%8*.08).toFixed(2)}s"></i>`).join('')}</div>
+<div class="synth-ctl"><button id="synPrev" title="Vorig nummer">⏮</button><button id="synPlay" class="p" title="Afspelen of pauzeren">▶</button><button id="synNext" title="Volgend nummer (skip)">⏭</button><button data-a="spMenu" title="Spotify menu">🎵</button></div></div></div>`);
+
+function syncSynthDock(){
+  const show = V.scr === 'quiz', t = SP.curTrack, el = id => document.getElementById(id);
+  el('synthDock').style.display = show ? '' : 'none';
+  document.body.classList.toggle('has-synth', show);
+  el('synBars').classList.toggle('play', SP.playing);
+  el('synPlay').textContent = SP.playing ? '⏸' : '▶';
+  el('synTitle').textContent = t ? t.name : SP.token ? 'Geen actief nummer' : 'Spotify niet gekoppeld';
+  el('synArtist').textContent = t ? t.artists : SP.status || 'Klik op 🎵 om Spotify te koppelen of te skippen';
+  el('spBtn').classList.toggle('on', !!SP.token);
+  el('spLabel').textContent = SP.token ? (t ? t.name.slice(0,28) : 'Spotify aan') : 'Spotify';
+}
+
+function spForget(status=''){
+  Object.assign(SP, {token:'', exp:0, curTrack:null, playing:false, playlists:[], tracks:[], pid:'', status});
+  localStorage.removeItem('sp.tok'); localStorage.removeItem('sp.exp');
+  if(V.scr === 'spotify') render(); else syncSynthDock();
+}
+
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+
+async function spLogin(){
+  if(!SPOTIFY_CLIENT_ID) return note('Vul eerst SPOTIFY_CLIENT_ID in het script in.');
+  const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  sessionStorage.setItem('sp.ver', verifier);
+  location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({client_id: SPOTIFY_CLIENT_ID, response_type: 'code', redirect_uri: location.origin + location.pathname, scope: SP_SCOPES, code_challenge_method: 'S256', code_challenge: challenge});
+}
+
+async function spHandleCallback(){
+  const code = new URLSearchParams(location.search).get('code'), verifier = sessionStorage.getItem('sp.ver');
+  if(!code || !verifier) return;
+  history.replaceState({}, '', location.pathname);
+  sessionStorage.removeItem('sp.ver');
+  const res = await fetch('https://accounts.spotify.com/api/token', {method: 'POST', body: new URLSearchParams({client_id: SPOTIFY_CLIENT_ID, grant_type: 'authorization_code', code, redirect_uri: location.origin + location.pathname, code_verifier: verifier})});
+  const tok = await res.json();
+  if(!tok.access_token) return note('Koppelen met Spotify mislukt.');
+  SP.token = tok.access_token;
+  SP.exp = Date.now() + (tok.expires_in || 3600) * 1000;
+  localStorage.setItem('sp.tok', SP.token);
+  localStorage.setItem('sp.exp', String(SP.exp));
+}
+
+async function spApi(path, method='GET', body=null){
+  if(SP.token && Date.now() >= SP.exp) spForget('Spotify-sessie verlopen, verbind opnieuw');
+  if(!SP.token) return null;
+  const res = await fetch('https://api.spotify.com/v1' + path, {method, headers: {Authorization: 'Bearer ' + SP.token, ...(body ? {'Content-Type': 'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined}).catch(()=>null);
+  if(res && res.status === 401){ spForget('Spotify-sessie verlopen, verbind opnieuw'); return null; }
+  if(!res || !res.ok){
+    SP.status = !res ? 'Geen verbinding met Spotify' : res.status === 403 || res.status === 404 ? 'Geen actief Spotify-apparaat of Premium vereist' : 'Spotify API melding (' + res.status + ')';
+    syncSynthDock();
+    return null;
+  }
+  if(res.status === 204) return {};
+  return res.json().catch(()=>({}));
+}
+
+async function spRefreshPlayback(){
+  const d = await spApi('/me/player');
+  if(!d) return;
+  const old = JSON.stringify([SP.playing, SP.curTrack, SP.status]);
+  SP.playing = !!d.is_playing;
+  SP.curTrack = d.item ? {id: d.item.id, name: d.item.name, artists: (d.item.artists || []).map(a=>a.name).join(', ')} : null;
+  SP.status = d.device ? 'Apparaat: ' + d.device.name : '';
+  if(V.scr === 'spotify' && old !== JSON.stringify([SP.playing, SP.curTrack, SP.status])) render();
+  else syncSynthDock();
+}
+
+async function spLoadPlaylists(){
+  const d = await spApi('/me/playlists?limit=20');
+  if(d && Array.isArray(d.items)) SP.playlists = d.items.filter(Boolean);
+}
+
+async function spLoadPlaylistTracks(pid){
+  SP.pid = pid; SP.tracks = [];
+  const d = await spApi(`/playlists/${pid}/items?limit=30`);
+  if(d && Array.isArray(d.items)) SP.tracks = d.items.map(x=>x.item || x.track).filter(t=>t && t.uri).map(t=>({uri: t.uri, id: t.id, name: t.name, artists: (t.artists || []).map(a=>a.name).join(', ')}));
+}
+
+async function spControl(path, method, body){
+  if(!SP.token) return spLogin();
+  await spApi('/me/player/' + path, method, body);
+  setTimeout(spRefreshPlayback, 300);
+}
+
+function spotifyV(){
+  const top = `<div class="bar"><button data-a="home">← Terug</button><h2>🎵 Spotify &amp; skip-menu</h2></div>`, t = SP.curTrack;
+  if(!SP.token) return top + `<div class="card"><p>Koppel je Spotify-account om je huidige nummer te zien, te skippen en tijdens het leren onderin de horizontale synthesizer te gebruiken.</p>${SP.status ? `<p class="hint">${esc(SP.status)}</p>` : ''}<button class="p" id="spAuthBtn">Verbinden met Spotify</button></div>`;
+  return top
+    + `<div class="card"><div class="bar"><div><b>Nu aan het spelen: ${esc(t ? t.name : '–')}</b><small class="m">${esc(t ? t.artists : 'Geen actief nummer')} ${SP.status ? '· ' + esc(SP.status) : ''}</small></div><span class="sp"></span><button id="spMPrev">⏮ Vorige</button><button class="p" id="spMPlay">${SP.playing ? '⏸ Pauze' : '▶ Play'}</button><button id="spMNext">⏭ Skip</button><button class="d" id="spLogout">Ontkoppel</button></div></div>`
+    + `<div class="card"><h3>Afspeellijsten</h3><div class="bar"><select id="spPlSel"><option value="">— Kies een afspeellijst —</option>${SP.playlists.map(p=>`<option value="${esc(p.id)}" ${p.id === SP.pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>${SP.tracks.length ? SP.tracks.map(x=>`<div class="sp-trk ${t && t.id === x.id ? 'cur' : ''}"><div><b>${esc(x.name)}</b><small class="m">${esc(x.artists)}</small></div><button data-sp-uri="${esc(x.uri)}">▶ Afspelen</button></div>`).join('') : '<p class="m">Kies een afspeellijst om nummers te laden.</p>'}</div>`;
+}
+
+/* render() van de app kent het scherm 'spotify' niet: hier opvangen en de balk bijwerken */
+const spBaseRender = render;
+render = function(){
+  if(V.scr === 'spotify'){ $('#app').innerHTML = spotifyV(); V.last = V.scr; markNav(); stopDraw(); }
+  else spBaseRender();
+  syncSynthDock();
+};
+NAVMAP.spotify = 'spMenu';
+
+document.addEventListener('click', async e=>{
+  if(e.target.closest('[data-a="spMenu"]')){
+    go('spotify');
+    if(!SP.playlists.length) await spLoadPlaylists();
+    await spRefreshPlayback();
+    if(V.scr === 'spotify') render();
+    return;
+  }
+  const id = e.target.id;
+  if(id === 'spAuthBtn') spLogin();
+  if(id === 'spMPlay' || id === 'synPlay') spControl(SP.playing ? 'pause' : 'play', 'PUT');
+  if(id === 'spMNext' || id === 'synNext') spControl('next', 'POST');
+  if(id === 'spMPrev' || id === 'synPrev') spControl('previous', 'POST');
+  if(id === 'spLogout') spForget();
+  const trk = e.target.closest('[data-sp-uri]');
+  if(trk) spControl('play', 'PUT', SP.pid ? {context_uri: 'spotify:playlist:' + SP.pid, offset: {uri: trk.dataset.spUri}} : {uris: [trk.dataset.spUri]});
+});
+
+document.addEventListener('change', async e=>{
+  if(e.target.id === 'spPlSel' && e.target.value){ await spLoadPlaylistTracks(e.target.value); render(); }
+});
+
+spHandleCallback().catch(()=>note('Koppelen met Spotify mislukt.')).then(()=>{
+  syncSynthDock();
+  if(SP.token) spRefreshPlayback();
+  setInterval(()=>{ if(SP.token) spRefreshPlayback(); }, 5000);
+});
+</script>
 </body>
 </html>
