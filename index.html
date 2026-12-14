@@ -1235,7 +1235,7 @@ initCloud();
 </script>
  <script>
 /* ---------- Spotify (PKCE), skip-menu en synthesizer ---------- */
-const SPOTIFY_CLIENT_ID = ''; // Vul hier je Spotify Client ID in
+const SPOTIFY_CLIENT_ID = '3d7c1a91448448619d541ea9430152f7'; // Vul hier je Spotify Client ID in
 const SP_SCOPES = 'user-read-playback-state user-modify-playback-state user-read-currently-playing playlist-read-private playlist-read-collaborative';
 const spExp = +(localStorage.getItem('sp.exp') || 0);
 const SP = {token: Date.now() < spExp ? localStorage.getItem('sp.tok') || '' : '', exp: spExp, playlists: [], tracks: [], pid: '', curTrack: null, playing: false, status: ''};
